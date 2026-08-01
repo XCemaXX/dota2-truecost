@@ -32,11 +32,13 @@ from axioms.loader import (
 class TestLoadAxiomRules:
     """Tests for loading axiom_rules.yaml."""
 
-    def test_load_default_file(self, rules: AxiomRules):
+    def test_load_default_file(self, rules: AxiomRules, project_root: Path):
         """Test loading the actual axiom_rules.yaml file."""
         assert rules is not None
         assert rules.version == "1.0"
-        assert rules.patch == "7.41b"
+        # patch must track the active data file, or the pipeline reports a stale version
+        latest = (project_root / "data" / "latest.txt").read_text().strip()
+        assert latest == f"items_{rules.patch}.txt"
 
     def test_has_required_sections(self, rules: AxiomRules):
         """Test that all required sections exist."""

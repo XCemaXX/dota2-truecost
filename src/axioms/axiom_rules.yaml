@@ -1,7 +1,7 @@
 # Axiom Rules - Single Source of Truth for Item Valuation
 
 version: "1.0"
-patch: "7.41b"
+patch: "7.41e"
 
 # Settings — named constants for pipeline and formulas
 # Each setting can be a plain value or a dict with {value, name, comment}
@@ -213,7 +213,7 @@ axioms:
     formula: "bonus_movement_speed * expected_move_speed / 100"
     display_name: "Movement Speed %"
     category: movement
-    comment: "1% MS converted via flat MS axiom and expected move speed."
+    comment: "Sole percent-MS axiom. 1% buys expected_move_speed/100 flat MS, priced by the flat axiom."
 
   displacement:
     method: reference_item
@@ -265,15 +265,6 @@ axioms:
     comment: |
       Aether Lens minus mana and mana regen stats. Remainder divided by cast range
 
-  bonus_movement_speed_percent:
-    method: reference_item
-    reference_item: item_boots
-    stat: bonus_movement_speed
-    display_name: "Movement Speed %"
-    category: movement
-    comment: |
-      Boots of Speed is the foundational movement item. Converted from flat MS to percent using base MS
-
   phase_movement_speed:
     method: formula
     formula: "bonus_movement_speed"
@@ -297,7 +288,8 @@ axioms:
     display_name: "Spell Lifesteal"
     category: sustain
     comment: |
-      Spell lifesteal is more expensive than regular lifesteal
+      Voodoo Mask is a pure single-stat item, so this is a clean anchor.
+      Also anchors spell_amp.
 
   mana_gain:
     method: formula
@@ -597,16 +589,15 @@ axioms:
       Sange minus STR and hp_regen_amp. Remainder divided by slow resist
 
   spell_amp:
-    method: reference_item
-    reference_item: item_kaya
-    stat: spell_amp
-    subtract_stats:
-      - bonus_intellect
-      - mana_regen_multiplier
+    method: formula
+    formula: "spell_lifesteal"
     display_name: "Spell Amplification"
     category: utility
     comment: |
-      Kaya minus INT and mana regen multiplier. Remainder divided by spell amp
+      Equal to spell lifesteal: both act on the same magic damage output, so the
+      output cancels and the two are worth the same per point.
+      Not a Kaya residual — that made this axiom equal to (50 - Kaya mana regen amp)
+      and left Kaya pinned at 100%, unable to ever register a nerf.
 
   # bash_chance_melee, bash_chance_ranged, bash_duration REMOVED
   # Bash chance is a modifier, not independently valued
@@ -723,7 +714,7 @@ axioms:
 
   movespeed_slow:
     method: formula
-    formula: "-1 * bonus_movement_speed_percent"
+    formula: "-1 * bonus_movement_speed_pct"
     display_name: "Movement Slow"
     category: disable
     comment: |
@@ -1399,9 +1390,19 @@ item_overrides:
       cc_silence:
         formula: "-0.5 * berserk_duration / sqrt(AbilityCooldown)"
         comment: "Self-silence penalty × 0.5: controllable timing, BKB pierces"
-      berserk_ms_melee_avg:
-        formula: "berserk_bonus_movement_speed_melee * 0.5"
-        comment: "Melee-only MS bonus during Berserk, averaged across melee/ranged hero pool"
+    switchable_stats:
+      berserk_bonus_movement_speed:
+        multiplier: 0.5
+        reason: "Ranged-only MS bonus - averaged for hero type distribution"
+      berserk_bonus_movement_speed_melee:
+        multiplier: 0.5
+        reason: "Melee-only MS bonus - averaged for hero type distribution"
+      berserk_slow_resist:
+        multiplier: 0.5
+        reason: "Ranged-only slow resist - averaged for hero type distribution"
+      berserk_slow_resist_melee:
+        multiplier: 0.5
+        reason: "Melee-only slow resist - averaged for hero type distribution"
     uptime_stats:
       berserk_bonus_attack_speed:
         cooldown_stat: AbilityCooldown
@@ -1410,24 +1411,27 @@ item_overrides:
       berserk_bonus_movement_speed:
         cooldown_stat: AbilityCooldown
         duration_stat: berserk_duration
-        reason: "Berserk: base MS buff for berserk_duration / CD"
-      berserk_ms_melee_avg:
+        reason: "Berserk: ranged MS buff for berserk_duration / CD"
+      berserk_bonus_movement_speed_melee:
         cooldown_stat: AbilityCooldown
         duration_stat: berserk_duration
-        reason: "Berserk: melee-only MS delta for berserk_duration / CD"
+        reason: "Berserk: melee MS buff for berserk_duration / CD"
       berserk_slow_resist:
         cooldown_stat: AbilityCooldown
         duration_stat: berserk_duration
-        reason: "Berserk: slow resistance buff for berserk_duration / CD"
+        reason: "Berserk: ranged slow resistance for berserk_duration / CD"
+      berserk_slow_resist_melee:
+        cooldown_stat: AbilityCooldown
+        duration_stat: berserk_duration
+        reason: "Berserk: melee slow resistance for berserk_duration / CD"
       berserk_armor_reduction:
         cooldown_stat: AbilityCooldown
         duration_stat: berserk_duration
         stat_as: penalty_armor
         reason: "Berserk penalty: armor reduction for berserk_duration / CD"
-    comment: "Berserk: AS/MS buff + armor penalty + self-silence for berserk_duration / CD."
+    comment: "Berserk: AS/MS buff + armor penalty + self-silence for berserk_duration / CD. MS and slow resist differ by attack type, both halves at 50%."
     ignored_stats:
       berserk_duration: { reason: "Berserk buff duration (used for uptime calc)" }
-      berserk_bonus_movement_speed_melee: { reason: "Consumed by berserk_ms_melee_avg custom_stat" }
     abilities:
       - name: "Berserk"
         type: active
@@ -1436,6 +1440,7 @@ item_overrides:
           - berserk_bonus_movement_speed
           - berserk_bonus_movement_speed_melee
           - berserk_slow_resist
+          - berserk_slow_resist_melee
           - berserk_armor_reduction
           - berserk_duration
       - name: "Lifesteal"
@@ -1808,7 +1813,14 @@ item_overrides:
   item_crellas_crozier:
     display_name: "Crella's Crozier"
     ability_value: "item_cost:item_ghost"
-    comment: "Rite of Rumusque inherits Ghost Scepter component's ability value. Putrefaction Aura priced via restoration_reduction_aura."
+    comment: "Ghost form inherits Ghost Scepter's ability value. Aura boost and MS steal priced separately — ability_value is a constant and cannot track their buffs."
+    custom_stats:
+      rite_aura_boost:
+        formula: "(active_health_steal - health_steal) * duration / AbilityCooldown * cooldown_efficiency"
+        comment: "Rite lifts Putrefaction above its passive level, only during ghost form"
+      rite_ms_steal:
+        formula: "movespeed_steal_pct * (stack_duration / interval) * aura_avg_targets * duration / AbilityCooldown * cooldown_efficiency"
+        comment: "Steal ticks every interval, each stack lives stack_duration, so stacks overlap"
     uptime_stats:
       extra_spell_damage_percent:
         cooldown_stat: AbilityCooldown
@@ -1818,13 +1830,13 @@ item_overrides:
         stat_as: restoration_reduction_aura
         reason: "Putrefaction Aura: HR reduction on enemies (always-on aura)"
     ignored_stats:
-      active_health_steal: { reason: "Rite active HR boost (covered by ability_value)" }
+      active_health_steal: { reason: "Consumed by rite_aura_boost custom_stat" }
       active_radius: { reason: "Rite effect radius" }
       duration: { reason: "Consumed by uptime calc" }
-      interval: { reason: "Putrefaction tick interval" }
-      movespeed_steal_pct: { reason: "Rite MS steal (covered by ability_value)" }
+      interval: { reason: "Consumed by rite_ms_steal custom_stat" }
+      movespeed_steal_pct: { reason: "Consumed by rite_ms_steal custom_stat" }
       radius: { reason: "Putrefaction aura radius" }
-      stack_duration: { reason: "MS steal stack duration" }
+      stack_duration: { reason: "Consumed by rite_ms_steal custom_stat" }
     abilities:
       - name: "Rite of Rumusque"
         type: active
@@ -2393,7 +2405,7 @@ item_overrides:
     custom_stats:
       melee_ms_bonus:
         formula: "movement_speed_percent_bonus_melee * 0.5"
-        axiom: bonus_movement_speed_percent
+        axiom: bonus_movement_speed_pct
         comment: "Melee-only MS bonus, averaged across melee/ranged hero pool"
     ignored_stats:
       movement_speed_percent_bonus_melee: { reason: "Consumed by melee_ms_bonus custom_stat" }
@@ -2427,7 +2439,7 @@ item_overrides:
     custom_stats:
       melee_ms_bonus:
         formula: "movement_speed_percent_bonus_melee * 0.5"
-        axiom: bonus_movement_speed_percent
+        axiom: bonus_movement_speed_pct
         comment: "Melee-only MS bonus, averaged across melee/ranged hero pool"
     ignored_stats:
       cast_speed_pct: { reason: "Cast animation speed (Y&K only), utility not priced" }
@@ -2737,6 +2749,12 @@ item_overrides:
 
   item_mage_slayer:
     comment: "DoT on-hit priced as flat damage via dps→bonus_damage normalization; spell damage debuff priced via spell_amp_debuff→spell_amp. Damage type (phys/magic) not modeled."
+    custom_stats:
+      slayer_debuff_coverage:
+        formula: "spell_amp_debuff * 0.5"
+        comment: "Half coverage: debuff sits only on the hero being attacked, unlike permanent self amp"
+    ignored_stats:
+      spell_amp_debuff: { reason: "Consumed by slayer_debuff_coverage custom_stat" }
     abilities:
       - name: "Mage Slayer"
         type: passive
@@ -2765,7 +2783,7 @@ item_overrides:
         reason: "430 total AoE damage per cast, 24s CD, 0.5 channel, x1.5 AoE"
       meteor_slow:
         formula: "burn_slow * burn_duration * 0.5 * aura_avg_targets / AbilityCooldown"
-        axiom: bonus_movement_speed_percent
+        axiom: bonus_movement_speed_pct
         reason: "20% slow for 6s AoE, 24s CD, 0.5 channel, x1.5 AoE"
     ignored_stats:
       burn_dps_buildings: { reason: "Building-specific damage (valued via burn_dps_units)" }
@@ -3014,7 +3032,7 @@ item_overrides:
     custom_stats:
       empower_slow:
         formula: "slow * slow_duration / AbilityCooldown"
-        axiom: bonus_movement_speed_percent
+        axiom: bonus_movement_speed_pct
         comment: "Empower Spell: 30% slow × 3s / 9s CD"
     ignored_stats:
       bonus_per_kill: { reason: "Bonus gained per kill" }
@@ -3552,7 +3570,7 @@ item_overrides:
     custom_stats:
       suppress_slow:
         formula: "60 * enemy_effect_duration / AbilityCooldown"
-        axiom: bonus_movement_speed_percent
+        axiom: bonus_movement_speed_pct
         comment: "Suppress: avg 60% slow (100→20 decay) × 5s / 15s CD"
     uptime_stats:
       phase_movement_speed:

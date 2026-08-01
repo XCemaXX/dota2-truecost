@@ -30,10 +30,9 @@ stat_normalization:
   # Movement
   movement_speed: bonus_movement_speed
   bonus_movement: bonus_movement_speed
-  movement_speed_percent_bonus: bonus_movement_speed_percent
-  melee_ms_bonus: bonus_movement_speed_percent
-  berserk_ms_melee_avg: bonus_movement_speed_percent
-  hallowed_ms_avg: bonus_movement_speed_percent
+  movement_speed_percent_bonus: bonus_movement_speed_pct
+  melee_ms_bonus: bonus_movement_speed_pct
+  hallowed_ms_avg: bonus_movement_speed_pct
   hallowed_barrier: absorb_amount
   array_damage: bonus_damage
   miasma_dot_total: damage
@@ -108,8 +107,10 @@ stat_normalization:
   barrier_block: absorb_amount
   damage_absorb: absorb_amount
   berserk_bonus_attack_speed: bonus_attack_speed
-  berserk_bonus_movement_speed: bonus_movement_speed
+  berserk_bonus_movement_speed: bonus_movement_speed_pct
+  berserk_bonus_movement_speed_melee: bonus_movement_speed_pct
   berserk_slow_resist: slow_resistance
+  berserk_slow_resist_melee: slow_resistance
   bonus_agi_active: bonus_agility
   heal_amount: bonus_health
   mana_amount: bonus_mana
@@ -118,28 +119,31 @@ stat_normalization:
   target_movement_speed: bonus_movement_speed
   unholy_lifesteal_percent: bonus_lifesteal
   windwalk_bonus_damage: damage
-  windwalk_movement_speed: bonus_movement_speed
-  movement_slow: bonus_movement_speed_percent
+  windwalk_movement_speed: bonus_movement_speed_pct
+  movement_slow: bonus_movement_speed_pct
   slow_melee: movespeed_slow
   slow_ranged: movespeed_slow
   cold_slow_melee: movespeed_slow
   cold_slow_ranged: movespeed_slow
   damage_base: damage
   spell_amp_debuff: spell_amp
+  slayer_debuff_coverage: spell_amp
+  rite_aura_boost: restoration_reduction_aura
+  rite_ms_steal: bonus_movement_speed_pct
   soul_release_value: damage
   meteor_stun: cc_stun
   meteor_damage: damage
-  meteor_slow: bonus_movement_speed_percent
+  meteor_slow: bonus_movement_speed_pct
   soul_stealer_damage: bonus_damage
   guard_block: block_damage_melee
   witch_blade_dot: damage
-  witch_blade_slow: bonus_movement_speed_percent
+  witch_blade_slow: bonus_movement_speed_pct
   magic_corruption: bonus_magic_resistance
   charge_burst_heal: damage
   heal_amp_value: bonus_health_regen
   self_movement_speed: bonus_movement_speed
-  empower_slow: bonus_movement_speed_percent
-  suppress_slow: bonus_movement_speed_percent
+  empower_slow: bonus_movement_speed_pct
+  suppress_slow: bonus_movement_speed_pct
   pierce_damage: bonus_damage
   attack_slow: bonus_attack_speed
 
