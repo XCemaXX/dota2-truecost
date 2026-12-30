@@ -1,28 +1,31 @@
 [project]
 name = "dota2-truecost"
+version = "0.1.0"
 description = "Scripts for computing effective cost of Dota 2 items"
 requires-python = ">=3.12"
 license = "MIT"
 dependencies = [
-    "pandas",
-    "openpyxl",
-    "matplotlib",
-    "numpy",
+    "matplotlib>=3.11",
+    "numpy>=2.6",
     "requests",
     "beautifulsoup4",
-    "PyYAML",
+    "PyYAML>=6.0",
 ]
 
-[project.optional-dependencies]
+[dependency-groups]
 dev = [
-    "black",
-    "isort",
-    "mypy",
-    "pytest",
+    "black>=26.12",
+    "isort>=9.0",
+    "mypy>=2.5",
+    "pytest>=9.2",
     "types-requests",
     "types-beautifulsoup4",
     "types-PyYAML",
 ]
+
+[tool.uv]
+# Scripts, not an installable package.
+package = false
 
 [tool.black]
 line-length = 100

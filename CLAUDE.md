@@ -2,10 +2,9 @@
 
 ## Quick Start
 
-**ALWAYS activate venv before running Python scripts:**
 ```bash
-source src/venv/bin/activate
-python analyse_patch.py --version 7.40c
+uv sync
+uv run python analyse_patch.py --version 7.42a
 ```
 
 ## Project Overview
@@ -51,8 +50,6 @@ python analyse_patch.py --version 7.40c
 │   ├── tools/                    # Standalone utilities
 │   │   ├── make_latest.py        # Version management (set active patch)
 │   │   └── fetch_liquipedia.py   # Fetch item descriptions from Liquipedia
-│   ├── venv/                     # Python virtual environment (USE THIS!)
-│   └── requirements.txt          # Python dependencies
 ├── output/                       # Working directory (current patch intermediate files)
 │   ├── items_parsed.json
 │   ├── calculated_axioms.json
@@ -70,7 +67,7 @@ python analyse_patch.py --version 7.40c
 
 ## Key Points
 
-1. **Venv is required** - exists at `src/venv/`, do not create new one
+1. **Run Python with `uv run`** - versions come from `uv.lock`
 2. **Pipeline scripts** run in order: 01 → 02 → 03 → 04 → 05
 3. **`analyse_patch.py`** — entry point, runs all steps from any directory
 4. **axiom_rules.yaml** + **axiom_technical.yaml** are the source of truth (loader merges both)
@@ -79,31 +76,12 @@ python analyse_patch.py --version 7.40c
 7. **`docs/`** — published multi-version website
 8. **drops_on_death** flag tracks items that drop on death (risk not evaluated)
 9. **fetch_liquipedia.py** — separate script, output in `liquipedia_parsed/` (not part of main pipeline)
-10. **No .pyc cache** - disabled via `PYTHONDONTWRITEBYTECODE=1` in venv
-11. **todo.txt** - author's personal notes, DO NOT read or modify
+10. **todo.txt** - author's personal notes, DO NOT read or modify
 
 ## Environment Setup
 
-### Virtual Environment (REQUIRED)
-
-```bash
-source src/venv/bin/activate
-python analyse_patch.py
-```
-
-**DO NOT:**
-- Run `pip install` globally - use the venv
-- Run `python3` directly without activating venv
-- Create a new venv - one already exists at `src/venv/`
-
-### Dependencies (already installed in venv)
-- pandas - DataFrame operations
-- openpyxl - Excel file reading
-- matplotlib - Plotting
-- numpy - Numerical operations
-- requests - HTTP requests (for Liquipedia API)
-- beautifulsoup4 - HTML parsing
-- PyYAML - YAML parsing for axiom_rules.yaml
+Python runs through uv. `uv sync` creates `.venv`; versions are fixed in `uv.lock`.
+Do not install packages with pip. Add a dependency with `uv add` and commit `uv.lock`.
 
 ## YAML Configuration
 
@@ -116,16 +94,15 @@ See `ai_instructions/cookbook/04_yaml_reference.md` for full field reference.
 ## Pipeline: Regenerate All Outputs
 
 ```bash
-source src/venv/bin/activate
-python analyse_patch.py --version 7.40c
+uv run python analyse_patch.py --version 7.40c
 ```
 
 Or run individual steps:
 ```bash
-python analyse_patch.py --from 4          # From step 4
-python analyse_patch.py --from 1 --to 3   # Steps 1-3 only
-python analyse_patch.py -v                # Verbose (DEBUG level)
-python analyse_patch.py -q                # Quiet (WARNING level only)
+uv run python analyse_patch.py --from 4          # From step 4
+uv run python analyse_patch.py --from 1 --to 3   # Steps 1-3 only
+uv run python analyse_patch.py -v                # Verbose (DEBUG level)
+uv run python analyse_patch.py -q                # Quiet (WARNING level only)
 ```
 
 ### What each step produces:
@@ -140,8 +117,7 @@ python analyse_patch.py -q                # Quiet (WARNING level only)
 ### Add a new patch
 ```bash
 cp /path/to/new/items.txt data/items_7.50.txt
-source src/venv/bin/activate
-python analyse_patch.py --version 7.50
+uv run python analyse_patch.py --version 7.50
 ```
 
 ### Add/remove item from analysis
@@ -164,11 +140,11 @@ Edit `item_overrides` section in `src/axioms/axiom_rules.yaml`:
 
 ### Fetch Liquipedia data
 ```bash
-cd src && source venv/bin/activate
-python -m tools.fetch_liquipedia --test        # Parse 4 test items
-python -m tools.fetch_liquipedia --all         # Parse all items (~150)
-python -m tools.fetch_liquipedia --cache-only  # Only use cached data
-python -m tools.fetch_liquipedia --force       # Re-fetch and update cache
+cd src
+uv run python -m tools.fetch_liquipedia --test        # Parse 4 test items
+uv run python -m tools.fetch_liquipedia --all         # Parse all items (~150)
+uv run python -m tools.fetch_liquipedia --cache-only  # Only use cached data
+uv run python -m tools.fetch_liquipedia --force       # Re-fetch and update cache
 ```
 **Output:** `liquipedia_parsed/items_liquipedia.json`
 **Rate limit:** 30 seconds between API requests (per Liquipedia API Terms)
@@ -185,8 +161,7 @@ python -m tools.fetch_liquipedia --force       # Re-fetch and update cache
 
 Run tests from project root:
 ```bash
-source src/venv/bin/activate
-python -m pytest tests/ -v
+uv run python -m pytest tests/ -v
 ```
 
 ## Cookbook (Step-by-Step Guides)

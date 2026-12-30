@@ -5,8 +5,8 @@ Renames data/items.txt to versioned name, updates latest.txt pointer,
 and sets patch version in axiom_rules.yaml.
 
 Usage:
-    cd src && source venv/bin/activate
-    python -m tools.make_latest --version "7.40c"
+    cd src
+    uv run python -m tools.make_latest --version "7.40c"
 """
 
 import argparse

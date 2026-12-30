@@ -5,8 +5,6 @@ __pycache__/
 *.so
 
 # Virtual environment
-src/venv/
-venv/
 .venv/
 
 # IDE

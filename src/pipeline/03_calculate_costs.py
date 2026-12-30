@@ -217,7 +217,7 @@ def group_stat_breakdown(
       group_name, group_type, total_value, stats[],
       and optionally cooldown/duration for active abilities.
     """
-    groups = []
+    groups: list[dict[str, Any]] = []
 
     # Build a lookup from stat name to breakdown entry
     stat_lookup = {}

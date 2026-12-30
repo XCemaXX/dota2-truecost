@@ -5,8 +5,8 @@ Loads axiom_rules.yaml and items_parsed.json, calculates all axiom
 gold_per_point values, and outputs calculated_axioms.json.
 
 Usage:
-    cd src && source venv/bin/activate
-    python -m pipeline.02_resolve_axioms
+    cd src
+    uv run python -m pipeline.02_resolve_axioms
 
 Output:
     output/calculated_axioms.json
