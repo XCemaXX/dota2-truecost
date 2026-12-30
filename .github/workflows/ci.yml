@@ -5,24 +5,64 @@ on:
     branches: [main, master]
   pull_request:
     branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   lint-and-test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Install dependencies
         run: pip install -r src/requirements.txt
       - name: black --check
+        if: ${{ !cancelled() }}
         run: black --check src/ tests/ analyse_patch.py
       - name: isort --check
+        if: ${{ !cancelled() }}
         run: isort --check src/ tests/ analyse_patch.py
       - name: mypy
+        if: ${{ !cancelled() }}
         run: mypy src/ --ignore-missing-imports
       - name: Run pipeline
+        if: ${{ !cancelled() }}
         run: python analyse_patch.py
+      - name: docs/ matches the config
+        if: ${{ !cancelled() }}
+        # -N makes a new, uncommitted patch folder show up in the diff.
+        run: |
+          git add -N docs/
+          git diff --exit-code --stat docs/ || {
+            echo "::error::docs/ is stale: run analyse_patch.py and commit docs/"; exit 1; }
       - name: pytest
+        if: ${{ !cancelled() }}
         run: python -m pytest tests/ -v
+
+  deploy:
+    needs: lint-and-test
+    if: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/configure-pages@v6
+      # Committed pages are published as-is: old patches cannot be rebuilt with the current config.
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs
+      - id: deployment
+        uses: actions/deploy-pages@v5
