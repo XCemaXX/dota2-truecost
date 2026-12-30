@@ -22,6 +22,9 @@ venv/
 *.temp
 .DS_Store
 
+# Raw Liquipedia API responses, re-fetchable
+liquipedia_parsed/cache/
+
 # Jupyter
 .ipynb_checkpoints/
 

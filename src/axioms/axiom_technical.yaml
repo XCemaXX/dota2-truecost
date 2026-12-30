@@ -31,7 +31,7 @@ stat_normalization:
   movement_speed: bonus_movement_speed
   bonus_movement: bonus_movement_speed
   movement_speed_percent_bonus: bonus_movement_speed_pct
-  melee_ms_bonus: bonus_movement_speed_pct
+  movement_speed_percent_bonus_melee: bonus_movement_speed_pct
   hallowed_ms_avg: bonus_movement_speed_pct
   hallowed_barrier: absorb_amount
   array_damage: bonus_damage
@@ -42,6 +42,7 @@ stat_normalization:
 
   # Combat - Attack Speed
   attack_speed: bonus_attack_speed
+  bonus_speed: bonus_attack_speed
 
   # Combat - Armor
   armor: bonus_armor
@@ -144,7 +145,10 @@ stat_normalization:
   self_movement_speed: bonus_movement_speed
   empower_slow: bonus_movement_speed_pct
   suppress_slow: bonus_movement_speed_pct
-  pierce_damage: bonus_damage
+  empower_haste: bonus_movement_speed_pct
+  empower_heal: damage
+  grenade_damage: damage
+  grenade_slow: bonus_movement_speed_pct
   attack_slow: bonus_attack_speed
 
 # =============================================================================

@@ -1,7 +1,7 @@
 # Axiom Rules - Single Source of Truth for Item Valuation
 
 version: "1.0"
-patch: "7.41e"
+patch: "7.42a"
 
 # Settings — named constants for pipeline and formulas
 # Each setting can be a plain value or a dict with {value, name, comment}
@@ -568,6 +568,14 @@ axioms:
     comment: |
       Lifesteal scaled by avg aura targets
 
+  spell_lifesteal_aura:
+    method: formula
+    formula: "spell_lifesteal * aura_avg_targets"
+    display_name: "Spell Lifesteal Aura"
+    category: aura
+    comment: |
+      Spell lifesteal scaled by avg aura targets
+
   damage_aura:
     method: formula
     formula: "bonus_damage * expected_attack_damage / 100 * aura_avg_targets"
@@ -968,17 +976,17 @@ item_overrides:
         reason: "Ability parameter"
 
   item_overwhelming_blink:
-    comment: "STR-scaling DoT (100% STR over 6s) not valued — hero-dependent."
+    comment: "STR-scaling DoT not valued — hero-dependent."
     ability_not_evaluated: true
     uptime_stats:
       movement_slow:
         cooldown_stat: AbilityCooldown
         duration_stat: duration
-        reason: "Blink active: 50% slow for 6s / 15s CD"
+        reason: "Blink active: 35% slow for 4.5s / 15s CD"
       attack_slow:
         cooldown_stat: AbilityCooldown
         duration_stat: duration
-        reason: "Blink active: 50 AS slow for 6s / 15s CD"
+        reason: "Blink active: 70 AS slow for 4.5s / 15s CD"
       damage_base:
         cooldown_stat: AbilityCooldown
         reason: "Blink active: 100 instant damage / 15s CD"
@@ -1137,8 +1145,7 @@ item_overrides:
         stats:
           - bonus_damage
           - bonus_strength
-          - hp_regen_amp
-          - slow_resistance
+          - bonus_agility
 
   item_vanguard:
     switchable_stats:
@@ -1187,6 +1194,10 @@ item_overrides:
         stats:
           - block_damage_melee
           - block_damage_ranged
+      - name: "Buckler Aura"
+        type: aura
+        stats:
+          - bonus_aoe_armor
       - name: "Passive Stats"
         type: passive
         stats:
@@ -1300,7 +1311,7 @@ item_overrides:
         stats:
           - bonus_armor
           - bonus_health_regen
-          - bonus_evasion
+          - bonus_strength
 
   item_power_treads:
     switchable_stats:
@@ -1319,25 +1330,31 @@ item_overrides:
 
   item_phase_boots:
     switchable_stats:
-      bonus_damage_melee:
+      bonus_movement_speed_melee:
         multiplier: 0.5
         reason: "Melee-only stat - averaged for hero type distribution"
-      bonus_damage_range:
+      bonus_movement_speed_ranged:
         multiplier: 0.5
         reason: "Ranged-only stat - averaged for hero type distribution"
-    comment: "Damage bonus differs by hero attack type (18 melee / 12 ranged). Using 50% average."
+      phase_movement_speed:
+        multiplier: 0.5
+        reason: "Melee-only stat - averaged for hero type distribution"
+      phase_movement_speed_range:
+        multiplier: 0.5
+        reason: "Ranged-only stat - averaged for hero type distribution"
+    comment: "Movement speed differs by hero attack type (55 melee / 45 ranged). Using 50% average."
     uptime_stats:
       phase_movement_speed:
         cooldown_stat: AbilityCooldown
         duration_stat: phase_duration
-        reason: "Phase active: +20 MS for 3s / 8s CD = 37.5% uptime"
+        stat_as: bonus_movement_speed_pct
+        reason: "Phase active: +20% MS for 3s / 8s CD = 37.5% uptime"
       phase_movement_speed_range:
         cooldown_stat: AbilityCooldown
         duration_stat: phase_duration
-        reason: "Phase active (ranged): +10 MS for 3s / 8s CD = 37.5% uptime"
+        stat_as: bonus_movement_speed_pct
+        reason: "Phase active (ranged): +10% MS for 3s / 8s CD = 37.5% uptime"
     ignored_stats:
-      damage_block_melee: { reason: "Phase Boots melee damage block" }
-      damage_block_ranged: { reason: "Phase Boots ranged damage block" }
       phase_duration: { reason: "Phase Boots active duration" }
     abilities:
       - name: "Phase"
@@ -1349,12 +1366,9 @@ item_overrides:
       - name: "Passive Stats"
         type: passive
         stats:
-          - bonus_movement_speed
-          - bonus_damage_melee
-          - bonus_damage_range
-          - damage_block_melee
-          - damage_block_ranged
-          - block_chance
+          - bonus_movement_speed_melee
+          - bonus_movement_speed_ranged
+          - bonus_damage
           - bonus_attack_speed
           - bonus_armor
 
@@ -1468,6 +1482,8 @@ item_overrides:
         duration_stat: duration
         reason: "Active: 350 phys barrier for 7s / 16s CD"
     comment: "Solar Crest active: buff ally for 7s / 16s CD."
+    ignored_stats:
+      self_efficacy: { reason: "Self-cast gives half of the bonuses — valued as ally cast" }
     abilities:
       - name: "Shine"
         type: active
@@ -1486,16 +1502,6 @@ item_overrides:
           - bonus_health
           - absorb_amount
 
-  item_hermes_sandals:
-    switchable_stats:
-      bonus_damage_melee:
-        multiplier: 0.5
-        reason: "Melee-only stat - averaged for hero type distribution"
-      bonus_damage_range:
-        multiplier: 0.5
-        reason: "Ranged-only stat - averaged for hero type distribution"
-    comment: "Damage bonus same for both types (20/20). Using 50% average."
-
   # -------------------------------------------------------------------------
   # Dagon (all levels) - Active burst damage with cooldown
   # Cooldown read from raw_data.AbilityCooldown (auto per level)
@@ -1505,9 +1511,6 @@ item_overrides:
       damage:
         cooldown_stat: AbilityCooldown
         reason: "Active burst damage on cooldown"
-    ignored_stats:
-      dagon_spell_lifesteal:
-        reason: "Burst-only lifesteal on Dagon active, not permanent"
     comment: "Active ability item. passive_spell_lifesteal is permanent."
     abilities:
       - name: "Energy Burst"
@@ -1521,9 +1524,6 @@ item_overrides:
       damage:
         cooldown_stat: AbilityCooldown
         reason: "Active burst damage on cooldown"
-    ignored_stats:
-      dagon_spell_lifesteal:
-        reason: "Burst-only lifesteal on Dagon active, not permanent"
     comment: "Active ability item. passive_spell_lifesteal is permanent."
     abilities:
       - name: "Energy Burst"
@@ -1537,9 +1537,6 @@ item_overrides:
       damage:
         cooldown_stat: AbilityCooldown
         reason: "Active burst damage on cooldown"
-    ignored_stats:
-      dagon_spell_lifesteal:
-        reason: "Burst-only lifesteal on Dagon active, not permanent"
     comment: "Active ability item. passive_spell_lifesteal is permanent."
     abilities:
       - name: "Energy Burst"
@@ -1553,9 +1550,6 @@ item_overrides:
       damage:
         cooldown_stat: AbilityCooldown
         reason: "Active burst damage on cooldown"
-    ignored_stats:
-      dagon_spell_lifesteal:
-        reason: "Burst-only lifesteal on Dagon active, not permanent"
     comment: "Active ability item. passive_spell_lifesteal is permanent."
     abilities:
       - name: "Energy Burst"
@@ -1569,9 +1563,6 @@ item_overrides:
       damage:
         cooldown_stat: AbilityCooldown
         reason: "Active burst damage on cooldown"
-    ignored_stats:
-      dagon_spell_lifesteal:
-        reason: "Burst-only lifesteal on Dagon active, not permanent"
     comment: "Active ability item. passive_spell_lifesteal is permanent."
     abilities:
       - name: "Energy Burst"
@@ -1617,10 +1608,10 @@ item_overrides:
       windwalk_movement_speed:
         cooldown_stat: AbilityCooldown
         duration_stat: windwalk_duration
-        reason: "Shadow Walk: +25 MS for 17s / 20s CD"
+        reason: "Shadow Walk: +18% MS for 17s / 23s CD"
       windwalk_bonus_damage:
         cooldown_stat: AbilityCooldown
-        reason: "Shadow Walk: 300 instant damage / 20s CD"
+        reason: "Shadow Walk: 300 instant damage / 23s CD"
     comment: "Break (disable passives) not valued. Invis = Shadow Amulet cost."
     ability_not_evaluated: true
     ignored_stats:
@@ -1641,22 +1632,20 @@ item_overrides:
       cc_silence:
         formula: "silence_duration / sqrt(AbilityCooldown)"
         comment: "Silence 5.0s / sqrt(15s CD)"
-      pierce_damage:
-        formula: "proc_damage_heroes * proc_chance / 100"
-        axiom: bonus_damage
-        comment: "Pierce: 50 dmg × 40% = avg 20 per attack (permanent passive)"
     uptime_stats:
       spell_amp_debuff:
         cooldown_stat: AbilityCooldown
         duration_stat: duration
         reason: "Soul Rend: -35% spell amp debuff for 6s / 15s CD"
-    comment: "Soul Rend 60% damage replay not valued. Pierce proc valued."
+      proc_damage_heroes:
+        cooldown_stat: AbilityCooldown
+        duration_stat: silence_duration
+        stat_as: bonus_damage
+        reason: "Soul Rend: +50 damage per attack on the silenced target for 5s / 15s CD"
+    comment: "Soul Rend 60% damage replay not valued. Bonus damage vs silenced target valued."
     ability_not_evaluated: true
     ignored_stats:
-      passive_proc_damage: { reason: "Bloodthorn passive proc damage (creeps)" }
-      proc_chance: { reason: "Consumed by pierce_damage custom_stat" }
       proc_damage_creeps: { reason: "Proc damage against creeps (lower, ignored)" }
-      proc_damage_heroes: { reason: "Consumed by pierce_damage custom_stat" }
       silence_damage_percent: { reason: "Orchid/Bloodthorn silence damage amp" }
       silence_duration: { reason: "Consumed by cc_silence custom_stat" }
     abilities:
@@ -1666,19 +1655,7 @@ item_overrides:
           - spell_amp_debuff
           - silence_duration
           - cc_silence
-      - name: "Pierce"
-        type: passive
-        stats:
-          - proc_chance
           - proc_damage_heroes
-          - pierce_damage
-
-  item_angels_demise:
-    uptime_stats:
-      bonus_spell_damage:
-        cooldown_stat: AbilityCooldown
-        reason: "Passive proc: 250 magic damage / 9s CD"
-    comment: "Spell damage proc on ability cast. Note: bonus_spell_damage axiom is currently 0 gold_per_point."
 
   # -------------------------------------------------------------------------
   # Temporary buff fixes - stats wrongly counted as permanent
@@ -1790,6 +1767,7 @@ item_overrides:
         formula: "barrier_per_stack * duration / AbilityChargeRestoreTime"
         comment: "Barrier steady-state: per_stack × duration / charge_restore_time → absorb_amount axiom"
     ignored_stats:
+      damage_must_be_player_owned_or_roshan: { reason: "Trigger condition flag" }
       movement_speed_pct_on_stack_gain: { reason: "Consumed by hallowed_ms_avg custom_stat" }
       barrier_per_stack: { reason: "Consumed by hallowed_barrier custom_stat" }
       stack_threshold_damage: { reason: "Damage threshold to trigger barrier (0 = any damage)" }
@@ -1906,16 +1884,6 @@ item_overrides:
         type: active
         stats:
           - mana_gain
-
-  item_javelin:
-    ignored_stats:
-      bonus_chance: { reason: "Chance modifier for bonus_chance_damage (consumed by chance_stat)" }
-    abilities:
-      - name: "Pierce"
-        type: passive
-        stats:
-          - bonus_chance
-          - bonus_chance_damage
 
   item_shadow_amulet:
     ability_value: "item_cost:item_shadow_amulet"
@@ -2126,9 +2094,7 @@ item_overrides:
   item_vladmir:
     display_name: "Vladmir's Offering"
     ignored_stats:
-      damage_self: { reason: "Vladmir self damage aura" }
       lifesteal_creeps_tooltip: { reason: "Creep lifesteal tooltip display" }
-      lifesteal_self: { reason: "Vladmir self lifesteal" }
     abilities:
       - name: "Vladmir's Aura"
         type: aura
@@ -2137,8 +2103,6 @@ item_overrides:
           - mana_regen_aura
           - lifesteal_aura
           - damage_aura
-          - lifesteal_self
-          - damage_self
 
   item_force_staff:
     comment: "Push valued via displacement axiom (600u × 1.875 g/u)."
@@ -2249,7 +2213,7 @@ item_overrides:
       windwalk_movement_speed:
         cooldown_stat: AbilityCooldown
         duration_stat: windwalk_duration
-        reason: "Shadow Walk: +20 MS for 17s / 20s CD"
+        reason: "Shadow Walk: +16% MS for 17s / 20s CD"
       windwalk_bonus_damage:
         cooldown_stat: AbilityCooldown
         reason: "Shadow Walk: 175 instant damage / 20s CD"
@@ -2282,24 +2246,6 @@ item_overrides:
           - silence_duration
           - cc_silence
 
-  item_revenants_brooch:
-    display_name: "Revenant's Brooch"
-    comment: "Phantom Critical: magical crit. crit_multiplier=80 means +80% bonus (not total like Crystalys)."
-    custom_stats:
-      crit_expected_dps:
-        formula: "crit_chance / 100 * crit_multiplier"
-        comment: "30% × 80% = 24% DPS increase (Liquipedia confirms avg 24%)"
-    ignored_stats:
-      crit_chance: { reason: "Used in custom_stats crit formula" }
-      crit_multiplier: { reason: "Used in custom_stats crit formula" }
-    abilities:
-      - name: "Phantom Critical"
-        type: passive
-        stats:
-          - crit_chance
-          - crit_multiplier
-          - crit_expected_dps
-
   # -------------------------------------------------------------------------
   # -------------------------------------------------------------------------
   # Batch 12: Pipe, Lotus Orb, BFury, Moon Shard, BKB, S&Y, K&S, Y&K, Travels 2, Gungir
@@ -2308,10 +2254,8 @@ item_overrides:
     display_name: "Pipe of Insight"
     ignored_stats:
       barrier_block_creep: { reason: "Pipe barrier creep block amount" }
-      barrier_debuff_duration: { reason: "Pipe barrier debuff duration" }
       barrier_duration: { reason: "Barrier ability duration" }
       barrier_radius: { reason: "Pipe barrier effect radius" }
-      tooltip_resist: { reason: "Resistance tooltip display value" }
     abilities:
       - name: "Barrier"
         type: active
@@ -2402,13 +2346,13 @@ item_overrides:
           - bonus_attack_speed
 
   item_sange_and_yasha:
-    custom_stats:
-      melee_ms_bonus:
-        formula: "movement_speed_percent_bonus_melee * 0.5"
-        axiom: bonus_movement_speed_pct
-        comment: "Melee-only MS bonus, averaged across melee/ranged hero pool"
-    ignored_stats:
-      movement_speed_percent_bonus_melee: { reason: "Consumed by melee_ms_bonus custom_stat" }
+    switchable_stats:
+      movement_speed_percent_bonus:
+        multiplier: 0.5
+        reason: "Ranged-only stat - averaged for hero type distribution"
+      movement_speed_percent_bonus_melee:
+        multiplier: 0.5
+        reason: "Melee-only stat - averaged for hero type distribution"
     abilities:
       - name: "Passive Stats"
         type: passive
@@ -2436,14 +2380,15 @@ item_overrides:
           - manacost_reduction
 
   item_yasha_and_kaya:
-    custom_stats:
-      melee_ms_bonus:
-        formula: "movement_speed_percent_bonus_melee * 0.5"
-        axiom: bonus_movement_speed_pct
-        comment: "Melee-only MS bonus, averaged across melee/ranged hero pool"
+    switchable_stats:
+      movement_speed_percent_bonus:
+        multiplier: 0.5
+        reason: "Ranged-only stat - averaged for hero type distribution"
+      movement_speed_percent_bonus_melee:
+        multiplier: 0.5
+        reason: "Melee-only stat - averaged for hero type distribution"
     ignored_stats:
       cast_speed_pct: { reason: "Cast animation speed (Y&K only), utility not priced" }
-      movement_speed_percent_bonus_melee: { reason: "Consumed by melee_ms_bonus custom_stat" }
     abilities:
       - name: "Passive Stats"
         type: passive
@@ -2479,7 +2424,7 @@ item_overrides:
     custom_stats:
       cc_root:
         formula: "duration / sqrt(AbilityCooldown) * aura_avg_targets"
-        comment: "Eternal Chains root 2.0s (AoE) / sqrt(18s CD) × avg targets"
+        comment: "Eternal Chains root 2.0s (AoE) / sqrt(17s CD) × avg targets"
     ignored_stats:
       radius_tooltip: { reason: "Radius display tooltip" }
     abilities:
@@ -2507,6 +2452,7 @@ item_overrides:
       Illusion DPS via formula. Survivability discount 1.5x for 300% incoming dmg.
       Not valued: disjoint, basic dispel, splitpush, scouting, dodge.
     ignored_stats:
+      illusion_effectiveness: { reason: "Item Potency of illusions — on-hit effects of other items" }
       illusion_duration: { reason: "Consumed by illusion_dps formula" }
       images_count: { reason: "Consumed by illusion_dps formula" }
       images_do_damage_percent_melee: { reason: "Consumed by illusion_dps formula" }
@@ -2525,7 +2471,6 @@ item_overrides:
           - images_do_damage_percent_melee
           - images_do_damage_percent_ranged
           - images_take_damage_percent
-          - illusion_multiplier_pct
       - name: "Passive Stats"
         type: passive
         stats:
@@ -2537,6 +2482,7 @@ item_overrides:
 
   item_monkey_king_bar:
     ignored_stats:
+      bonus_chance_damage_illu: { reason: "Pierce damage for illusions" }
       bonus_chance: { reason: "Chance modifier for bonus_chance_damage (consumed by chance_stat)" }
     abilities:
       - name: "Pierce"
@@ -2584,7 +2530,6 @@ item_overrides:
         stats:
           - bonus_health
           - bonus_mana
-          - bonus_health_regen
           - bonus_mana_regen
 
   item_refresher:
@@ -2697,7 +2642,6 @@ item_overrides:
       duration: { reason: "Consumed by uptime calc for restoration_reduction" }
       enemy_hp_drain: { reason: "Consumed by soul_release_value formula" }
       enemy_slow_pct: { reason: "Spirit Vessel enemy slow (0% in 7.40c)" }
-      heal_reduction_enemy: { reason: "Duplicate of restoration_reduction_enemy" }
       soul_additional_charges: { reason: "Urn additional charges per kill" }
       soul_damage_amount: { reason: "Valued via ability_value (charge-based)" }
       soul_heal_amount: { reason: "Valued via ability_value (charge-based)" }
@@ -2710,7 +2654,6 @@ item_overrides:
           - soul_heal_amount
           - soul_damage_amount
           - restoration_reduction_enemy
-          - heal_reduction_enemy
           - enemy_hp_drain
           - enemy_slow_pct
       - name: "Passive Stats"
@@ -2780,19 +2723,18 @@ item_overrides:
       meteor_damage:
         formula: "(impact_damage_units + burn_dps_units * burn_duration) * 0.5 * aura_avg_targets / AbilityCooldown"
         axiom: damage
-        reason: "430 total AoE damage per cast, 24s CD, 0.5 channel, x1.5 AoE"
+        reason: "510 total AoE damage per cast, 24s CD, 0.5 channel, x1.5 AoE"
       meteor_slow:
         formula: "burn_slow * burn_duration * 0.5 * aura_avg_targets / AbilityCooldown"
         axiom: bonus_movement_speed_pct
-        reason: "20% slow for 6s AoE, 24s CD, 0.5 channel, x1.5 AoE"
+        reason: "15% slow for 6s AoE, 24s CD, 0.5 channel, x1.5 AoE"
     ignored_stats:
-      burn_dps_buildings: { reason: "Building-specific damage (valued via burn_dps_units)" }
+      building_damage_pct: { reason: "Damage share vs buildings" }
       burn_dps_units: { reason: "Consumed by meteor_damage formula" }
       burn_duration: { reason: "Consumed by meteor_damage/meteor_slow formulas" }
       burn_interval: { reason: "Burn tick interval (cosmetic)" }
       burn_slow: { reason: "Consumed by meteor_slow formula" }
       enemy_particles_visible: { reason: "Meteor Hammer enemy visibility flag" }
-      impact_damage_buildings: { reason: "Building-specific damage (valued via impact_damage_units)" }
       impact_damage_units: { reason: "Consumed by meteor_damage formula" }
       impact_radius: { reason: "Impact zone radius" }
       land_time: { reason: "Meteor Hammer land time" }
@@ -2802,11 +2744,9 @@ item_overrides:
       - name: "Meteor Hammer"
         type: active
         stats:
-          - burn_dps_buildings
           - burn_dps_units
           - burn_slow
           - stun_duration
-          - impact_damage_buildings
           - impact_damage_units
       - name: "Passive Stats"
         type: passive
@@ -2880,9 +2820,9 @@ item_overrides:
       - name: "Passive Stats"
         type: passive
         stats:
-          - bonus_all_stats
-          - bonus_armor
-          - bonus_hp_regen
+          - bonus_health
+          - bonus_intellect
+          - spell_lifesteal
           - spell_amp
 
   item_holy_locket:
@@ -2966,8 +2906,6 @@ item_overrides:
         comment: "Inhibit root 3s / sqrt(15s CD). Purge + slow not valued."
     ignored_stats:
       damage_per_burn: { reason: "Diffusal mana burn damage" }
-      feedback_mana_burn_illusion_melee: { reason: "Diffusal illusion mana burn (melee)" }
-      feedback_mana_burn_illusion_ranged: { reason: "Diffusal illusion mana burn (ranged)" }
       purge_rate: { reason: "Diffusal purge slow rate" }
       purge_root_duration: { reason: "Consumed by cc_root custom_stat" }
       purge_slow_duration: { reason: "Diffusal purge slow duration" }
@@ -2983,8 +2921,6 @@ item_overrides:
         stats:
           - feedback_mana_burn
           - damage_per_burn
-          - feedback_mana_burn_illusion_melee
-          - feedback_mana_burn_illusion_ranged
       - name: "Passive Stats"
         type: passive
         stats:
@@ -3033,8 +2969,11 @@ item_overrides:
       empower_slow:
         formula: "slow * slow_duration / AbilityCooldown"
         axiom: bonus_movement_speed_pct
-        comment: "Empower Spell: 30% slow × 3s / 9s CD"
+        comment: "Empower Spell: 40% slow × 2s / 8s CD"
     ignored_stats:
+      bonus_heal: { reason: "Caduceus-only effect, zero here" }
+      haste: { reason: "Caduceus-only effect, zero here" }
+      haste_duration: { reason: "Caduceus-only effect, zero here" }
       bonus_per_kill: { reason: "Bonus gained per kill" }
       kill_bonus_window: { reason: "Phylactery kill bonus window" }
       max_kill_bonus: { reason: "Maximum kill bonus cap" }
@@ -3067,7 +3006,7 @@ item_overrides:
         stats:
           - bonus_agility
           - bonus_evasion
-          - bonus_attack_speed_pct
+          - bonus_attack_speed
           - bonus_damage
 
   item_skadi:
@@ -3098,7 +3037,6 @@ item_overrides:
           - cold_attack_slow_ranged
           - cold_duration
           - restoration_reduction
-          - heal_reduction
       - name: "Passive Stats"
         type: passive
         stats:
@@ -3111,14 +3049,16 @@ item_overrides:
     custom_stats:
       witch_blade_dot:
         formula: "int_damage_multiplier * bonus_intellect * slow_duration / AbilityCooldown"
-        reason: "Witch Blade DoT: 0.75*INT per tick, 4 ticks, CD 9s uptime"
+        reason: "Witch Blade DoT: 0.85*INT per tick, 4 ticks, CD 9s uptime"
       witch_blade_slow:
         formula: "slow * slow_duration / AbilityCooldown"
         reason: "Witch Blade slow 25% for 4s / 9s CD"
       magic_corruption:
         formula: "active_mres_reduction"
-        reason: "Magic Corruption -20% mres, always active on attacked target"
+        reason: "Magic Corruption -15% mres, always active on attacked target"
     ignored_stats:
+      reduction_duration: { reason: "Magic Corruption duration, always active on attacked target" }
+      building_effectiveness_pct: { reason: "Damage share vs buildings" }
       int_damage_multiplier: { reason: "Valued via custom_stats witch_blade_dot" }
       active_mres_reduction: { reason: "Valued via custom_stats magic_corruption" }
       passive_cooldown: { reason: "Consumed by custom_stats formulas" }
@@ -3248,6 +3188,11 @@ item_overrides:
       bonus_movement_speed:
         multiplier: 0.75
         reason: "Break reduces MS from 65 to 40 in combat. Weighted average ~75%"
+    uptime_stats:
+      broken_health_regen:
+        manual_uptime: 0.5
+        stat_as: bonus_health_regen
+        reason: "Respite: regen while the bonus is lost, the other half of the time"
     ignored_stats:
       break_count: { reason: "Tranquil Boots break count" }
       break_threshold: { reason: "Tranquil Boots break threshold" }
@@ -3267,6 +3212,7 @@ item_overrides:
           - break_count
           - break_threshold
           - broken_movement_speed
+          - broken_health_regen
       - name: "Passive Stats"
         type: passive
         stats:
@@ -3278,8 +3224,8 @@ item_overrides:
     uptime_stats:
       replenish_amount:
         cooldown_stat: AbilityCooldown
-        reason: "150 mana / 55s CD to team. Priced as aura regen equivalent"
-    comment: "Replenish: 150 mana to allies every 55s. Valued as aura_mana_regen with CD uptime."
+        reason: "150 mana / 50s CD to team. Priced as aura regen equivalent"
+    comment: "Replenish: 150 mana to allies every 50s. Valued as aura_mana_regen with CD uptime."
     ignored_stats:
       replenish_radius: { reason: "Arcane Boots mana restore radius" }
     abilities:
@@ -3301,7 +3247,7 @@ item_overrides:
 
   # -------------------------------------------------------------------------
   # Batch 17: Guardian Greaves, Bloodstone, Nullifier, Hurricane Pike,
-  #           Radiance, Harpoon, Satanic, Ethereal Blade, Mjollnir, Helm of the Overlord
+  #           Radiance, Harpoon, Satanic, Ethereal Blade, Mjollnir
   # -------------------------------------------------------------------------
   item_guardian_greaves:
     uptime_stats:
@@ -3314,8 +3260,6 @@ item_overrides:
         stat_as: replenish_amount
         reason: "Mend: 200 mana / 45s CD to team. Priced as aura mana regen equivalent"
     ignored_stats:
-      aura_bonus_threshold: { reason: "Guardian Greaves HP threshold" }
-      aura_health_regen_bonus: { reason: "Guardian Greaves low HP regen bonus" }
       max_health_pct_heal_amount: { reason: "Guardian Greaves max HP heal percent" }
       replenish_radius: { reason: "Arcane Boots mana restore radius" }
     abilities:
@@ -3332,8 +3276,6 @@ item_overrides:
           - aura_health_regen
           - aura_mana_regen
           - aura_radius
-          - aura_health_regen_bonus
-          - aura_bonus_threshold
       - name: "Passive Stats"
         type: passive
         stats:
@@ -3372,7 +3314,7 @@ item_overrides:
     comment: "Nullify active (mute + continuous dispel + slow) not valued — unique anti-buff mechanic"
     ignored_stats:
       mute_duration: { reason: "Nullifier mute effect duration" }
-      slow_interval_duration: { reason: "Nullifier slow reapply interval" }
+      knockback_reduction: { reason: "Resistance to allied forced movement — no axiom" }
       slow_pct: { reason: "Slow percentage" }
     abilities:
       - name: "Nullify"
@@ -3381,7 +3323,7 @@ item_overrides:
           - mute_duration
           - projectile_speed
           - slow_pct
-          - slow_interval_duration
+          - knockback_reduction
       - name: "Passive Stats"
         type: passive
         stats:
@@ -3451,7 +3393,6 @@ item_overrides:
           - bonus_damage
           - bonus_strength
           - bonus_agility
-          - bonus_intellect
           - bonus_mana_regen
 
   item_ethereal_blade:
@@ -3527,45 +3468,6 @@ item_overrides:
           - bonus_damage
           - bonus_attack_speed
 
-  item_helm_of_the_overlord:
-    ability_not_evaluated: true
-    comment: "Dominate ability not valued — creep combat value too hero/creep-dependent"
-    ignored_stats:
-      bounty_gold: { reason: "Gold bounty value" }
-      bounty_pct: { reason: "HotD creep bounty percentage" }
-      count_limit: { reason: "HotD dominated creep limit" }
-      creep_ability_level_increase: { reason: "HotD creep ability level increase" }
-      creep_bonus_armor: { reason: "Dominated creep armor" }
-      creep_bonus_hp_regen: { reason: "HotD creep HP regen bonus" }
-      creep_bonus_mp_regen: { reason: "HotD creep mana regen bonus" }
-      creep_damage_taken_cooldown: { reason: "HotD creep damage taken cooldown" }
-      health_min: { reason: "Minimum creep health" }
-      is_overlord: { reason: "Helm of Overlord flag" }
-      speed_base: { reason: "Base creep movement speed" }
-    abilities:
-      - name: "Dominate"
-        type: active
-        stats:
-          - health_min
-          - speed_base
-          - bounty_gold
-          - creep_bonus_damage
-          - creep_bonus_hp_regen
-          - creep_bonus_mp_regen
-          - creep_bonus_armor
-          - model_scale
-          - count_limit
-          - creep_ability_level_increase
-          - is_overlord
-          - creep_damage_taken_cooldown
-          - bounty_pct
-      - name: "Passive Stats"
-        type: passive
-        stats:
-          - bonus_stats
-          - bonus_armor
-          - bonus_regen
-
   item_disperser:
     custom_stats:
       suppress_slow:
@@ -3582,8 +3484,6 @@ item_overrides:
       ally_effect_duration: { reason: "Disperser ally effect duration" }
       damage_per_burn: { reason: "Diffusal mana burn damage" }
       enemy_effect_duration: { reason: "Consumed by suppress_slow custom_stat" }
-      feedback_mana_burn_illusion_melee: { reason: "Diffusal illusion mana burn (melee)" }
-      feedback_mana_burn_illusion_ranged: { reason: "Diffusal illusion mana burn (ranged)" }
       movement_speed_buff_rate: { reason: "Disperser movement speed buff rate" }
       purge_rate: { reason: "Diffusal purge slow rate" }
       purge_root_duration: { reason: "Diffusal/Disperser root duration" }
@@ -3603,8 +3503,6 @@ item_overrides:
         stats:
           - damage_per_burn
           - feedback_mana_burn
-          - feedback_mana_burn_illusion_melee
-          - feedback_mana_burn_illusion_ranged
       - name: "Passive Stats"
         type: passive
         stats:
@@ -3636,3 +3534,232 @@ item_overrides:
           - bonus_intellect
           - bonus_mana_regen
           - bonus_movement_speed
+
+  # -------------------------------------------------------------------------
+  # Added in 7.42: Bloodslinger, Ristul's Devotion, Caduceus,
+  #                Sabatons of Mordiggian, Skypiercer, Starforge
+  # -------------------------------------------------------------------------
+
+  item_bloodslinger:
+    comment: "Sling Grenade: AoE damage and slow averaged over cooldown, minus its health cost."
+    custom_stats:
+      grenade_damage:
+        formula: "((impact_damage + damage_over_time * debuff_duration) * aura_avg_targets - AbilityHealthCost) / AbilityCooldown"
+        reason: "Grenade: 125 AoE damage minus 100 HP cost / 30s CD"
+      grenade_slow:
+        formula: "-1 * (movespeed_slow_max + movespeed_slow_min) / 2 * debuff_duration * aura_avg_targets / AbilityCooldown"
+        reason: "Grenade: slow fades 30% to 15% over 5s / 30s CD, AoE"
+    ignored_stats:
+      damage_over_time: { reason: "Consumed by grenade_damage formula" }
+      debuff_duration: { reason: "Consumed by grenade formulas" }
+      impact_damage: { reason: "Consumed by grenade_damage formula" }
+      movespeed_slow_max: { reason: "Consumed by grenade_slow formula" }
+      movespeed_slow_min: { reason: "Consumed by grenade_slow formula" }
+      speed: { reason: "Projectile travel speed" }
+      tick_rate: { reason: "Damage tick interval" }
+    abilities:
+      - name: "Sling Grenade"
+        type: active
+        stats:
+          - grenade_damage
+          - grenade_slow
+      - name: "Passive Stats"
+        type: passive
+        stats:
+          - bonus_health
+          - bonus_intellect
+          - bonus_mana_regen
+
+  item_ristuls_devotion:
+    display_name: "Ristul's Devotion"
+    ignored_stats:
+      lifesteal_creeps_tooltip: { reason: "Creep lifesteal tooltip display" }
+    abilities:
+      - name: "Ristul's Aura"
+        type: aura
+        stats:
+          - armor_aura
+          - mana_regen_aura
+          - lifesteal_aura
+          - spell_lifesteal_aura
+          - damage_aura
+      - name: "Passive Stats"
+        type: passive
+        stats:
+          - armor
+          - mana_regen
+
+  item_caduceus:
+    comment: "Push valued as Force Staff. Empower Spell valued as Phylactery, heal priced as damage."
+    custom_stats:
+      empower_slow:
+        formula: "slow * slow_duration / enemy_proc_cooldown"
+        reason: "Empower Spell on enemy: 40% slow × 2s / 8s CD"
+      empower_haste:
+        formula: "haste * haste_duration / ally_proc_cooldown"
+        reason: "Empower Spell on ally: 20% MS × 2s / 8s CD"
+      empower_heal:
+        formula: "bonus_heal"
+        reason: "Empower Spell on ally: 1 HP healed = 1 damage"
+    ignored_stats:
+      ally_proc_cooldown: { reason: "Consumed by empower_haste formula" }
+      bonus_heal: { reason: "Consumed by empower_heal formula" }
+      enemy_cast_range: { reason: "Force Staff enemy cast range" }
+      enemy_proc_cooldown: { reason: "Consumed by empower_slow formula" }
+      haste: { reason: "Consumed by empower_haste formula" }
+      haste_duration: { reason: "Consumed by empower_haste formula" }
+      push_time: { reason: "Force Staff push duration" }
+      slow: { reason: "Consumed by empower_slow formula" }
+    abilities:
+      - name: "Force"
+        type: active
+        stats:
+          - push_length
+      - name: "Empower Spell"
+        type: passive
+        stats:
+          - bonus_spell_damage
+          - empower_slow
+          - empower_heal
+          - empower_haste
+      - name: "Passive Stats"
+        type: passive
+        stats:
+          - bonus_strength
+          - bonus_agility
+          - bonus_intellect
+          - bonus_health
+          - bonus_health_regen
+          - bonus_mana_regen
+
+  item_berserkers_sabatons:
+    display_name: "Sabatons of Mordiggian"
+    comment: "Toggle valued as Armlet: 50% uptime with HP drain penalty. Movement speed differs by hero attack type, both halves at 50%."
+    switchable_stats:
+      bonus_movement_speed_melee:
+        multiplier: 0.5
+        reason: "Melee-only stat - averaged for hero type distribution"
+      bonus_movement_speed_ranged:
+        multiplier: 0.5
+        reason: "Ranged-only stat - averaged for hero type distribution"
+      phase_movement_speed:
+        multiplier: 0.5
+        reason: "Melee-only stat - averaged for hero type distribution"
+      phase_movement_speed_range:
+        multiplier: 0.5
+        reason: "Ranged-only stat - averaged for hero type distribution"
+    uptime_stats:
+      unholy_bonus_strength:
+        manual_uptime: 0.5
+        reason: "Mordiggian's Oath toggle: +30 STR, assumed 50% uptime"
+      unholy_bonus_damage:
+        manual_uptime: 0.5
+        reason: "Mordiggian's Oath toggle: +40 damage, assumed 50% uptime"
+      unholy_bonus_armor:
+        manual_uptime: 0.5
+        reason: "Mordiggian's Oath toggle: +5 armor, assumed 50% uptime"
+      phase_movement_speed:
+        manual_uptime: 0.5
+        stat_as: bonus_movement_speed_pct
+        reason: "Mordiggian's Oath toggle: +20% MS (melee), assumed 50% uptime"
+      phase_movement_speed_range:
+        manual_uptime: 0.5
+        stat_as: bonus_movement_speed_pct
+        reason: "Mordiggian's Oath toggle: +10% MS (ranged), assumed 50% uptime"
+      unholy_health_drain_per_second:
+        manual_uptime: 0.5
+        stat_as: penalty_health_regen
+        reason: "HP drain penalty: -45 HP/s, assumed 50% uptime"
+    ignored_stats:
+      toggle_cooldown: { reason: "Toggle cooldown" }
+      unholy_bonus_slow_resistance: { reason: "Scales with current HP, same treatment as Armlet" }
+      unholy_health_drain_pct_per_second: { reason: "Zero in game data" }
+    abilities:
+      - name: "Mordiggian's Oath"
+        type: active
+        stats:
+          - unholy_bonus_strength
+          - unholy_bonus_damage
+          - unholy_bonus_armor
+          - unholy_health_drain_per_second
+          - phase_movement_speed
+          - phase_movement_speed_range
+      - name: "Passive Stats"
+        type: passive
+        stats:
+          - bonus_movement_speed_melee
+          - bonus_movement_speed_ranged
+          - bonus_damage
+          - bonus_attack_speed
+          - bonus_armor
+          - bonus_health_regen
+
+  item_skypiercer:
+    comment: "Disarm valued with Riposte always active (enemy hero in range), so its value is an upper bound."
+    custom_stats:
+      cc_disarm:
+        formula: "disarm_duration / sqrt(AbilityCooldown / (1 + buff_cooldown_acceleration_pct / 100))"
+        comment: "Disarm 3s / sqrt(15s CD / 2.25 Riposte acceleration)"
+    ignored_stats:
+      buff_cooldown_acceleration_pct: { reason: "Consumed by cc_disarm formula" }
+      close_radius: { reason: "Riposte trigger radius" }
+      disarm_duration: { reason: "Consumed by cc_disarm formula" }
+    abilities:
+      - name: "Disarm"
+        type: active
+        stats:
+          - cc_disarm
+      - name: "Passive Stats"
+        type: passive
+        stats:
+          - bonus_strength
+          - bonus_armor
+          - bonus_health_regen
+          - bonus_evasion
+          - slow_resistance
+          - hp_regen_amp
+
+  item_starforge:
+    comment: "Active valued as Meteor Hammer plus %HP impact. Celestial Flare passive not valued — depends on the hero's own disables."
+    custom_stats:
+      meteor_stun:
+        formula: "stun_duration / sqrt(AbilityCooldown) * 0.5 * aura_avg_targets"
+        reason: "0.75s AoE stun, 24s CD, 0.5 channel discount, x1.5 AoE"
+      meteor_damage:
+        formula: "(impact_damage_units + impact_damage_units_pct_health / 100 * expected_enemy_hp + burn_dps_units * burn_duration) * 0.5 * aura_avg_targets / AbilityCooldown"
+        reason: "150 + 15% max HP + 360 burn per cast, 24s CD, 0.5 channel, x1.5 AoE"
+      meteor_slow:
+        formula: "burn_slow * burn_duration * 0.5 * aura_avg_targets / AbilityCooldown"
+        reason: "15% slow for 6s AoE, 24s CD, 0.5 channel, x1.5 AoE"
+    ignored_stats:
+      building_damage_pct: { reason: "Damage share vs buildings" }
+      burn_dps_units: { reason: "Consumed by meteor_damage formula" }
+      burn_duration: { reason: "Consumed by meteor_damage/meteor_slow formulas" }
+      burn_interval: { reason: "Burn tick interval" }
+      burn_per_second: { reason: "Celestial Flare damage — not valued" }
+      burn_slow: { reason: "Consumed by meteor_slow formula" }
+      enemy_particles_visible: { reason: "Enemy visibility flag" }
+      impact_damage_units: { reason: "Consumed by meteor_damage formula" }
+      impact_damage_units_pct_health: { reason: "Consumed by meteor_damage formula" }
+      impact_radius: { reason: "Impact zone radius" }
+      land_time: { reason: "Meteor land time" }
+      max_duration: { reason: "Channel duration" }
+      passive_burn_interval: { reason: "Celestial Flare tick interval" }
+      passive_debuff_duration: { reason: "Celestial Flare duration — not valued" }
+      slow_pct: { reason: "Celestial Flare slow — not valued" }
+      stun_duration: { reason: "Consumed by meteor_stun formula" }
+    abilities:
+      - name: "Meteor Hammer"
+        type: active
+        stats:
+          - meteor_stun
+          - meteor_damage
+          - meteor_slow
+      - name: "Passive Stats"
+        type: passive
+        stats:
+          - bonus_strength
+          - bonus_agility
+          - bonus_intellect
+          - spell_amp
+          - mana_regen_multiplier
