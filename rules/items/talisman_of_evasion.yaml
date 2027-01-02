@@ -1,0 +1,4 @@
+item_talisman_of_evasion:
+  checked_by: agent
+  stats:
+    - {benefit: evasion, unit: pct, amount: bonus_evasion}

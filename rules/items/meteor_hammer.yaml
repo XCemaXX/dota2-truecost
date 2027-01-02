@@ -1,0 +1,12 @@
+item_meteor_hammer:
+  checked_by: agent
+  text: "The stun, the damage and the slow hit an average group. A part of the casts is lost: enemies can stop the channel."
+  stats:
+    - {benefit: strength, unit: flat, amount: bonus_strength}
+    - {benefit: agility, unit: flat, amount: bonus_agility}
+    - {benefit: intellect, unit: flat, amount: bonus_intellect}
+    - {benefit: spell_amp, unit: pct, amount: spell_amp}
+    - {benefit: mana_regen_amp, unit: pct, amount: mana_regen_multiplier}
+  abilities:
+    Meteor Hammer:
+      use: meteor

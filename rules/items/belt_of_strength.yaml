@@ -1,0 +1,4 @@
+item_belt_of_strength:
+  checked_by: agent
+  stats:
+    - {benefit: strength, unit: flat, amount: bonus_strength}

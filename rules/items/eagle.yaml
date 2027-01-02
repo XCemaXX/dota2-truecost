@@ -1,0 +1,4 @@
+item_eagle:
+  checked_by: agent
+  stats:
+    - {benefit: agility, unit: flat, amount: bonus_agility}

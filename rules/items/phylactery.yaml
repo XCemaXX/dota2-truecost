@@ -1,0 +1,21 @@
+item_phylactery:
+  checked_by: agent
+  stats:
+    - {benefit: all_stats, unit: flat, amount: bonus_all_stats}
+    - {benefit: health_regen, unit: flat, amount: bonus_health_regen}
+    - {benefit: mana_regen, unit: flat, amount: bonus_mana_regen}
+  abilities:
+    Empower Spell:
+      to: enemy
+      effects:
+        - benefit: spell_damage
+          unit: flat
+          amount: bonus_spell_damage
+          when: {cast: AbilityCooldown}
+          text: "Extra damage of a targeted spell, spread over the cooldown."
+        - benefit: move_speed
+          unit: pct
+          amount: slow
+          when: {cast: AbilityCooldown, lasts: slow_duration}
+          text: "Slows the target for {slow_duration} s. A slow is priced as the same speed for us."
+          note: "Starts by itself, so it is always in time."

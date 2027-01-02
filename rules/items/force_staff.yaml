@@ -1,0 +1,15 @@
+item_force_staff:
+  checked_by: agent
+  text: "The push costs as a jump of the same distance, {push_length}."
+  stats:
+    - {benefit: intellect, unit: flat, amount: bonus_intellect}
+    - {benefit: health, unit: flat, amount: bonus_health}
+  abilities:
+    Force:
+      effects:
+        - {benefit: displacement, unit: flat, amount: push_length, to: self, when: once, text: "Pushes a hero. Priced by the distance.", note: "The price comes from a jump item, its cooldown is already in the price."}
+      skip:
+        - {keys: [AbilityCooldown], reason: cooldown, note: "The price of displacement holds the cooldown of its anchor."}
+        - {keys: [push_time], reason: timing}
+        - {keys: [enemy_cast_range], reason: area}
+        - {keys: [AbilityManaCost], reason: resource}

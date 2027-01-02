@@ -1,0 +1,10 @@
+item_basher:
+  checked_by: agent
+  stats:
+    - {benefit: attack_damage, unit: flat, amount: bonus_damage}
+    - {benefit: strength, unit: flat, amount: bonus_strength}
+  abilities:
+    Bash:
+      use: bash
+      skip:
+        - {keys: [AbilityCooldown], reason: cooldown, note: "The same number as bash_cooldown."}

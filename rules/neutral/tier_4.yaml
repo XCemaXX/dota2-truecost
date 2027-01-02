@@ -1,0 +1,139 @@
+item_fallen_sky:
+  checked_by: agent
+  text: "A jump, a stun and damage to an average group."
+  abilities:
+    Fallen Sky:
+      to: enemies
+      when: {cast: AbilityCooldown}
+      times: [cast_in_fight, aura_avg_targets]
+      effects:
+        - {benefit: stun, unit: s, amount: stun_duration, text: "Stuns every enemy in the area."}
+        - {benefit: spell_damage, unit: flat, amount: impact_damage_units, text: "Damage of the impact, once per cast."}
+        - {benefit: spell_damage, unit: flat, amount: burn_dps_units * burn_duration, text: "Burn damage over {burn_duration} s."}
+      skip:
+        - {keys: [impact_damage_buildings, burn_dps_buildings], reason: buildings}
+        - {keys: [burn_interval, land_time, max_duration], reason: timing}
+        - {keys: [impact_radius], reason: area, covered_by: aura_avg_targets}
+        - {keys: [blink_damage_cooldown], reason: not_counted, note: "Damage from a hero blocks it for this time, as for Blink Dagger."}
+    Jump:
+      effects:
+        - {benefit: displacement, unit: flat, amount: AbilityCastRange, to: self, when: once, text: "The hero lands at the target area. Priced by the longest distance.", note: "The price comes from a jump item, its cooldown is already in the price."}
+
+item_flicker:
+  checked_by: agent
+  abilities:
+    Flicker:
+      effects:
+        - {benefit: displacement, unit: flat, amount: (min_range + max_range) / 2, to: self, when: once, text: "Teleports the hero forward by a random distance. Priced by the mean one. After fresh damage it does not move the hero, the model ignores it.", note: "The price comes from a jump item, its cooldown is already in the price."}
+      unpriced:
+        - {why: "A basic dispel of the owner. No basic item sells it, so it has no price."}
+      skip:
+        - {keys: [AbilityCooldown], reason: cooldown, note: "The price of displacement holds the cooldown of its anchor."}
+
+item_minotaur_horn:
+  checked_by: agent
+  text: "The same protection as of Black King Bar, priced the same way."
+  abilities:
+    Lesser Avatar:
+      to: self
+      times: [cast_when_ready]
+      effects:
+        - {benefit: spell_immunity, unit: s, amount: duration, when: {cast: AbilityCooldown}, text: "No debuffs from enemy spells for {duration} s."}
+        - {benefit: magic_resistance, unit: pct, amount: magic_resist, when: {cast: AbilityCooldown, lasts: duration}, text: "Less magic damage for the same time."}
+      unpriced:
+        - {why: "Also removes weak debuffs. The model has no price for a dispel."}
+        - {why: "Also stops pure damage. No basic item sells it, so it has no price."}
+      skip:
+        - {keys: [model_scale], reason: visual}
+
+item_mind_breaker:
+  checked_by: agent
+  abilities:
+    Silence Strike:
+      effects:
+        - {benefit: silence, unit: s, amount: duration, to: enemy, when: {cast: AbilityCooldown}, times: [attack_uptime], text: "An attack silences the target for {duration} s.", note: "Starts by itself, but needs an attack on a hero."}
+
+item_divine_regalia:
+  checked_by: author
+  text: "Counted as Divine Rapier: the whole bonus. Rapier then loses its price for the drop at death. This item breaks at death, but it has no price to lose."
+  abilities:
+    Exalted:
+      to: self
+      when: always
+      effects:
+        - {benefit: attack_damage, unit: pct, amount: outgoing_damage, text: "More damage of attacks."}
+        - {benefit: spell_amp, unit: pct, amount: outgoing_damage, text: "More damage of spells."}
+      unpriced:
+        - {why: "The first death breaks the item for good and takes the enchantment. The loss has no price, so the value is too high."}
+
+item_heavy_blade:
+  checked_by: agent
+  abilities:
+    Subjugate:
+      effects:
+        - {benefit: attack_damage, unit: flat, amount: damage / 100 * expected_enemy_mana, to: self, when: always, text: "Every attack deals magic damage from the maximum mana of the target. Priced as attack damage."}
+    Cleanse:
+      unpriced:
+        - {keys: [AbilityCooldown], why: "Removes debuffs of allies and buffs of enemies in an area. No basic item sells a dispel, so it has no price."}
+      skip:
+        - {keys: [radius], reason: area}
+        - {keys: [AbilityManaCost], reason: resource}
+
+item_helm_of_the_hivemind:
+  checked_by: agent
+  abilities:
+    Brood Awakening:
+      unpriced:
+        - {keys: [cast_range, bonus_cast_range], why: "No basic item sells cast range, so it has no price."}
+        - {keys: [hp_loss_pct], why: "A loss of maximum health for every owner of this item in the match. The model does not know how many there are."}
+
+item_dezun_bloodrite:
+  checked_by: agent
+  abilities:
+    Blood Invocation:
+      unpriced:
+        - {keys: [aoe_pct], why: "Larger areas of spells, in percent. The model knows a price of a flat radius only, and not the radius of the spells of a hero."}
+        - {keys: [health_pct], why: "Spells also take health. The model does not know how much mana a hero spends."}
+
+item_conjurers_catalyst:
+  checked_by: agent
+  abilities:
+    Spellover:
+      effects:
+        - {benefit: spell_damage, unit: flat, amount: damage * enemy_spell_damage / damage_threshold * (aura_avg_targets - 1), to: enemy, when: always, text: "Spell damage to one enemy also hurts the heroes near it. Counted from the spell damage of an average hero.", note: "The amount is per second: how often an average hero reaches the threshold. The target itself takes nothing."}
+      skip:
+        - {keys: [damage_creep], reason: creeps}
+        - {keys: [damage_aoe], reason: area}
+        - {keys: [duration], reason: timing}
+        - {keys: [cooldown], reason: cooldown, note: "Much shorter than the time to reach the threshold."}
+
+item_giants_ring:
+  checked_by: agent
+  abilities:
+    Giant's Foot:
+      unpriced:
+        - {keys: [pct_str_damage_per_second], why: "Damage only to units right under the hero. The model does not know how long an enemy stays there."}
+        - {why: "The hero walks over any terrain. No basic item sells it, so it has no price."}
+      skip:
+        - {keys: [damage_radius], reason: area}
+        - {keys: [model_scale], reason: visual}
+
+item_demonicon:
+  checked_by: agent
+  abilities:
+    Greater Demonic Summoning:
+      unpriced:
+        - {keys: [summon_duration, AbilityCooldown], why: "Calls four creeps that fight for the owner. The model has no price for a creep."}
+
+item_riftshadow_prism:
+  checked_by: agent
+  abilities:
+    Refract:
+      to: self
+      times: [cast_in_fight]
+      effects:
+        - {benefit: attack_damage, unit: pct, amount: outgoing_damage, when: {cast: AbilityCooldown, lasts: duration}, times: [illusion_survival], text: "An illusion attacks for {duration} s. Priced as attack damage of the hero."}
+        - {cost: heal, unit: flat, amount: health_cost / 100 * expected_max_hp * (1 - missing_hp_share), when: {cast: AbilityCooldown}, text: "A cast takes a share of the current health."}
+      skip:
+        - {keys: [incoming_damage], reason: other, covered_by: illusion_survival, note: "The illusion takes more damage."}
+        - {keys: [illusion_effectiveness], reason: not_counted, note: "Effects of other items on the illusion. The model does not count these effects."}

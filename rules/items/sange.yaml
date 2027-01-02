@@ -1,0 +1,6 @@
+item_sange:
+  checked_by: agent
+  stats:
+    - {benefit: strength, unit: flat, amount: bonus_strength}
+    - {benefit: slow_resistance, unit: pct, amount: slow_resistance}
+    - {benefit: health_regen_amp, unit: pct, amount: hp_regen_amp}

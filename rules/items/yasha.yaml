@@ -1,0 +1,6 @@
+item_yasha:
+  checked_by: agent
+  stats:
+    - {benefit: agility, unit: flat, amount: bonus_agility}
+    - {benefit: attack_speed, unit: flat, amount: bonus_attack_speed}
+    - {benefit: move_speed, unit: pct, amount: movement_speed_percent_bonus}

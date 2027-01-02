@@ -1,0 +1,8 @@
+item_butterfly:
+  checked_by: agent
+  stats:
+    - {benefit: agility, unit: flat, amount: bonus_agility}
+    - {benefit: evasion, unit: pct, amount: bonus_evasion}
+    - {benefit: attack_speed, unit: flat, amount: bonus_attack_speed, since: 7.42a}
+    - {benefit: attack_damage, unit: flat, amount: bonus_damage}
+    - {benefit: attack_speed, unit: pct, amount: bonus_attack_speed_pct, until: 7.41e, note: "Wiki, changes of 7.42: a percent of the base attack speed. The same key of Drum of Endurance is flat. The price counts the attack speed of other items too, a small overcount."}

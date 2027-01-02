@@ -1,0 +1,168 @@
+# Price of one unit of each concept, for one hero. Without a hero: the mean of all heroes.
+# shop: a basic item sells only this. rest: the price of an item minus its other effects.
+# link: a formula of other prices (x = flat, x_pct = percent), assumptions, cost(item) and hero numbers:
+#   names of data/attribute_conversions.yaml, damage_per_str / _agi / _int, primary_str / _agi / _int (1 or 0).
+# one_time: never `always` in a rule. per_second: never `once`, the amount is a flow.
+
+strength:
+  name: "Strength"
+  group: attributes
+  flat:
+    link: health_per_str * health + health_regen_per_str * health_regen + damage_per_str * attack_damage
+    why: "The sum of what one point gives. Damage depends on the type of the hero, here is the mean of all heroes."
+agility:
+  name: "Agility"
+  group: attributes
+  flat:
+    link: armor_per_agi * armor + attack_speed_per_agi * attack_speed + damage_per_agi * attack_damage
+    why: "The sum of what one point gives, as for strength."
+intellect:
+  name: "Intellect"
+  group: attributes
+  flat:
+    link: mana_per_int * mana + mana_regen_per_int * mana_regen + magic_resistance_pct_per_int * magic_resistance_pct + damage_per_int * attack_damage
+    why: "The sum of what one point gives, as for strength."
+primary_attribute:
+  name: "Primary Attribute"
+  group: attributes
+  flat:
+    link: primary_str * strength + primary_agi * agility + primary_int * intellect
+    why: "The attribute that a hero picks when it can pick any. A universal hero picks strength, it gives it the most."
+all_stats:
+  name: "All Stats"
+  group: attributes
+  flat: {link: strength + agility + intellect, why: "One point gives one point of each attribute. Diadem sells it much cheaper: a discount of Valve."}
+
+health:
+  {name: "Health", group: defense, flat: {shop: item_vitality_booster, why: "The clean item with the price nearest to 1000 gold."}}
+mana:
+  {name: "Mana", group: utility, flat: {shop: item_energy_booster, why: "The clean item with the price nearest to 1000 gold."}}
+health_regen:
+  {name: "Health Regen", group: sustain, flat: {shop: item_ring_of_health, why: "The clean item with the price nearest to 1000 gold."}}
+mana_regen:
+  {name: "Mana Regen", group: sustain, flat: {shop: item_void_stone, why: "The clean item with the price nearest to 1000 gold."}}
+health_regen_amp:
+  name: "Health Regen Amp"
+  group: sustain
+  pct: {link: health_regen * expected_hp_regen / 100, why: "One percent of an expected regeneration."}
+mana_regen_amp:
+  name: "Mana Regen Amp"
+  group: sustain
+  pct: {link: mana_regen * expected_mana_regen / 100, why: "One percent of an expected regeneration."}
+max_mana:
+  name: "Max Mana"
+  group: utility
+  pct: {link: mana * expected_mana_pool / 100, why: "One percent of an expected mana pool."}
+max_health_regen:
+  name: "Max Health Regen"
+  group: sustain
+  pct: {link: health_regen * expected_max_hp / 100, why: "One percent of the maximum health every second."}
+missing_health_regen:
+  name: "Missing Health Regen"
+  group: sustain
+  pct: {link: health_regen * expected_max_hp * missing_hp_share / 100, why: "One percent of the missing health every second."}
+lifesteal:
+  {name: "Lifesteal", group: sustain, pct: {shop: item_lifesteal, why: "The only item with lifesteal only."}}
+spell_lifesteal:
+  {name: "Spell Lifesteal", group: sustain, pct: {shop: item_voodoo_mask, why: "The only item with spell lifesteal only."}}
+heal:
+  name: "Heal"
+  group: sustain
+  per_second: true
+  flat: {link: health_regen, why: "Health per second of the cooldown is regeneration, it works out of a fight too."}
+heal_reduction:
+  name: "Heal Reduction"
+  group: sustain
+  pct: {link: health_regen_amp_pct, why: "Lower bound: less healing for an enemy is worth at least the same regeneration for us."}
+
+attack_damage:
+  name: "Attack Damage"
+  group: offense
+  flat: {shop: item_broadsword, why: "The clean item with the price nearest to 1000 gold."}
+  pct: {link: attack_damage * expected_attack_damage / 100, why: "One percent of an expected attack damage."}
+attack_speed:
+  name: "Attack Speed"
+  group: offense
+  flat: {shop: item_blitz_knuckles, why: "The clean item with the price nearest to 1000 gold."}
+  pct: {link: attack_speed * expected_attack_speed / 100, why: "One percent of an expected attack speed."}
+armor_reduction:
+  {name: "Armor Reduction", group: offense, flat: {link: armor, why: "One armor less on an enemy is worth one armor more on the owner."}}
+mana_burn:
+  name: "Mana Burn"
+  group: offense
+  flat: {link: attack_damage, why: "Burned mana is also damage of the attack."}
+
+spell_damage:
+  name: "Spell Damage"
+  group: offense
+  per_second: true
+  flat: {link: attack_damage / attacks_per_second, why: "Damage per second of a spell costs as damage per second of attacks."}
+spell_amp:
+  name: "Spell Amp"
+  group: offense
+  pct: {link: spell_damage * enemy_spell_damage / 100, why: "One percent of the spell damage of an average hero, at the price of spell damage. enemy_spell_damage is that number for any hero."}
+cooldown_reduction:
+  {name: "Cooldown Reduction", group: utility, pct: {link: spell_amp_pct + full_disable * enemy_disabled_share / 100, why: "One percent more of the spells of an average hero: their damage, as spell amp, and their disables."}}
+aoe_radius:
+  {name: "Aoe Radius", group: utility, flat: {shop: item_chasm_stone, why: "The only item with a radius bonus only."}}
+manacost_reduction:
+  name: "Manacost Reduction"
+  group: utility
+  pct: {link: max_mana_pct, why: "One percent cheaper spells is about one percent more mana."}
+
+armor:
+  {name: "Armor", group: defense, flat: {shop: item_splintmail, why: "The clean item with the price nearest to 1000 gold."}}
+magic_resistance:
+  {name: "Magic Resistance", group: defense, pct: {shop: item_cloak, why: "The clean item with the price nearest to 1000 gold."}}
+evasion:
+  {name: "Evasion", group: defense, pct: {shop: item_talisman_of_evasion, why: "The only item with evasion only."}}
+slow_resistance:
+  {name: "Slow Resistance", group: defense, pct: {link: move_speed_pct * expected_slow / 100 * slowed_share, why: "One percent of resistance gives back one percent of an expected slow, only while the owner is slowed."}}
+status_resistance:
+  {name: "Status Resistance", group: defense, pct: {link: full_disable * enemy_disabled_share / 100 + slow_resistance_pct, why: "One percent less of the time under the disables of an enemy, and of a slow as slow resistance."}}
+damage_block:
+  name: "Damage Block"
+  group: defense
+  flat: {link: armor / expected_physical_damage / armor_damage_factor, why: "Armor that stops the same part of an average hit."}
+barrier:
+  {name: "Barrier", group: defense, flat: {link: health, why: "Stops any damage, so a point is worth a point of health."}}
+physical_barrier:
+  name: "Physical Barrier"
+  group: defense
+  flat: {link: health * enemy_attacks_share, why: "Stops only the part of the damage that comes from attacks."}
+magic_barrier:
+  name: "Magic Barrier"
+  group: defense
+  flat: {link: health * (1 - enemy_attacks_share), why: "Stops only the part of the damage that comes from spells. Not all of it is magical, a small overcount."}
+damage_reflection:
+  name: "Damage Reflection"
+  group: defense
+  pct: {link: attack_damage * expected_physical_damage / 100 * reflection_share, why: "One percent of an average hit goes back."}
+
+move_speed:
+  name: "Move Speed"
+  group: movement
+  flat: {shop: item_boots, why: "Basic item with speed only."}
+  pct: {link: move_speed * expected_move_speed / 100, why: "One percent of an expected speed."}
+displacement:
+  {name: "Displacement", group: movement, one_time: true, flat: {shop: item_blink, why: "Sells only a jump. Its cooldown is inside the price."}}
+
+# Disables: gold for the disable that never ends; the rule gives the share of the time, seconds by the cooldown.
+enemy_damage:
+  name: "Enemy Damage"
+  group: disable
+  flat: {link: attack_damage * expected_physical_damage + spell_damage * enemy_spell_damage, why: "All damage of an enemy hero, at the price of the same damage for us."}
+full_disable:
+  name: "Full Disable"
+  group: disable
+  flat: {link: (enemy_damage + move_speed_pct * 100) / (1 - enemy_disabled_share), why: "The enemy deals no damage, does not move and does not disable us. A second of its disable costs as much as ours."}
+stun: {name: "Stun", group: disable, s: {link: full_disable, why: "Full disable, a hex too. How badly an item delivers it is in the rule: a chance on hit, a channel."}}
+silence: {name: "Silence", group: disable, s: {link: enemy_damage * (1 - enemy_attacks_share) + full_disable * enemy_disabled_share, why: "Stops the damage and the disables of spells."}}
+root: {name: "Root", group: disable, s: {link: move_speed_pct * 100, why: "A slow of 100%. That it stops teleports has no price."}}
+disarm: {name: "Disarm", group: disable, s: {link: enemy_damage * enemy_attacks_share, why: "Stops the damage of attacks."}}
+cyclone: {name: "Cyclone", group: disable, s: {link: enemy_damage + full_disable * enemy_disabled_share, why: "Silence and disarm. The lost movement has no price here: nobody can hit the target."}}
+spell_immunity: {name: "Spell Immunity", group: disable, s: {link: full_disable * spell_immunity_weight, why: "Stops most spells and disables on the owner."}}
+
+gold: {name: "Gold", group: utility, flat: {link: 1, why: "Gold costs itself."}}
+invisibility: {name: "Invisibility", group: special, one_time: true, flat: {shop: item_shadow_amulet, why: "The only item with invisibility only. Its cooldown and duration are inside the price."}}
+ghost_form: {name: "Ghost Form", group: special, one_time: true, flat: {link: evasion_pct * 100, why: "No attack hits the owner, the same as 100% of evasion. The rule takes the share of the time."}}

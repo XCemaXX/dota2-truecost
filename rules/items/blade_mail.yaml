@@ -1,0 +1,18 @@
+item_blade_mail:
+  checked_by: agent
+  stats:
+    - {benefit: attack_damage, unit: flat, amount: bonus_damage}
+    - {benefit: armor, unit: flat, amount: bonus_armor}
+  abilities:
+    Damage Return (Passive):
+      to: self
+      when: always
+      effects:
+        - {benefit: attack_damage, unit: flat, amount: passive_reflection_constant, times: [reflection_share], text: "An attacker gets flat damage back. Priced as attack damage of the owner."}
+        - {benefit: damage_reflection, unit: pct, amount: passive_reflection_pct, text: "An attacker also gets back a share of its attack damage.", note: "The price of damage reflection has its own half for the time under attack."}
+    Damage Return:
+      effects:
+        - {benefit: damage_reflection, unit: pct, amount: active_reflection_pct, to: self, when: {cast: AbilityCooldown, lasts: duration}, times: [cast_on_target], text: "Returns more of the damage of attacks for {duration} s."}
+        - {benefit: spell_damage, unit: flat, amount: active_reflection_pct / 100 * enemy_spell_damage * duration, to: enemy, when: {cast: AbilityCooldown}, times: [cast_on_target, reflection_share], text: "Returns spell damage too in this time."}
+      skip:
+        - {keys: [AbilityManaCost], reason: resource}

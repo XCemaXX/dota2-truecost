@@ -1,0 +1,4 @@
+item_voodoo_mask:
+  checked_by: agent
+  stats:
+    - {benefit: spell_lifesteal, unit: pct, amount: spell_lifesteal}

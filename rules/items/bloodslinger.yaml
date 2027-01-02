@@ -1,0 +1,35 @@
+item_bloodslinger:
+  checked_by: agent
+  text: "The damage and the slow of Sling Grenade are spread over the cooldown, minus the health that it costs."
+  stats:
+    - {benefit: health, unit: flat, amount: bonus_health}
+    - {benefit: mana_regen, unit: flat, amount: bonus_mana_regen}
+    - {benefit: intellect, unit: flat, amount: bonus_intellect}
+  abilities:
+    Sling Grenade:
+      when: {cast: AbilityCooldown}
+      times: [cast_on_target]
+      effects:
+        - benefit: spell_damage
+          unit: flat
+          amount: impact_damage + damage_over_time * debuff_duration
+          to: enemies
+          times: [aura_avg_targets]
+          text: "Damages enemies in the area at once and then for {debuff_duration} s."
+        - benefit: move_speed
+          unit: pct
+          amount: (-movespeed_slow_max + -movespeed_slow_min) / 2
+          to: enemies
+          when: {cast: AbilityCooldown, lasts: debuff_duration}
+          times: [aura_avg_targets]
+          text: "Slows enemies, the slow fades. A slow is priced as the same speed for us."
+          note: "Mean of the first and the last slow."
+        - cost: heal
+          unit: flat
+          amount: AbilityHealthCost
+          to: self
+          text: "A cast takes health of the owner."
+          note: "A lost point of health costs as a healed one."
+      skip:
+        - {keys: [speed, tick_rate], reason: timing}
+        - {keys: [radius], reason: area, covered_by: aura_avg_targets}

@@ -1,0 +1,21 @@
+item_soul_ring:
+  checked_by: agent
+  text: "Sacrifice: half the price of the mana, because it is temporary, minus the full price of the lost health."
+  assumptions:
+    temporary_mana_discount: {low: 0.3, mid: 0.5, high: 0.8, kind: judgement, name: "Temporary mana discount", why: "Mana that is not spent in a few seconds disappears.", range: "Low: one cheap spell after a use. High: the owner spends almost all of it at once."}
+  stats:
+    - {benefit: strength, unit: flat, amount: bonus_strength}
+    - {benefit: armor, unit: flat, amount: bonus_armor}
+  abilities:
+    Sacrifice:
+      to: self
+      when: {cast: AbilityCooldown}
+      times: [cast_often]
+      effects:
+        - {benefit: mana_regen, unit: flat, amount: mana_gain, times: [temporary_mana_discount], text: "Gives mana for {duration} s."}
+        - cost: heal
+          unit: flat
+          amount: AbilityHealthCost
+          text: "A cast takes health of the owner."
+      skip:
+        - {keys: [duration], reason: timing, covered_by: temporary_mana_discount}

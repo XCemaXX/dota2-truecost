@@ -1,0 +1,6 @@
+to: allies
+when: {cast: AbilityCooldown, lasts: duration}
+times: [cast_often, aura_avg_targets]
+effects:
+  - {benefit: attack_speed, unit: flat, amount: bonus_attack_speed_pct, text: "Allies attack faster for {duration} s after each cast.", note: "The name of the key says percent, the tooltip says plain units."}
+  - {benefit: move_speed, unit: pct, amount: bonus_movement_speed_pct, text: "Allies move faster for {duration} s after each cast."}

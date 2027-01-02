@@ -1,0 +1,4 @@
+item_gloves:
+  checked_by: agent
+  stats:
+    - {benefit: attack_speed, unit: flat, amount: bonus_attack_speed}

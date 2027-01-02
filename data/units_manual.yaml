@@ -1,0 +1,10 @@
+# Units that the tooltips do not give, confirmed by the author. fetch_units reads this file.
+# Keep only priced stats here.
+
+item_bloodthorn: { spell_amp_debuff: percent }
+item_cloak: { bonus_magical_armor: percent }
+item_ethereal_blade: { bonus_strength: flat, bonus_intellect: flat }
+item_riftshadow_prism: { duration: flat }
+# Added to the passive lifesteal of the item.
+item_satanic: { unholy_lifesteal_percent: percent }
+item_shawl: { bonus_magical_armor: percent }

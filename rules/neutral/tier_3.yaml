@@ -1,0 +1,126 @@
+item_prophets_pendulum:
+  checked_by: agent
+  abilities:
+    Linger:
+      unpriced:
+        - {keys: [delay_pct, delay_time], why: "A part of the damage comes later, none of it is lost. No item sells such a delay, so it has no price."}
+      skip:
+        - {keys: [damage_interval], reason: timing}
+
+item_dandelion_amulet:
+  checked_by: agent
+  abilities:
+    Magical Damage Block:
+      effects:
+        - {benefit: magic_barrier, unit: flat, amount: magic_block, to: self, when: always, text: "Stops a big hit of magic damage. Priced as a magic barrier that the owner always has.", note: "Too low for a long fight, where it stops a second hit too. Too high when the hit is smaller than the block: the rest is lost."}
+      skip:
+        - {keys: [AbilityCooldown], reason: cooldown, note: "Short enough to be ready at the start of every fight."}
+        - {keys: [min_damage], reason: not_counted, note: "Smaller hits pass and do not use the block up."}
+
+item_idol_of_screeauk:
+  checked_by: agent
+  abilities:
+    False Flight:
+      to: self
+      when: {cast: AbilityCooldown, lasts: duration}
+      times: [cast_in_fight]
+      effects:
+        - {benefit: evasion, unit: pct, amount: evasion, text: "Some attacks miss the owner for {duration} s."}
+        - {benefit: slow_resistance, unit: pct, amount: slow_resist, text: "Slows of the owner are weaker for the same time."}
+      unpriced:
+        - {why: "The owner walks through units. No basic item sells it, so it has no price."}
+
+item_balmhook:
+  checked_by: agent
+  abilities:
+    Shepherd's Protection:
+      unpriced:
+        - {keys: [bonus_health_regen, buff_duration], why: "Regeneration for an ally after a spell on it. There is no cooldown, so the share of the time depends only on the spells of the hero. Many heroes have none for allies."}
+
+item_rattlecage:
+  checked_by: agent
+  abilities:
+    Reverberate:
+      unpriced:
+        - {keys: [damage_threshold, projectile_damage, target_count, slow, slow_duration], why: "Shoots at enemies after the owner has taken enough damage. The model knows the damage that an enemy deals, but not the part that is left after armor and resistance."}
+      skip:
+        - {keys: [radius], reason: area}
+        - {keys: [projectile_speed, damage_reset_interval], reason: timing}
+
+item_stormcrafter:
+  checked_by: agent
+  abilities:
+    Bottled Lightning:
+      to: enemies
+      times: [aura_avg_targets]
+      effects:
+        - {benefit: spell_damage, unit: flat, amount: damage, when: {cast: AbilityCooldown}, text: "Damage to enemies near, spread over the cooldown.", note: "Starts by itself."}
+        - {benefit: move_speed, unit: pct, amount: slow, when: {cast: AbilityCooldown, lasts: slow_duration}, text: "Slows the same enemies for {slow_duration} s. A slow is priced as the same speed for us."}
+      skip:
+        - {keys: [max_targets], reason: not_counted, covered_by: aura_avg_targets, note: "The most targets of one strike. The model counts an average group."}
+        - {keys: [range], reason: area, covered_by: aura_avg_targets}
+
+item_enchanters_bauble:
+  checked_by: agent
+  abilities:
+    Enchant:
+      unpriced:
+        - {keys: [enchantment_bonus_base, enchantment_bonus_growth], why: "Makes the enchantment stronger. The value depends on the enchantment."}
+
+item_ceremonial_robe:
+  checked_by: agent
+  abilities:
+    Ceremonial Aura:
+      to: enemies
+      when: always
+      times: [aura_avg_targets]
+      effects:
+        - {benefit: status_resistance, unit: pct, amount: status_resistance, text: "Disables and slows hold enemies near longer. Priced as the same status resistance for us."}
+        - {benefit: magic_resistance, unit: pct, amount: magic_resistance, text: "Enemies near take more magic damage. Priced as the same magic resistance for us."}
+      skip:
+        - {keys: [aura_radius], reason: area, covered_by: aura_avg_targets}
+
+item_harmonizer:
+  checked_by: agent
+  text: "Each ability gives one of the two bonuses: ready or on cooldown."
+  assumptions:
+    abilities: {low: 3, mid: 4, high: 5, kind: judgement, name: "Abilities", why: "Abilities with a cooldown that a usual hero has.", range: "Low: a hero with passive abilities. High: a hero with more spells."}
+    ready_share: {low: 0.3, mid: 0.5, high: 0.7, kind: judgement, name: "Ready abilities", why: "Part of the abilities that is ready when the hero casts.", range: "Low: in the middle of a fight. High: at its start."}
+  abilities:
+    Balance:
+      to: self
+      when: always
+      effects:
+        - {benefit: manacost_reduction, unit: pct, amount: manacost_reduction * abilities * ready_share, text: "Cheaper spells for every ability that is ready."}
+        - {benefit: spell_lifesteal, unit: pct, amount: spell_lifesteal * abilities * (1 - ready_share), text: "Spell lifesteal for every ability on cooldown."}
+
+item_vile_phial:
+  checked_by: agent
+  abilities:
+    Toxic Tincture:
+      to: enemy
+      when: always
+      effects:
+        - {benefit: spell_damage, unit: flat, amount: damage_per_second, text: "Attacks poison the target after {required_hits} hits. The model ignores the time of the first hits on each target.", note: "Priced as the burn of Mage Slayer, which never stops in a fight. That later hits renew the poison is not in the tooltip."}
+        - {benefit: heal_reduction, unit: pct, amount: heal_reduce, times: [attack_uptime], text: "The poisoned enemy restores less health."}
+      skip:
+        - {keys: [required_hits], reason: not_counted, note: "The first hits on a new target give nothing. The model ignores it."}
+        - {keys: [counter_duration, poison_duration], reason: timing}
+
+item_serrated_shiv:
+  checked_by: agent
+  abilities:
+    Gut 'Em:
+      effects:
+        - {benefit: attack_damage, unit: flat, amount: hp_dmg / 100 * expected_enemy_hp * (1 - missing_hp_share) / (1 + AbilityCooldown * proc_chance / 100 * attacks_per_second), to: self, when: {attack: proc_chance}, text: "An attack can deal more damage, a share of the current health of the target.", note: "Mean over all attacks: nothing comes during the cooldown, as for a bash. The health that a target lacks is the same guess as for the owner."}
+      unpriced:
+        - {why: "The same attack cannot miss. The model does not know the evasion of enemies."}
+      skip:
+        - {keys: [hp_dmg_rosh], reason: creeps, note: "Only against Roshan."}
+
+item_revenants_brooch:
+  checked_by: agent
+  abilities:
+    Ghastly Strike:
+      effects:
+        - {benefit: attack_damage, unit: pct, amount: crit_multiplier, to: self, when: {attack: crit_chance}, text: "An attack can deal extra magic damage. Priced as attack damage.", note: "The key is the extra part only, not the whole hit."}

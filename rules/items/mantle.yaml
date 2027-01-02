@@ -1,0 +1,4 @@
+item_mantle:
+  checked_by: agent
+  stats:
+    - {benefit: intellect, unit: flat, amount: bonus_intellect}

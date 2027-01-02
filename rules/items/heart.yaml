@@ -1,0 +1,10 @@
+item_heart:
+  checked_by: agent
+  text: "The regeneration grows with all the health of the hero and with the health that it lacks."
+  stats:
+    - {benefit: strength, unit: flat, amount: bonus_strength}
+    - {benefit: max_health_regen, unit: pct, amount: hp_regen}
+  abilities:
+    Behemoth's Blood:
+      effects:
+        - {benefit: missing_health_regen, unit: pct, amount: missing_health_regen, to: self, when: always, text: "Restores a share of the missing health every second."}

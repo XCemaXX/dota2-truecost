@@ -1,0 +1,17 @@
+item_orchid:
+  checked_by: agent
+  text: "Soul Burn also repeats {silence_damage_percent}% of the damage under the silence. This part has no price."
+  stats:
+    - {benefit: attack_speed, unit: flat, amount: bonus_attack_speed}
+    - {benefit: attack_damage, unit: flat, amount: bonus_damage}
+    - {benefit: mana_regen, unit: flat, amount: bonus_mana_regen}
+    - {benefit: intellect, unit: flat, amount: bonus_intellect}
+  abilities:
+    Soul Burn:
+      effects:
+        - {benefit: silence, unit: s, amount: silence_duration, to: enemy, when: {cast: AbilityCooldown}, times: [cast_on_target], text: "Silences one enemy."}
+      unpriced:
+        - keys: [silence_damage_percent]
+          why: "Repeats a part of the damage of the whole team, the model does not know that damage."
+      skip:
+        - {keys: [AbilityManaCost], reason: resource}

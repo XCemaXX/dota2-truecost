@@ -1,0 +1,17 @@
+item_radiance:
+  checked_by: agent
+  text: "Burn is priced as damage per second, as every other damage of a spell."
+  stats:
+    - {benefit: attack_damage, unit: flat, amount: bonus_damage}
+    - {benefit: evasion, unit: pct, amount: evasion}
+  abilities:
+    Burn:
+      effects:
+        - {benefit: spell_damage, unit: flat, amount: aura_damage, to: enemies, when: always, times: [aura_avg_targets], text: "Damage every second to enemies near.", note: "The price of damage per second already counts the time out of a fight."}
+      unpriced:
+        - {keys: [aura_damage_illusions], why: "Illusions of the owner burn enemies too. The model does not know how many illusions a hero has."}
+      skip:
+        - {keys: [aura_radius], reason: area, covered_by: aura_avg_targets}
+        - {keys: [illusion_multiplier_pct], reason: other, note: "Share of the damage on illusions. 100 means no change."}
+  skip:
+    - {keys: [upgrade_day_vision], reason: other, note: "Nothing in the tooltip or the wiki uses this key."}

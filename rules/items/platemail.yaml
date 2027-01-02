@@ -1,0 +1,4 @@
+item_platemail:
+  checked_by: agent
+  stats:
+    - {benefit: armor, unit: flat, amount: bonus_armor}

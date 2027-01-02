@@ -1,0 +1,4 @@
+item_gauntlets:
+  checked_by: agent
+  stats:
+    - {benefit: strength, unit: flat, amount: bonus_strength}

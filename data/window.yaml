@@ -1,0 +1,3 @@
+# Patches that the model compares. Moved by analyse_patch.py --version.
+previous: 7.41e
+current: 7.42a

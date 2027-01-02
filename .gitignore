@@ -27,3 +27,6 @@ liquipedia_parsed/cache/
 .ipynb_checkpoints/
 
 todo.txt
+
+# Large OpenDota snapshots, re-fetchable
+research/raw/opendota_matches_*.json.gz

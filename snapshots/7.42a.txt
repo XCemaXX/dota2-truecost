@@ -1,0 +1,1031 @@
+# 7.42a: cost, effective cost, efficiency
+item_abyssal_blade 6150 9798.78 159.3%
+  candle: 120.0% | 129.8% | 159.3% | 187.3% | 221.8%; attack_uptime -8.1% +32.5%; cast_on_target -4.6% +11.1%; enemy_spell_damage -2.4% +2.5%; enemy_disabled_share -1.9% +2.1%; attacks_per_second -0.7% +1.5%; expected_move_speed -0.7% +0.7%
+  Stats: benefit attack_damage flat self: 35 @ 66.67 = 2333.33
+  Stats: benefit strength flat self: 30 @ 119.70 = 3590.89
+  Stats: benefit agility flat self: 15 @ 74.29 = 1114.34
+  Overwhelm: benefit stun s enemy: 1.6 / 35 s x 0.4 cast_on_target @ 24789.83 = 453.30
+  Bash: benefit stun s enemy: melee 0.722041 x 25% x 0.4 attack_uptime @ 24789.83 = 1789.93 | ranged 0.911192 x 10% x 0.4 attack_uptime @ 24789.83 = 903.53
+  Bash: benefit attack_damage flat self: melee 78.4827 x 25% @ 66.67 = 1308.04 | ranged 99.0426 x 10% @ 66.67 = 660.28
+  Reach: not priced: base_attack_range_melee
+item_aeon_disk 3000 2013.13 67.1%
+  candle: 66.2% | 67.1% | 67.1% | 67.1% | 68.1%; enemy_disabled_share -0.8% +1.0%; enemy_spell_damage -0.1% +0.2%; expected_slow -0.1% +0.1%; slowed_share -0.1% +0.1%; expected_move_speed -0.1% +0.1%; attacks_per_second -0.1% +0.0%
+  Stats: benefit health flat self: 250 @ 4.00 = 1000.00
+  Stats: benefit mana flat self: 300 @ 3.20 = 960.00
+  Combo Breaker: benefit status_resistance pct self: 75 x 2.5 s / 105 s @ 29.76 = 53.13
+  Combo Breaker: not priced: health_threshold_pct
+item_aether_lens 2100 1960.00 93.3%
+  candle: 93.3% | 93.3% | 93.3% | 93.3% | 93.3%
+  Stats: benefit mana flat self: 300 @ 3.20 = 960.00
+  Stats: benefit mana_regen flat self: 2.5 @ 400.00 = 1000.00
+  Aethereal Focus: not priced: cast_range_bonus
+item_ancient_janggo 1625 1940.74 119.4%
+  candle: 87.3% | 107.5% | 119.4% | 140.4% | 180.7%; aura_avg_targets -20.2% +40.3%; cast_often -1.8% +1.8%; expected_move_speed -0.4% +0.4%
+  Stats: benefit strength flat self: 8 @ 119.70 = 957.57
+  Swiftness Aura: benefit move_speed flat allies: 15 x 1.5 aura_avg_targets @ 11.11 = 250.00
+  Swiftness Aura: benefit health_regen flat allies: 2.5 x 1.5 aura_avg_targets @ 155.56 = 583.33
+  Endurance: benefit attack_speed flat allies: 35 x 6 s / 45 s x 0.5 cast_often x 1.5 aura_avg_targets @ 28.57 = 100.00
+  Endurance: benefit move_speed pct allies: 13 x 6 s / 45 s x 0.5 cast_often x 1.5 aura_avg_targets @ 38.33 = 49.83
+item_arcane_blink 6800 9214.46 135.5%
+  candle: 113.9% | 126.8% | 135.5% | 151.3% | 164.2%; cast_often -12.9% +12.9%
+  Stats: benefit intellect flat self: 25 @ 88.27 = 2206.74
+  Arcane Blink: benefit displacement flat self: 1400 @ 1.88 = 2625.00
+  Arcane Blink: benefit heal flat self: 250 / 9 s x 0.5 cast_often @ 155.56 = 2160.49
+  Arcane Blink: benefit mana_regen flat self: 100 / 9 s x 0.5 cast_often @ 400.00 = 2222.22
+item_arcane_boots 1500 2635.56 175.7%
+  candle: 140.3% | 175.7% | 175.7% | 175.7% | 243.4%; aura_avg_targets -33.3% +66.7%; cast_often -12.0% +12.0%
+  Stats: benefit move_speed flat self: 50 @ 11.11 = 555.56
+  Stats: benefit mana_regen flat self: 0.25 @ 400.00 = 100.00
+  Stats: benefit mana flat self: 150 @ 3.20 = 480.00
+  Basilius Aura: benefit mana_regen flat allies: 1 x 1.5 aura_avg_targets @ 400.00 = 600.00
+  Replenish: benefit mana_regen flat allies: 150 / 50 s x 0.5 cast_often x 1.5 aura_avg_targets @ 400.00 = 900.00
+item_armlet 2500 2740.65 109.6%
+  candle: 88.5% | 97.6% | 109.6% | 130.9% | 139.9%; toggle_uptime -9.1% +9.1%
+  Stats: benefit attack_damage flat self: 15 @ 66.67 = 1000.00
+  Stats: benefit attack_speed flat self: 25 @ 28.57 = 714.29
+  Stats: benefit armor flat self: 6 @ 135.71 = 814.29
+  Stats: benefit health_regen flat self: 5 @ 155.56 = 777.78
+  Unholy Strength: benefit strength flat self: 25 x 0.5 toggle_uptime @ 119.70 = 1496.20
+  Unholy Strength: benefit attack_damage flat self: 35 x 0.5 toggle_uptime @ 66.67 = 1166.67
+  Unholy Strength: benefit armor flat self: 4 x 0.5 toggle_uptime @ 135.71 = 271.43
+  Unholy Strength: cost health_regen flat self: 45 x 0.5 toggle_uptime @ 155.56 = -3500.00
+item_assault 5125 5535.71 108.0%
+  candle: 86.4% | 108.0% | 108.0% | 108.0% | 151.2%; aura_avg_targets -21.6% +43.2%
+  Stats: benefit attack_speed flat self: 30 @ 28.57 = 857.14
+  Stats: benefit armor flat self: 10 @ 135.71 = 1357.14
+  Assault Aura: benefit attack_speed flat allies: 30 x 1.5 aura_avg_targets @ 28.57 = 1285.71
+  Assault Aura: benefit armor flat allies: 5 x 1.5 aura_avg_targets @ 135.71 = 1017.86
+  Assault Aura: benefit armor_reduction flat enemies: 5 x 1.5 aura_avg_targets @ 135.71 = 1017.86
+item_basher 2875 5258.57 182.9%
+  candle: 134.3% | 151.4% | 182.9% | 222.3% | 287.8%; attack_uptime -16.3% +65.2%; enemy_spell_damage -3.8% +4.0%; attacks_per_second -1.9% +3.6%; enemy_disabled_share -2.8% +3.2%; expected_move_speed -1.1% +1.1%
+  Stats: benefit attack_damage flat self: 30 @ 66.67 = 2000.00
+  Stats: benefit strength flat self: 10 @ 119.70 = 1196.96
+  Bash: benefit stun s enemy: melee 0.722041 x 25% x 0.4 attack_uptime @ 23246.68 = 1678.50 | ranged 0.911192 x 10% x 0.4 attack_uptime @ 23246.68 = 847.29
+  Bash: benefit attack_damage flat self: melee 65.4022 x 25% @ 66.67 = 1090.04 | ranged 82.5355 x 10% @ 66.67 = 550.24
+item_belt_of_strength 450 718.18 159.6%
+  candle: 127.4% | 127.4% | 159.6% | 216.3% | 216.3%
+  Stats: benefit strength flat self: 6 @ 119.70 = 718.18
+item_berserkers_sabatons 5950 6513.42 109.5%
+  candle: 98.7% | 100.9% | 109.5% | 122.8% | 125.1%; toggle_uptime -2.0% +2.0%; expected_move_speed -0.7% +0.7%; expected_slow -0.4% +0.5%; slowed_share -0.4% +0.5%; missing_hp_share -0.2% +0.2%
+  Stats: benefit move_speed flat self: melee 55 @ 11.11 = 611.11 | ranged 45 @ 11.11 = 500.00
+  Stats: benefit attack_damage flat self: 40 @ 66.67 = 2666.67
+  Stats: benefit attack_speed flat self: 30 @ 28.57 = 857.14
+  Stats: benefit armor flat self: 10 @ 135.71 = 1357.14
+  Stats: benefit health_regen flat self: 5 @ 155.56 = 777.78
+  Mordiggian's Oath: benefit strength flat self: 30 x 0.5 toggle_uptime @ 119.70 = 1795.44
+  Mordiggian's Oath: benefit attack_damage flat self: 40 x 0.5 toggle_uptime @ 66.67 = 1333.33
+  Mordiggian's Oath: benefit armor flat self: 5 x 0.5 toggle_uptime @ 135.71 = 339.29
+  Mordiggian's Oath: benefit move_speed pct self: melee 20 x 0.5 toggle_uptime @ 38.33 = 383.33 | ranged 10 x 0.5 toggle_uptime @ 38.33 = 191.67
+  Mordiggian's Oath: cost health_regen flat self: 45 x 0.5 toggle_uptime @ 155.56 = -3500.00
+  Mordiggian's Oath: benefit slow_resistance pct self: 28 x 0.5 toggle_uptime @ 3.45 = 48.30
+  Mordiggian's Oath: not priced: The owner walks through units, a melee owner also turns faster. No basic item sells it, so it has no price.
+item_bfury 3900 7052.70 180.8%
+  candle: 106.3% | 143.6% | 180.8% | 223.2% | 297.7%; aura_avg_targets -37.2% +74.5%
+  Stats: benefit attack_damage flat self: 50 @ 66.67 = 3333.33
+  Stats: benefit health_regen flat self: 7.5 @ 155.56 = 1166.67
+  Stats: benefit mana_regen flat self: 2.75 @ 400.00 = 1100.00
+  Cleave: benefit attack_damage pct self: melee 30 @ 98.27 = 2947.95 | ranged 0 @ 98.27 = 0.00
+item_black_king_bar 4050 4709.31 116.3%
+  candle: 76.8% | 110.3% | 116.3% | 126.8% | 150.0%; cast_when_ready -30.7% +9.4%; spell_immunity_weight -12.3% +20.5%; enemy_spell_damage -4.3% +4.5%; enemy_disabled_share -2.6% +3.0%; attacks_per_second -1.7% +1.2%; expected_move_speed -1.2% +1.2%
+  Stats: benefit strength flat self: 10 @ 119.70 = 1196.96
+  Stats: benefit attack_damage flat self: 24 @ 66.67 = 1600.00
+  Avatar: benefit spell_immunity s self: 8 / 95 s x 1 cast_when_ready @ 19709.11 = 1659.71
+  Avatar: benefit magic_resistance pct self: 60 x 8 s / 95 s x 1 cast_when_ready @ 50.00 = 252.63
+  Avatar: not priced: Also removes weak debuffs. The model has no price for a dispel.
+  Avatar: not priced: Also stops pure damage. No basic item sells it, so it has no price.
+item_blade_mail 2350 3430.57 146.0%
+  candle: 117.6% | 146.0% | 146.0% | 146.0% | 194.5%; reflection_share -25.2% +37.8%; cast_on_target -12.6% +30.3%; enemy_spell_damage -2.9% +3.0%; attacks_per_second -1.2% +0.8%
+  Stats: benefit attack_damage flat self: 15 @ 66.67 = 1000.00
+  Stats: benefit armor flat self: 7 @ 135.71 = 950.00
+  Damage Return (Passive): benefit attack_damage flat self: 10 x 0.5 reflection_share @ 66.67 = 333.33
+  Damage Return (Passive): benefit damage_reflection pct self: 15 @ 44.88 = 673.27
+  Damage Return: benefit damage_reflection pct self: 85 x 5.5 s / 25 s x 0.4 cast_on_target @ 44.88 = 335.74
+  Damage Return: benefit spell_damage flat enemy: 238.425 / 25 s x 0.4 cast_on_target x 0.5 reflection_share @ 72.46 = 138.22
+item_blade_of_alacrity 1000 742.89 74.3%
+  candle: 51.2% | 51.2% | 74.3% | 117.9% | 117.9%
+  Stats: benefit agility flat self: 10 @ 74.29 = 742.89
+item_blades_of_attack 450 600.00 133.3%
+  candle: 133.3% | 133.3% | 133.3% | 133.3% | 133.3%
+  Stats: benefit attack_damage flat self: 9 @ 66.67 = 600.00
+item_blight_stone 300 271.43 90.5%
+  candle: 90.5% | 90.5% | 90.5% | 90.5% | 90.5%
+  Corruption: benefit armor_reduction flat enemy: 2 @ 135.71 = 271.43
+item_blink 2250 2250.00 100.0%
+  candle: 100.0% | 100.0% | 100.0% | 100.0% | 100.0%
+  Blink: benefit displacement flat self: 1200 @ 1.88 = 2250.00
+item_blitz_knuckles 1000 1000.00 100.0%
+  candle: 100.0% | 100.0% | 100.0% | 100.0% | 100.0%
+  Stats: benefit attack_speed flat self: 35 @ 28.57 = 1000.00
+item_blood_grenade 50 200.00 400.0%
+  candle: 400.0% | 400.0% | 400.0% | 400.0% | 400.0%
+  Stats: benefit health flat self: 50 @ 4.00 = 200.00
+  Throw Grenade: not priced: impact_damage, damage_over_time, tick_rate, debuff_duration, movespeed_slow, AbilityHealthCost, ItemInitialCharges
+item_bloodslinger 925 1666.16 180.1%
+  candle: 148.5% | 159.7% | 180.1% | 217.4% | 239.1%; aura_avg_targets -9.6% +19.3%; cast_on_target -4.1% +9.7%; attacks_per_second -3.9% +2.7%; expected_move_speed -1.2% +1.2%
+  Stats: benefit health flat self: 100 @ 4.00 = 400.00
+  Stats: benefit mana_regen flat self: 1.25 @ 400.00 = 500.00
+  Stats: benefit intellect flat self: 8 @ 88.27 = 706.16
+  Sling Grenade: benefit spell_damage flat enemies: 125 / 30 s x 0.4 cast_on_target x 1.5 aura_avg_targets @ 72.46 = 181.16
+  Sling Grenade: benefit move_speed pct enemies: 22.5 x 5 s / 30 s x 0.4 cast_on_target x 1.5 aura_avg_targets @ 38.33 = 86.25
+  Sling Grenade: cost heal flat self: 100 / 30 s x 0.4 cast_on_target @ 155.56 = -207.41
+item_bloodstone 4700 6718.64 142.9%
+  candle: 129.2% | 135.4% | 142.9% | 156.7% | 165.9%; aura_avg_targets -3.1% +6.3%; enemy_spell_damage -4.6% +4.8%; cast_on_target -1.9% +4.6%; attacks_per_second -1.9% +1.3%
+  Stats: benefit health flat self: 625 @ 4.00 = 2500.00
+  Stats: benefit mana flat self: 450 @ 3.20 = 1440.00
+  Stats: benefit intellect flat self: 15 @ 88.27 = 1324.05
+  Stats: benefit spell_lifesteal pct self: 20 @ 43.33 = 866.67
+  Spell Weakness Aura: benefit spell_amp pct enemies: 8 x 1.5 aura_avg_targets @ 36.96 = 443.48
+  Bloodpact: benefit spell_lifesteal pct self: 50 x 5 s / 30 s x 0.4 cast_on_target @ 43.33 = 144.44
+item_bloodthorn 6250 9914.59 158.6%
+  candle: 124.7% | 149.2% | 158.6% | 175.9% | 232.1%; cast_on_target -22.6% +54.2%; attack_uptime -3.1% +12.4%; enemy_spell_damage -7.1% +7.4%; enemy_disabled_share -3.2% +3.6%; enemy_attacks_share -3.2% +1.8%; attacks_per_second -2.9% +2.0%; expected_move_speed -0.1% +0.1%
+  Stats: benefit intellect flat self: 25 @ 88.27 = 2206.74
+  Stats: benefit attack_speed flat self: 70 @ 28.57 = 2000.00
+  Stats: benefit mana_regen flat self: 4 @ 400.00 = 1600.00
+  Stats: benefit attack_damage flat self: 20 @ 66.67 = 1333.33
+  Soul Rend: benefit silence s enemy: 5 / 15 s x 0.4 cast_on_target @ 13595.04 = 1812.67
+  Soul Rend: benefit attack_damage flat self: 50 x 5 s / 15 s x 0.4 cast_on_target @ 66.67 = 444.44
+  Mage Slayer: benefit spell_amp pct enemy: 35 x 0.4 attack_uptime @ 36.96 = 517.39
+  Soul Rend: not priced: silence_damage_percent
+  Soul Rend: not priced: Attacks on the silenced target cannot miss. The model does not know the evasion of enemies.
+item_boots 500 500.00 100.0%
+  candle: 100.0% | 100.0% | 100.0% | 100.0% | 100.0%
+  Stats: benefit move_speed flat self: 45 @ 11.11 = 500.00
+item_boots_of_bearing 4225 5613.66 132.9%
+  candle: 119.2% | 128.3% | 132.9% | 140.9% | 158.9%; aura_avg_targets -8.9% +17.9%; cast_often -1.4% +1.4%; expected_move_speed -0.3% +0.3%
+  Stats: benefit strength flat self: 8 @ 119.70 = 957.57
+  Stats: benefit move_speed flat self: 65 @ 11.11 = 722.22
+  Stats: benefit health_regen flat self: 18 @ 155.56 = 2800.00
+  Swiftness Aura: benefit move_speed flat allies: 15 x 1.5 aura_avg_targets @ 11.11 = 250.00
+  Swiftness Aura: benefit health_regen flat allies: 2.5 x 1.5 aura_avg_targets @ 155.56 = 583.33
+  Endurance: benefit attack_speed flat allies: 50 x 6 s / 30 s x 0.5 cast_often x 1.5 aura_avg_targets @ 28.57 = 214.29
+  Endurance: benefit move_speed pct allies: 15 x 6 s / 30 s x 0.5 cast_often x 1.5 aura_avg_targets @ 38.33 = 86.25
+  Endurance: not priced: bonus_ms_duration
+item_boots_of_elves 450 445.74 99.1%
+  candle: 68.3% | 68.3% | 99.1% | 157.1% | 157.1%
+  Stats: benefit agility flat self: 6 @ 74.29 = 445.74
+item_bracer 505 1240.27 245.6%
+  candle: 229.6% | 229.6% | 245.6% | 269.2% | 269.2%
+  Stats: benefit strength flat self: 5 @ 119.70 = 598.48
+  Stats: benefit agility flat self: 2 @ 74.29 = 148.58
+  Stats: benefit intellect flat self: 2 @ 88.27 = 176.54
+  Stats: benefit health_regen flat self: 0.75 @ 155.56 = 116.67
+  Stats: benefit health flat self: 50 @ 4.00 = 200.00
+item_branches 55 282.26 513.2%
+  candle: 505.6% | 505.6% | 513.2% | 548.0% | 548.0%
+  Stats: benefit all_stats flat self: 1 @ 282.26 = 282.26
+item_broadsword 1000 1000.00 100.0%
+  candle: 100.0% | 100.0% | 100.0% | 100.0% | 100.0%
+  Stats: benefit attack_damage flat self: 15 @ 66.67 = 1000.00
+item_buckler 425 475.00 111.8%
+  candle: 95.8% | 111.8% | 111.8% | 111.8% | 143.7%; aura_avg_targets -16.0% +31.9%
+  Stats: benefit armor flat self: 2 @ 135.71 = 271.43
+  Buckler Aura: benefit armor flat allies: 1 x 1.5 aura_avg_targets @ 135.71 = 203.57
+item_butterfly 5000 7685.83 153.7%
+  candle: 139.9% | 139.9% | 153.7% | 179.9% | 179.9%
+  Stats: benefit agility flat self: 30 @ 74.29 = 2228.68
+  Stats: benefit evasion pct self: 30 @ 86.67 = 2600.00
+  Stats: benefit attack_speed flat self: 30 @ 28.57 = 857.14
+  Stats: benefit attack_damage flat self: 30 @ 66.67 = 2000.00
+item_caduceus 5400 13324.65 246.8%
+  candle: 234.8% | 240.9% | 246.8% | 255.7% | 259.9%; attacks_per_second -5.9% +4.0%; expected_move_speed -1.4% +1.4%
+  Stats: benefit strength flat self: 8 @ 119.70 = 957.57
+  Stats: benefit agility flat self: 8 @ 74.29 = 594.32
+  Stats: benefit intellect flat self: 20 @ 88.27 = 1765.40
+  Stats: benefit health flat self: 175 @ 4.00 = 700.00
+  Stats: benefit health_regen flat self: 6 @ 155.56 = 933.33
+  Stats: benefit mana_regen flat self: 3 @ 400.00 = 1200.00
+  Force: benefit displacement flat self: 600 @ 1.88 = 1125.00
+  Empower Spell: benefit spell_damage flat enemy: 175 / 8 s @ 72.46 = 1585.14
+  Empower Spell: benefit move_speed pct enemy: 40 x 2 s / 8 s @ 38.33 = 383.33
+  Empower Spell: benefit move_speed pct ally: 20 x 2 s / 8 s @ 38.33 = 191.67
+  Empower Spell: benefit heal flat ally: 200 / 8 s @ 155.56 = 3888.89
+item_chainmail 500 542.86 108.6%
+  candle: 108.6% | 108.6% | 108.6% | 108.6% | 108.6%
+  Stats: benefit armor flat self: 4 @ 135.71 = 542.86
+item_chasm_stone 900 900.00 100.0%
+  candle: 100.0% | 100.0% | 100.0% | 100.0% | 100.0%
+  Stats: benefit aoe_radius flat self: 40 @ 22.50 = 900.00
+item_circlet 155 564.51 364.2%
+  candle: 358.8% | 358.8% | 364.2% | 388.9% | 388.9%
+  Stats: benefit all_stats flat self: 2 @ 282.26 = 564.51
+item_claymore 1350 1333.33 98.8%
+  candle: 98.8% | 98.8% | 98.8% | 98.8% | 98.8%
+  Stats: benefit attack_damage flat self: 20 @ 66.67 = 1333.33
+item_cloak 900 900.00 100.0%
+  candle: 100.0% | 100.0% | 100.0% | 100.0% | 100.0%
+  Stats: benefit magic_resistance pct self: 18 @ 50.00 = 900.00
+item_consecrated_wraps 2600 4186.28 161.0%
+  candle: 157.3% | 160.2% | 161.0% | 164.7% | 167.6%; expected_move_speed -2.9% +2.9%
+  Stats: benefit magic_resistance pct self: 12 @ 50.00 = 600.00
+  Stats: benefit all_stats flat self: 5 @ 282.26 = 1411.28
+  Stats: benefit health flat self: 250 @ 4.00 = 1000.00
+  Hallowed: benefit move_speed pct self: 15 @ 38.33 = 575.00
+  Hallowed: benefit barrier flat self: 120 x 5 s / 4 s @ 4.00 = 600.00
+item_crellas_crozier 4800 6174.04 128.6%
+  candle: 118.9% | 128.1% | 128.6% | 131.0% | 149.7%; aura_avg_targets -7.7% +15.5%; cast_on_target -4.3% +10.2%; enemy_attacks_share -2.4% +1.3%; enemy_spell_damage -1.1% +1.1%; attacks_per_second -0.3% +0.4%; expected_move_speed -0.1% +0.2%
+  Stats: benefit all_stats flat self: 6 @ 282.26 = 1693.53
+  Stats: benefit health flat self: 450 @ 4.00 = 1800.00
+  Stats: benefit mana flat self: 450 @ 3.20 = 1440.00
+  Rite of Rumusque: benefit ghost_form flat self: 1 x 4 s / 20 s x 0.4 cast_on_target @ 8666.67 = 693.33
+  Rite of Rumusque: cost disarm s self: 4 / 20 s x 0.4 cast_on_target @ 5594.19 = -447.54
+  Rite of Rumusque: cost magic_resistance pct self: 30 x 4 s / 20 s x 0.4 cast_on_target @ 50.00 = -120.00
+  Rite of Rumusque: benefit heal_reduction pct enemies: 60 x 4 s / 20 s x 0.4 cast_on_target x 1.5 aura_avg_targets @ 20.30 = 146.14
+  Rite of Rumusque: benefit move_speed pct enemies: 12 x 4 s / 20 s x 0.4 cast_on_target x 1.5 aura_avg_targets @ 38.33 = 55.20
+  Putrefaction Aura: benefit heal_reduction pct enemies: 30 x 1.5 aura_avg_targets @ 20.30 = 913.37
+  Rite of Rumusque: not priced: The owner gets the healing that enemy heroes lose. It depends on the healing of enemies.
+item_crimson_guard 3725 4324.39 116.1%
+  candle: 106.5% | 112.6% | 116.1% | 119.9% | 132.4%; aura_avg_targets -5.5% +11.1%; cast_in_fight -2.3% +5.7%; melee_share -0.7% +0.8%
+  Stats: benefit health flat self: 250 @ 4.00 = 1000.00
+  Stats: benefit health_regen flat self: 9 @ 155.56 = 1400.00
+  Stats: benefit armor flat self: 5 @ 135.71 = 678.57
+  Buckler Aura: benefit armor flat allies: 2 x 1.5 aura_avg_targets @ 135.71 = 407.14
+  Guard: benefit damage_block flat allies: 57.1094 x 7 s / 40 s x 0.5 cast_in_fight x 1.5 aura_avg_targets @ 16.80 = 125.91
+  Guard: benefit damage_block flat allies: 39.3657 x 7 s / 40 s x 0.5 cast_in_fight x 1.5 aura_avg_targets @ 16.80 = 86.79
+  Damage Block: benefit damage_block flat self: melee 75 x 60% @ 16.80 = 755.90 | ranged 50 x 60% @ 16.80 = 503.93
+item_crown 450 1129.02 250.9%
+  candle: 247.2% | 247.2% | 250.9% | 267.9% | 267.9%
+  Stats: benefit all_stats flat self: 4 @ 282.26 = 1129.02
+item_cyclone 2600 2837.15 109.1%
+  candle: 81.9% | 100.0% | 109.1% | 125.7% | 168.2%; cast_on_target -17.6% +42.2%; enemy_spell_damage -3.4% +3.6%; enemy_disabled_share -2.1% +2.4%; attacks_per_second -1.9% +1.3%; expected_move_speed -0.1% +0.1%
+  Stats: benefit intellect flat self: 10 @ 88.27 = 882.70
+  Stats: benefit mana_regen flat self: 2.5 @ 400.00 = 1000.00
+  Stats: benefit move_speed flat self: 20 @ 11.11 = 222.22
+  Cyclone: benefit cyclone s enemy: 2.5 / 23 s x 0.4 cast_on_target @ 15391.99 = 669.22
+  Cyclone: benefit spell_damage flat enemy: 50 / 23 s x 0.4 cast_on_target @ 72.46 = 63.01
+  Cyclone: not priced: A cast on the owner removes debuffs and stops all damage. The model counts only a cast on an enemy.
+item_dagon 3000 4042.95 134.8%
+  candle: 124.5% | 133.9% | 134.8% | 138.6% | 160.2%; cast_on_target -8.9% +21.5%; attacks_per_second -2.9% +1.9%
+  Stats: benefit all_stats flat self: 6 @ 282.26 = 1693.53
+  Stats: benefit health flat self: 200 @ 4.00 = 800.00
+  Stats: benefit mana flat self: 350 @ 3.20 = 1120.00
+  Energy Burst: benefit spell_damage flat enemy: 400 / 27 s x 0.4 cast_on_target @ 72.46 = 429.41
+  Cast Range: not priced: cast_range_bonus
+item_dagon_2 4100 4619.65 112.7%
+  candle: 102.3% | 112.0% | 112.7% | 115.9% | 138.1%; cast_on_target -9.2% +22.1%; attacks_per_second -2.9% +2.0%
+  Stats: benefit all_stats flat self: 7 @ 282.26 = 1975.79
+  Stats: benefit health flat self: 210 @ 4.00 = 840.00
+  Stats: benefit mana flat self: 375 @ 3.20 = 1200.00
+  Energy Burst: benefit spell_damage flat enemy: 500 / 24 s x 0.4 cast_on_target @ 72.46 = 603.86
+  Cast Range: not priced: cast_range_bonus
+item_dagon_3 5200 5246.20 100.9%
+  candle: 89.8% | 100.2% | 100.9% | 103.8% | 127.8%; cast_on_target -10.0% +23.9%; attacks_per_second -3.2% +2.2%
+  Stats: benefit all_stats flat self: 8 @ 282.26 = 2258.04
+  Stats: benefit health flat self: 220 @ 4.00 = 880.00
+  Stats: benefit mana flat self: 400 @ 3.20 = 1280.00
+  Energy Burst: benefit spell_damage flat enemy: 600 / 21 s x 0.4 cast_on_target @ 72.46 = 828.16
+  Cast Range: not priced: cast_range_bonus
+item_dagon_4 6300 5947.51 94.4%
+  candle: 82.1% | 93.8% | 94.4% | 97.1% | 124.1%; cast_on_target -11.2% +26.8%; attacks_per_second -3.6% +2.4%
+  Stats: benefit all_stats flat self: 9 @ 282.26 = 2540.30
+  Stats: benefit health flat self: 230 @ 4.00 = 920.00
+  Stats: benefit mana flat self: 425 @ 3.20 = 1360.00
+  Energy Burst: benefit spell_damage flat enemy: 700 / 18 s x 0.4 cast_on_target @ 72.46 = 1127.21
+  Cast Range: not priced: cast_range_bonus
+item_dagon_5 7400 6768.45 91.5%
+  candle: 77.2% | 90.9% | 91.5% | 94.1% | 125.5%; cast_on_target -13.1% +31.3%; attacks_per_second -4.2% +2.8%
+  Stats: benefit all_stats flat self: 10 @ 282.26 = 2822.55
+  Stats: benefit health flat self: 240 @ 4.00 = 960.00
+  Stats: benefit mana flat self: 450 @ 3.20 = 1440.00
+  Energy Burst: benefit spell_damage flat enemy: 800 / 15 s x 0.4 cast_on_target @ 72.46 = 1545.89
+  Cast Range: not priced: cast_range_bonus
+item_demon_edge 2200 2666.67 121.2%
+  candle: 121.2% | 121.2% | 121.2% | 121.2% | 121.2%
+  Stats: benefit attack_damage flat self: 40 @ 66.67 = 2666.67
+item_desolator 3500 5080.95 145.2%
+  candle: 139.5% | 145.2% | 145.2% | 145.2% | 156.6%; soul_stealer_stacks -5.7% +11.4%
+  Stats: benefit attack_damage flat self: 55 @ 66.67 = 3666.67
+  Corruption: benefit armor_reduction flat enemy: 6 @ 135.71 = 814.29
+  Soul Stealer: benefit attack_damage flat self: 30 x 0.3 soul_stealer_stacks @ 66.67 = 600.00
+item_devastator 5975 11380.66 190.5%
+  candle: 145.0% | 160.9% | 190.5% | 237.9% | 254.7%; attacks_per_second -15.5% +10.5%; attack_uptime -3.3% +13.0%; expected_move_speed -0.5% +0.5%
+  Stats: benefit intellect flat self: 40 @ 88.27 = 3530.79
+  Stats: benefit attack_speed flat self: 40 @ 28.57 = 1142.86
+  Stats: benefit armor flat self: 7 @ 135.71 = 950.00
+  Stats: benefit mana_regen flat self: 1.5 @ 400.00 = 600.00
+  Witch Blade: benefit spell_damage flat enemy: 448.028 / 7 s @ 72.46 = 4637.97
+  Witch Blade: benefit move_speed pct enemy: 25 x 4 s / 7 s x 0.4 attack_uptime @ 38.33 = 219.05
+  Magic Corruption: benefit magic_resistance pct enemy: 15 x 0.4 attack_uptime @ 50.00 = 300.00
+  Witch Blade: not priced: The same attack cannot miss. The model does not know the evasion of enemies.
+  Witch Blade: not priced: projectile_speed
+item_diadem 1000 1693.53 169.4%
+  candle: 166.8% | 166.8% | 169.4% | 180.8% | 180.8%
+  Stats: benefit all_stats flat self: 6 @ 282.26 = 1693.53
+item_diffusal_blade 2500 4909.04 196.4%
+  candle: 166.8% | 173.1% | 196.4% | 213.1% | 227.8%; cast_on_target -6.1% +14.7%; expected_move_speed -1.3% +1.3%
+  Stats: benefit agility flat self: 15 @ 74.29 = 1114.34
+  Stats: benefit intellect flat self: 10 @ 88.27 = 882.70
+  Manabreak: benefit mana_burn flat enemy: 40 @ 66.67 = 2666.67
+  Inhibit: benefit move_speed pct enemy: 60 x 4 s / 15 s x 0.4 cast_on_target @ 38.33 = 245.33
+item_disperser 6100 7036.55 115.4%
+  candle: 90.9% | 96.3% | 115.4% | 140.1% | 152.8%; cast_on_target -5.3% +12.7%; expected_move_speed -1.1% +1.1%; expected_slow -0.1% +0.2%; slowed_share -0.1% +0.2%
+  Stats: benefit agility flat self: 40 @ 74.29 = 2971.58
+  Stats: benefit intellect flat self: 10 @ 88.27 = 882.70
+  Manabreak: benefit mana_burn flat enemy: 40 @ 66.67 = 2666.67
+  Suppress: benefit move_speed pct enemy: 60 x 4 s / 15 s x 0.4 cast_on_target @ 38.33 = 245.33
+  Suppress: benefit move_speed pct self: 62.5 x 4 s / 15 s x 0.4 cast_on_target @ 38.33 = 255.56
+  Suppress: benefit slow_resistance pct self: 40 x 4 s / 15 s x 0.4 cast_on_target @ 3.45 = 14.72
+  Suppress: not priced: Removes buffs of an enemy, or debuffs of an ally and of the owner. The model has no price for a dispel.
+item_dragon_lance 2000 2311.30 115.6%
+  candle: 86.2% | 86.2% | 115.6% | 136.2% | 136.2%
+  Stats: benefit agility flat self: 15 @ 74.29 = 1114.34
+  Stats: benefit strength flat self: 10 @ 119.70 = 1196.96
+  Dragon's Reach: not priced: base_attack_range, base_attack_range_melee
+item_eagle 2800 1857.24 66.3%
+  candle: 45.7% | 45.7% | 66.3% | 105.2% | 105.2%
+  Stats: benefit agility flat self: 25 @ 74.29 = 1857.24
+item_echo_sabre 2700 4419.48 163.7%
+  candle: 126.6% | 128.4% | 163.7% | 210.5% | 217.1%; attack_uptime -1.7% +6.6%; expected_move_speed -0.6% +0.6%
+  Stats: benefit attack_damage flat self: 20 @ 66.67 = 1333.33
+  Stats: benefit strength flat self: 15 @ 119.70 = 1795.44
+  Stats: benefit mana_regen flat self: 1.75 @ 400.00 = 700.00
+  Echo Strike: benefit attack_speed flat self: melee 169.297 / 5 s @ 28.57 = 967.41 | ranged 0 / 5 s @ 28.57 = 0.00
+  Echo Strike: benefit move_speed pct enemy: melee 100 x 0.8 s / 5 s x 0.4 attack_uptime @ 38.33 = 245.33 | ranged 0 x 0.8 s / 5 s x 0.4 attack_uptime @ 38.33 = 0.00
+item_enchanted_mango 65 62.22 95.7%
+  candle: 95.7% | 95.7% | 95.7% | 95.7% | 95.7%
+  Stats: benefit health_regen flat self: 0.4 @ 155.56 = 62.22
+  Eat Mango: not priced: replenish_amount, ItemInitialCharges
+item_energy_booster 800 800.00 100.0%
+  candle: 100.0% | 100.0% | 100.0% | 100.0% | 100.0%
+  Stats: benefit mana flat self: 250 @ 3.20 = 800.00
+item_essence_distiller 1775 3027.12 170.5%
+  candle: 161.5% | 169.8% | 170.5% | 173.8% | 185.3%; charge_availability -8.1% +11.3%; heal_use_share -2.0% +2.0%; attacks_per_second -1.0% +0.7%
+  Stats: benefit mana_regen flat self: 1.5 @ 400.00 = 600.00
+  Stats: benefit all_stats flat self: 3 @ 282.26 = 846.77
+  Stats: benefit armor flat self: 6 @ 135.71 = 814.29
+  Stats: benefit mana flat self: 150 @ 3.20 = 480.00
+  Soul Release: benefit heal flat ally: 320 / 10 s x 0.1 charge_availability x 0.4 heal_use_share @ 155.56 = 199.11
+  Soul Release: benefit spell_damage flat enemy: 120 / 10 s x 0.1 charge_availability @ 72.46 = 86.96
+  Soul Release: not priced: ground_duration, latch_range, latch_vision, linger_after_latch_duration
+item_ethereal_blade 5200 8244.25 158.5%
+  candle: 141.5% | 156.1% | 158.5% | 167.7% | 202.1%; cast_on_target -14.3% +34.3%; attacks_per_second -2.2% +1.5%; enemy_attacks_share -1.0% +1.8%; enemy_spell_damage -1.0% +1.0%; expected_move_speed -0.6% +0.6%
+  Stats: benefit agility flat self: 25 @ 74.29 = 1857.24
+  Stats: benefit strength flat self: 25 @ 119.70 = 2992.40
+  Stats: benefit intellect flat self: 25 @ 88.27 = 2206.74
+  Ether Blast: benefit spell_damage flat enemy: 322.708 / 20 s x 0.4 cast_on_target @ 72.46 = 467.69
+  Ether Blast: benefit move_speed pct enemy: 80 x 4 s / 20 s x 0.4 cast_on_target @ 38.33 = 245.33
+  Ether Blast: benefit magic_resistance pct enemy: 30 x 4 s / 20 s x 0.4 cast_on_target @ 50.00 = 120.00
+  Ether Blast: benefit disarm s enemy: 4 / 20 s x 0.4 cast_on_target @ 4435.43 = 354.83
+  Ether Blast: not priced: duration_ally
+item_faerie_fire 65 133.33 205.1%
+  candle: 205.1% | 205.1% | 205.1% | 205.1% | 205.1%
+  Stats: benefit attack_damage flat self: 2 @ 66.67 = 133.33
+  Imbue: not priced: hp_restore, ItemInitialCharges
+item_falcon_blade 1125 2453.33 218.1%
+  candle: 218.1% | 218.1% | 218.1% | 218.1% | 218.1%
+  Stats: benefit health flat self: 200 @ 4.00 = 800.00
+  Stats: benefit mana_regen flat self: 1.8 @ 400.00 = 720.00
+  Stats: benefit attack_damage flat self: 14 @ 66.67 = 933.33
+item_fluffy_hat 250 500.00 200.0%
+  candle: 200.0% | 200.0% | 200.0% | 200.0% | 200.0%
+  Stats: benefit health flat self: 125 @ 4.00 = 500.00
+item_force_staff 2200 2707.70 123.1%
+  candle: 112.3% | 112.3% | 123.1% | 142.6% | 142.6%
+  Stats: benefit intellect flat self: 10 @ 88.27 = 882.70
+  Stats: benefit health flat self: 175 @ 4.00 = 700.00
+  Force: benefit displacement flat self: 600 @ 1.88 = 1125.00
+item_gauntlets 140 359.09 256.5%
+  candle: 204.8% | 204.8% | 256.5% | 347.6% | 347.6%
+  Stats: benefit strength flat self: 3 @ 119.70 = 359.09
+item_ghost 1500 1599.42 106.6%
+  candle: 95.0% | 105.2% | 106.6% | 113.0% | 132.4%; cast_on_target -7.8% +18.8%; enemy_attacks_share -5.7% +3.2%; enemy_spell_damage -3.2% +3.1%; attacks_per_second -0.9% +1.3%
+  Stats: benefit all_stats flat self: 5 @ 282.26 = 1411.28
+  Ghost Form: benefit ghost_form flat self: 1 x 4 s / 22 s x 0.4 cast_on_target @ 8666.67 = 630.30
+  Ghost Form: cost disarm s self: 4 / 22 s x 0.4 cast_on_target @ 4579.73 = -333.07
+  Ghost Form: cost magic_resistance pct self: 30 x 4 s / 22 s x 0.4 cast_on_target @ 50.00 = -109.09
+item_glimmer_cape 2150 2059.63 95.8%
+  candle: 91.1% | 95.8% | 95.8% | 95.8% | 106.9%; cast_on_target -4.6% +11.1%; enemy_attacks_share -0.8% +0.5%
+  Stats: benefit magic_resistance pct self: 20 @ 50.00 = 1000.00
+  Glimmer: benefit invisibility flat ally: 1 @ 900.00 = 900.00
+  Glimmer: benefit move_speed flat ally: 20 x 5 s / 15 s x 0.4 cast_on_target @ 11.11 = 29.63
+  Glimmer: benefit magic_barrier flat ally: 375 x 5 s / 15 s x 0.4 cast_on_target @ 2.60 = 130.00
+item_gloves 450 571.43 127.0%
+  candle: 127.0% | 127.0% | 127.0% | 127.0% | 127.0%
+  Stats: benefit attack_speed flat self: 20 @ 28.57 = 571.43
+item_greater_crit 5200 12914.70 248.4%
+  candle: 240.8% | 240.8% | 248.4% | 255.5% | 255.5%
+  Stats: benefit attack_damage flat self: 88 @ 66.67 = 5866.67
+  Critical Strike: benefit attack_damage pct self: 125 x 30% @ 187.95 = 7048.04
+item_guardian_greaves 4350 5828.94 134.0%
+  candle: 99.6% | 134.0% | 134.0% | 134.0% | 209.1%; aura_avg_targets -28.0% +56.1%; cast_in_fight -20.0% +50.0%
+  Stats: benefit move_speed flat self: 55 @ 11.11 = 611.11
+  Stats: benefit armor flat self: 5 @ 135.71 = 678.57
+  Stats: benefit mana flat self: 150 @ 3.20 = 480.00
+  Stats: benefit mana_regen flat self: 1 @ 400.00 = 400.00
+  Guardian Aura: benefit health_regen flat allies: 2.5 x 1.5 aura_avg_targets @ 155.56 = 583.33
+  Guardian Aura: benefit mana_regen flat allies: 1.5 x 1.5 aura_avg_targets @ 400.00 = 900.00
+  Mend: benefit heal flat allies: 325 / 45 s x 0.5 cast_in_fight x 1.5 aura_avg_targets @ 155.56 = 842.59
+  Mend: benefit mana_regen flat allies: 200 / 45 s x 0.5 cast_in_fight x 1.5 aura_avg_targets @ 400.00 = 1333.33
+  Mend: not priced: A basic dispel of the owner. No basic item sells it, so it has no price.
+item_gungir 4650 5825.98 125.3%
+  candle: 110.9% | 115.1% | 125.3% | 143.8% | 153.4%; cast_on_target -3.6% +8.7%; aura_avg_targets -1.9% +3.9%; expected_move_speed -0.8% +0.8%
+  Stats: benefit health flat self: 450 @ 4.00 = 1800.00
+  Stats: benefit mana flat self: 200 @ 3.20 = 640.00
+  Stats: benefit intellect flat self: 20 @ 88.27 = 1765.40
+  Stats: benefit aoe_radius flat self: 60 @ 22.50 = 1350.00
+  Eternal Chains: benefit root s enemies: 2 / 17 s x 0.4 cast_on_target x 1.5 aura_avg_targets @ 3833.33 = 270.59
+  Eternal Chains: not priced: Also shows an invisible target. No basic item sells it, so it has no price.
+item_hand_of_midas 2200 2963.97 134.7%
+  candle: 94.4% | 134.7% | 134.7% | 134.7% | 177.0%; transmute_time -38.9% +38.9%; creep_bounty -10.5% +16.6%
+  Stats: benefit attack_speed flat self: 40 @ 28.57 = 1142.86
+  Transmute: benefit gold flat self: 110 / 90 s x 1400 transmute_time @ 1.00 = 1711.11
+  Transmute: benefit gold flat self: 110 @ 1.00 = 110.00
+item_harpoon 4700 9101.78 193.7%
+  candle: 152.4% | 153.6% | 193.7% | 231.7% | 236.5%; attack_uptime -1.2% +4.7%; expected_move_speed -0.4% +0.4%
+  Stats: benefit attack_damage flat self: 25 @ 66.67 = 1666.67
+  Stats: benefit strength flat self: 30 @ 119.70 = 3590.89
+  Stats: benefit agility flat self: 15 @ 74.29 = 1114.34
+  Stats: benefit mana_regen flat self: 2.5 @ 400.00 = 1000.00
+  Echo Strike: benefit attack_speed flat self: melee 169.297 / 5 s @ 28.57 = 967.41 | ranged 0 / 5 s @ 28.57 = 0.00
+  Echo Strike: benefit move_speed pct enemy: melee 100 x 1 s / 5 s x 0.4 attack_uptime @ 38.33 = 306.67 | ranged 0 x 1 s / 5 s x 0.4 attack_uptime @ 38.33 = 0.00
+  Draw Forth: benefit displacement flat self: melee 700 @ 1.88 = 1312.50 | ranged 490 @ 1.88 = 918.75
+  Reach: not priced: base_attack_range_melee
+item_headdress 425 544.44 128.1%
+  candle: 91.5% | 128.1% | 128.1% | 128.1% | 201.3%; aura_avg_targets -36.6% +73.2%
+  Stats: benefit health_regen flat self: 0.5 @ 155.56 = 77.78
+  Regeneration Aura: benefit health_regen flat allies: 2 x 1.5 aura_avg_targets @ 155.56 = 466.67
+item_heart 5300 11649.62 219.8%
+  candle: 168.4% | 188.5% | 219.8% | 269.5% | 296.3%; missing_hp_share -20.1% +26.8%
+  Stats: benefit strength flat self: 40 @ 119.70 = 4787.85
+  Stats: benefit max_health_regen pct self: 1 @ 4732.26 = 4732.26
+  Behemoth's Blood: benefit missing_health_regen pct self: 1.5 @ 1419.68 = 2129.52
+item_heavens_halberd 2400 3101.90 129.2%
+  candle: 107.4% | 117.2% | 129.2% | 150.5% | 173.1%; cast_on_target -9.2% +22.2%; enemy_attacks_share -2.1% +3.8%; enemy_spell_damage -2.1% +2.2%; attacks_per_second -0.9% +0.6%
+  Stats: benefit strength flat self: 12 @ 119.70 = 1436.35
+  Stats: benefit armor flat self: 4.5 @ 135.71 = 610.71
+  Stats: benefit health_regen flat self: 4.5 @ 155.56 = 700.00
+  Disarm: benefit disarm s enemy: 3 / 15 s x 0.4 cast_on_target @ 4435.43 = 354.83
+item_helm_of_iron_will 975 1165.08 119.5%
+  candle: 119.5% | 119.5% | 119.5% | 119.5% | 119.5%
+  Stats: benefit armor flat self: 4 @ 135.71 = 542.86
+  Stats: benefit health_regen flat self: 4 @ 155.56 = 622.22
+item_helm_of_the_dominator 2550 3441.15 134.9%
+  candle: 134.0% | 134.0% | 134.9% | 139.5% | 139.5%
+  Stats: benefit all_stats flat self: 6 @ 282.26 = 1693.53
+  Stats: benefit armor flat self: 6 @ 135.71 = 814.29
+  Stats: benefit health_regen flat self: 6 @ 155.56 = 933.33
+  Dominate: not priced: count_limit, bounty_pct
+item_holy_locket 2250 2925.79 130.0%
+  candle: 126.7% | 128.7% | 130.0% | 136.0% | 137.9%; healing_per_second -2.0% +1.9%
+  Stats: benefit all_stats flat self: 7 @ 282.26 = 1975.79
+  Energy Charge: benefit heal flat ally: 17 / 10 s @ 155.56 = 264.44
+  Energy Charge: benefit mana_regen flat ally: 15 / 10 s @ 400.00 = 600.00
+  Holy Blessing: benefit health_regen flat ally: 0.55 @ 155.56 = 85.56
+  Energy Charge: not priced: incoming_heal_increase_active, active_buff_duration
+  Energy Charge: not priced: charge_radius
+item_hurricane_pike 4550 6685.35 146.9%
+  candle: 137.5% | 139.6% | 146.9% | 153.5% | 158.7%; cast_on_target -2.1% +5.1%
+  Stats: benefit intellect flat self: 15 @ 88.27 = 1324.05
+  Stats: benefit health flat self: 200 @ 4.00 = 800.00
+  Stats: benefit agility flat self: 20 @ 74.29 = 1485.79
+  Stats: benefit strength flat self: 15 @ 119.70 = 1795.44
+  Hurricane Thrust: benefit displacement flat self: 600 @ 1.88 = 1125.00
+  Hurricane Thrust: benefit attack_speed flat self: melee 0 x 5 s / 19 s x 0.4 cast_on_target @ 28.57 = 0.00 | ranged 100 x 5 s / 19 s x 0.4 cast_on_target @ 28.57 = 300.75
+  Hurricane Thrust: not priced: No limit of range for the attacks of a ranged owner on the pushed enemy. No basic item sells attack range, so it has no price.
+  Dragon's Reach: not priced: base_attack_range
+item_hydras_breath 5900 9767.98 165.6%
+  candle: 131.7% | 148.3% | 165.6% | 197.9% | 224.6%; aura_avg_targets -12.8% +25.7%; attacks_per_second -10.6% +7.2%
+  Stats: benefit strength flat self: 15 @ 119.70 = 1795.44
+  Stats: benefit agility flat self: 30 @ 74.29 = 2228.68
+  Stats: benefit attack_damage flat self: 25 @ 66.67 = 1666.67
+  Miasma: benefit spell_damage flat enemy: 42.9571 @ 72.46 = 3112.84
+  Polycephaly: benefit attack_damage flat self: melee 0 x 30% @ 66.67 = 0.00 | ranged 30 x 30% @ 66.67 = 600.00
+  Polycephaly: benefit attack_damage pct self: melee 0 x 30% @ 116.99 = 0.00 | ranged 37.5 x 30% @ 116.99 = 1316.11
+  Attack Range: not priced: base_attack_range
+item_hyperstone 2000 1714.29 85.7%
+  candle: 85.7% | 85.7% | 85.7% | 85.7% | 85.7%
+  Stats: benefit attack_speed flat self: 60 @ 28.57 = 1714.29
+item_infused_raindrop 225 240.00 106.7%
+  candle: 106.7% | 106.7% | 106.7% | 106.7% | 106.7%
+  Stats: benefit mana_regen flat self: 0.6 @ 400.00 = 240.00
+  Magical Damage Block: not priced: magic_damage_block, min_damage, initial_charges, ItemInitialCharges, AbilityCooldown
+item_invis_sword 3250 4028.82 124.0%
+  candle: 120.6% | 124.0% | 124.0% | 124.0% | 127.1%; cast_often -2.8% +2.8%; attacks_per_second -1.6% +1.1%; expected_move_speed -0.8% +0.8%
+  Stats: benefit attack_damage flat self: 25 @ 66.67 = 1666.67
+  Stats: benefit attack_speed flat self: 35 @ 28.57 = 1000.00
+  Shadow Walk: benefit invisibility flat self: 1 @ 900.00 = 900.00
+  Shadow Walk: benefit move_speed pct self: 16 x 17 s / 25 s x 0.5 cast_often @ 38.33 = 208.53
+  Shadow Walk: benefit spell_damage flat enemy: 175 / 25 s x 0.5 cast_often @ 72.46 = 253.62
+  Shadow Walk: not priced: The owner walks through units. No basic item sells it, so it has no price.
+item_kaya 2000 2023.07 101.2%
+  candle: 73.1% | 79.0% | 101.2% | 139.0% | 144.8%; enemy_spell_damage -5.4% +5.7%; attacks_per_second -2.2% +1.5%
+  Stats: benefit intellect flat self: 16 @ 88.27 = 1412.32
+  Stats: benefit spell_amp pct self: 6 @ 36.96 = 221.74
+  Stats: benefit mana_regen_amp pct self: 20 @ 19.45 = 389.02
+item_kaya_and_sange 4000 5552.47 138.8%
+  candle: 109.5% | 114.6% | 138.8% | 153.8% | 159.1%; enemy_spell_damage -4.5% +4.7%; attacks_per_second -1.8% +1.3%; expected_slow -1.1% +1.4%; slowed_share -1.1% +1.4%; expected_move_speed -0.3% +0.3%
+  Stats: benefit strength flat self: 16 @ 119.70 = 1915.14
+  Stats: benefit intellect flat self: 16 @ 88.27 = 1412.32
+  Stats: benefit slow_resistance pct self: 25 @ 3.45 = 86.25
+  Stats: benefit mana_regen_amp pct self: 25 @ 22.03 = 550.73
+  Stats: benefit spell_amp pct self: 10 @ 36.96 = 369.57
+  Stats: benefit health_regen_amp pct self: 20 @ 16.50 = 329.99
+  Stats: benefit manacost_reduction pct self: 25 @ 35.54 = 888.48
+item_lesser_crit 2000 4634.45 231.7%
+  candle: 223.2% | 223.2% | 231.7% | 239.6% | 239.6%
+  Stats: benefit attack_damage flat self: 32 @ 66.67 = 2133.33
+  Critical Strike: benefit attack_damage pct self: 60 x 30% @ 138.95 = 2501.12
+item_lifesteal 900 900.00 100.0%
+  candle: 100.0% | 100.0% | 100.0% | 100.0% | 100.0%
+  Stats: benefit lifesteal pct self: 18 @ 50.00 = 900.00
+item_lotus_orb 3850 4768.25 123.9%
+  candle: 123.9% | 123.9% | 123.9% | 123.9% | 123.9%
+  Stats: benefit armor flat self: 10 @ 135.71 = 1357.14
+  Stats: benefit health_regen flat self: 6.5 @ 155.56 = 1011.11
+  Stats: benefit mana_regen flat self: 4 @ 400.00 = 1600.00
+  Stats: benefit mana flat self: 250 @ 3.20 = 800.00
+  Echo Shell: not priced: active_duration, AbilityCooldown
+  Echo Shell: not priced: Also removes weak debuffs. The model has no price for a dispel.
+item_maelstrom 2950 5130.95 173.9%
+  candle: 142.9% | 173.9% | 173.9% | 173.9% | 236.1%; aura_avg_targets -31.1% +62.1%
+  Stats: benefit attack_damage flat self: 25 @ 66.67 = 1666.67
+  Stats: benefit attack_speed flat self: 25 @ 28.57 = 714.29
+  Chain Lightning: benefit attack_damage flat enemies: 110 x 25% x 1.5 aura_avg_targets @ 66.67 = 2750.00
+  Chain Lightning: not priced: The same attack cannot miss. The model does not know the evasion of enemies.
+item_mage_slayer 3100 6683.09 215.6%
+  candle: 192.2% | 215.6% | 215.6% | 215.6% | 248.8%; attack_uptime -7.2% +28.6%; attacks_per_second -20.2% +13.7%; enemy_spell_damage -9.4% +9.7%
+  Stats: benefit magic_resistance pct self: 18 @ 50.00 = 900.00
+  Stats: benefit health_regen flat self: 5.5 @ 155.56 = 855.56
+  Stats: benefit mana_regen flat self: 2.5 @ 400.00 = 1000.00
+  Stats: benefit attack_damage flat self: 12 @ 66.67 = 800.00
+  Mage Slayer: benefit spell_damage flat enemy: 35 @ 72.46 = 2536.23
+  Mage Slayer: benefit spell_amp pct enemy: 40 x 0.4 attack_uptime @ 36.96 = 591.30
+item_magic_stick 200 347.22 173.6%
+  candle: 86.8% | 173.6% | 173.6% | 173.6% | 183.6%; full_charge_time -86.8% +9.9%
+  Energy Charge: benefit heal flat self: 150 / 240 s @ 155.56 = 97.22
+  Energy Charge: benefit mana_regen flat self: 150 / 240 s @ 400.00 = 250.00
+item_magic_wand 460 1541.21 335.0%
+  candle: 256.8% | 332.3% | 335.0% | 347.5% | 356.2%; full_charge_time -75.5% +8.6%
+  Stats: benefit all_stats flat self: 3 @ 282.26 = 846.77
+  Energy Charge: benefit heal flat self: 300 / 240 s @ 155.56 = 194.44
+  Energy Charge: benefit mana_regen flat self: 300 / 240 s @ 400.00 = 500.00
+item_manta 4550 5652.84 124.2%
+  candle: 98.6% | 110.9% | 124.2% | 140.9% | 163.8%; cast_in_fight -8.6% +21.6%; illusion_survival -8.6% +7.6%; expected_move_speed -0.7% +0.7%
+  Stats: benefit strength flat self: 10 @ 119.70 = 1196.96
+  Stats: benefit agility flat self: 26 @ 74.29 = 1931.53
+  Stats: benefit intellect flat self: 10 @ 88.27 = 882.70
+  Stats: benefit attack_speed flat self: 15 @ 28.57 = 428.57
+  Stats: benefit move_speed pct self: 6 @ 38.33 = 230.00
+  Mirror Image: benefit attack_damage pct self: melee 66 x 18 s / 34 s x 0.5 cast_in_fight x 0.666667 illusion_survival @ 96.24 = 1120.90 | ranged 50 x 18 s / 34 s x 0.5 cast_in_fight x 0.666667 illusion_survival @ 96.24 = 849.17
+  Mirror Image: not priced: invuln_duration
+item_mantle 140 264.81 189.1%
+  candle: 138.5% | 138.5% | 189.1% | 281.4% | 281.4%
+  Stats: benefit intellect flat self: 3 @ 88.27 = 264.81
+item_mask_of_madness 1800 1286.39 71.5%
+  candle: 5.6% | 70.0% | 71.5% | 73.0% | 105.3%; cast_in_fight -61.1% +24.4%; enemy_spell_damage -15.4% +14.8%; enemy_disabled_share -11.8% +10.3%; enemy_attacks_share -5.1% +9.1%; attacks_per_second -4.1% +6.1%; expected_slow -0.4% +0.5%; slowed_share -0.4% +0.5%; expected_move_speed -0.1% +0.1%
+  Stats: benefit attack_damage flat self: 15 @ 66.67 = 1000.00
+  Stats: benefit attack_speed flat self: 10 @ 28.57 = 285.71
+  Stats: benefit lifesteal pct self: 22 @ 50.00 = 1100.00
+  Berserk: benefit attack_speed flat self: 100 x 6 s / 16 s x 0.5 cast_in_fight @ 28.57 = 535.71
+  Berserk: benefit move_speed pct self: melee 12 x 6 s / 16 s x 0.5 cast_in_fight @ 38.33 = 86.25 | ranged 6 x 6 s / 16 s x 0.5 cast_in_fight @ 38.33 = 43.12
+  Berserk: benefit slow_resistance pct self: melee 30 x 6 s / 16 s x 0.5 cast_in_fight @ 3.45 = 19.41 | ranged 15 x 6 s / 16 s x 0.5 cast_in_fight @ 3.45 = 9.70
+  Berserk: cost armor flat self: 7 x 6 s / 16 s x 0.5 cast_in_fight @ 135.71 = -178.12
+  Berserk: cost silence s self: 6 / 16 s x 0.5 cast_in_fight @ 8188.45 = -1535.33
+item_mekansm 1775 1845.24 104.0%
+  candle: 78.4% | 104.0% | 104.0% | 104.0% | 158.7%; aura_avg_targets -21.9% +43.8%; cast_in_fight -13.1% +32.9%
+  Stats: benefit armor flat self: 5 @ 135.71 = 678.57
+  Mekansm Aura: benefit health_regen flat allies: 2.5 x 1.5 aura_avg_targets @ 155.56 = 583.33
+  Restore: benefit heal flat allies: 250 / 50 s x 0.5 cast_in_fight x 1.5 aura_avg_targets @ 155.56 = 583.33
+item_meteor_hammer 2750 4527.22 164.6%
+  candle: 126.7% | 147.9% | 164.6% | 190.8% | 231.7%; cast_in_fight -12.0% +30.0%; aura_avg_targets -10.0% +20.0%; channel_discount -12.0% +18.0%; attacks_per_second -6.2% +4.2%; enemy_spell_damage -4.8% +5.0%; enemy_disabled_share -0.4% +0.5%; expected_move_speed -0.5% +0.5%
+  Stats: benefit strength flat self: 6 @ 119.70 = 718.18
+  Stats: benefit agility flat self: 6 @ 74.29 = 445.74
+  Stats: benefit intellect flat self: 22 @ 88.27 = 1941.94
+  Stats: benefit spell_amp pct self: 6 @ 36.96 = 221.74
+  Stats: benefit mana_regen_amp pct self: 20 @ 18.76 = 375.17
+  Meteor Hammer: benefit stun s enemies: 0.75 / 24 s x 0.5 cast_in_fight x 0.5 channel_discount x 1.5 aura_avg_targets @ 16478.69 = 193.11
+  Meteor Hammer: benefit spell_damage flat enemies: 150 / 24 s x 0.5 cast_in_fight x 0.5 channel_discount x 1.5 aura_avg_targets @ 72.46 = 169.84
+  Meteor Hammer: benefit spell_damage flat enemies: 360 / 24 s x 0.5 cast_in_fight x 0.5 channel_discount x 1.5 aura_avg_targets @ 72.46 = 407.61
+  Meteor Hammer: benefit move_speed pct enemies: 15 x 6 s / 24 s x 0.5 cast_in_fight x 0.5 channel_discount x 1.5 aura_avg_targets @ 38.33 = 53.91
+item_mithril_hammer 1600 1600.00 100.0%
+  candle: 100.0% | 100.0% | 100.0% | 100.0% | 100.0%
+  Stats: benefit attack_damage flat self: 24 @ 66.67 = 1600.00
+item_mjollnir 5500 8738.10 158.9%
+  candle: 131.6% | 158.9% | 158.9% | 158.9% | 213.4%; aura_avg_targets -27.3% +54.5%
+  Stats: benefit attack_damage flat self: 25 @ 66.67 = 1666.67
+  Stats: benefit attack_speed flat self: 90 @ 28.57 = 2571.43
+  Chain Lightning: benefit attack_damage flat enemies: 180 x 25% x 1.5 aura_avg_targets @ 66.67 = 4500.00
+  Chain Lightning: not priced: The same attack cannot miss. The model does not know the evasion of enemies.
+  Static Charge: not priced: static_damage, static_chance, static_strikes, static_duration, static_cooldown, AbilityCooldown
+item_monkey_king_bar 5000 8828.57 176.6%
+  candle: 176.6% | 176.6% | 176.6% | 176.6% | 176.6%
+  Stats: benefit attack_damage flat self: 55 @ 66.67 = 3666.67
+  Stats: benefit attack_speed flat self: 50 @ 28.57 = 1428.57
+  Pierce: benefit attack_damage flat self: 70 x 80% @ 66.67 = 3733.33
+  Pierce: not priced: The same attack cannot miss. The model does not know the evasion of enemies.
+  Pierce: not priced: bonus_chance_damage_illu
+item_moon_shard 4000 4000.00 100.0%
+  candle: 100.0% | 100.0% | 100.0% | 100.0% | 100.0%
+  Stats: benefit attack_speed flat self: 140 @ 28.57 = 4000.00
+  Shade Sight: not priced: bonus_night_vision
+  Consume: not priced: consumed_bonus, consumed_bonus_night_vision
+item_mystic_staff 2800 2206.74 78.8%
+  candle: 57.7% | 57.7% | 78.8% | 117.2% | 117.2%
+  Stats: benefit intellect flat self: 25 @ 88.27 = 2206.74
+item_null_talisman 505 1421.32 281.4%
+  candle: 265.8% | 265.8% | 281.4% | 305.4% | 305.4%
+  Stats: benefit intellect flat self: 5 @ 88.27 = 441.35
+  Stats: benefit strength flat self: 2 @ 119.70 = 239.39
+  Stats: benefit agility flat self: 2 @ 74.29 = 148.58
+  Stats: benefit mana flat self: 60 @ 3.20 = 192.00
+  Stats: benefit mana_regen flat self: 1 @ 400.00 = 400.00
+item_nullifier 4350 6418.48 147.6%
+  candle: 146.7% | 147.6% | 147.6% | 147.6% | 149.7%; cast_on_target -0.9% +2.1%; expected_move_speed -0.2% +0.2%
+  Stats: benefit attack_damage flat self: 75 @ 66.67 = 5000.00
+  Stats: benefit armor flat self: 10 @ 135.71 = 1357.14
+  Nullify: benefit move_speed pct enemy: 10 x 4 s / 10 s x 0.4 cast_on_target @ 38.33 = 61.33
+  Nullify: not priced: Removes the buffs of an enemy again and again. No basic item sells a dispel, so it has no price.
+  Nullify: not priced: knockback_reduction
+item_oblivion_staff 1625 2382.70 146.6%
+  candle: 132.1% | 132.1% | 146.6% | 173.1% | 173.1%
+  Stats: benefit intellect flat self: 10 @ 88.27 = 882.70
+  Stats: benefit attack_speed flat self: 35 @ 28.57 = 1000.00
+  Stats: benefit mana_regen flat self: 1.25 @ 400.00 = 500.00
+item_octarine_core 5100 6919.59 135.7%
+  candle: 125.3% | 135.7% | 135.7% | 135.7% | 146.5%; enemy_spell_damage -8.1% +8.4%; enemy_disabled_share -5.6% +6.5%; attacks_per_second -3.3% +2.2%; expected_move_speed -0.3% +0.3%
+  Stats: benefit health flat self: 450 @ 4.00 = 1800.00
+  Stats: benefit mana flat self: 450 @ 3.20 = 1440.00
+  Stats: benefit mana_regen flat self: 6 @ 400.00 = 2400.00
+  Cooldown Reduction: benefit cooldown_reduction pct self: 20 @ 63.98 = 1279.59
+item_ogre_axe 1000 1196.96 119.7%
+  candle: 95.6% | 95.6% | 119.7% | 162.2% | 162.2%
+  Stats: benefit strength flat self: 10 @ 119.70 = 1196.96
+item_orb_of_corrosion 880 1024.35 116.4%
+  candle: 85.5% | 98.0% | 116.4% | 151.1% | 191.4%; attack_uptime -9.9% +39.7%; melee_share -7.2% +6.8%; expected_move_speed -2.8% +2.8%
+  Stats: benefit agility flat self: 7 @ 74.29 = 520.03
+  Corrosion: benefit armor_reduction flat enemy: 2 @ 135.71 = 271.43
+  Corrosion: benefit move_speed pct enemy: 12.125 x 0.4 attack_uptime @ 38.33 = 185.92
+  Corrosion: benefit heal_reduction pct enemy: 18 x 0.4 attack_uptime @ 6.53 = 46.98
+item_orb_of_frost 300 246.28 82.1%
+  candle: 45.6% | 82.1% | 82.1% | 82.1% | 206.6%; attack_uptime -30.8% +123.1%; melee_share -18.4% +17.3%; expected_move_speed -6.4% +6.4%
+  Frost: benefit move_speed pct enemy: 9.60938 x 0.4 attack_uptime @ 38.33 = 147.34
+  Frost: benefit heal_reduction pct enemy: 15 x 0.4 attack_uptime @ 16.49 = 98.94
+item_orb_of_venom 350 289.86 82.8%
+  candle: 66.3% | 82.8% | 82.8% | 82.8% | 94.1%; attacks_per_second -16.6% +11.2%
+  Poison Attack: benefit spell_damage flat enemy: 36 / 9 s @ 72.46 = 289.86
+item_orchid 3275 5557.91 169.7%
+  candle: 137.5% | 161.1% | 169.7% | 185.5% | 239.4%; cast_on_target -22.2% +53.4%; enemy_spell_damage -4.8% +5.0%; enemy_disabled_share -4.1% +4.7%; enemy_attacks_share -3.9% +2.1%; attacks_per_second -2.0% +1.3%; expected_move_speed -0.2% +0.2%
+  Stats: benefit attack_speed flat self: 35 @ 28.57 = 1000.00
+  Stats: benefit attack_damage flat self: 20 @ 66.67 = 1333.33
+  Stats: benefit mana_regen flat self: 2.5 @ 400.00 = 1000.00
+  Stats: benefit intellect flat self: 12 @ 88.27 = 1059.24
+  Soul Burn: benefit silence s enemy: 5 / 18 s x 0.4 cast_on_target @ 10488.04 = 1165.34
+  Soul Burn: not priced: silence_damage_percent
+item_overwhelming_blink 6800 7191.22 105.8%
+  candle: 83.6% | 95.3% | 105.8% | 123.5% | 143.6%; aura_avg_targets -9.6% +19.1%; cast_often -5.7% +5.7%; attacks_per_second -3.5% +2.4%; expected_move_speed -0.6% +0.6%
+  Stats: benefit strength flat self: 25 @ 119.70 = 2992.40
+  Overwhelming Blink: benefit displacement flat self: 1200 @ 1.88 = 2250.00
+  Overwhelming Blink: benefit move_speed pct enemies: 35 x 4.5 s / 15 s x 0.5 cast_often x 1.5 aura_avg_targets @ 38.33 = 301.87
+  Overwhelming Blink: benefit attack_speed flat enemies: 70 x 4.5 s / 15 s x 0.5 cast_often x 1.5 aura_avg_targets @ 28.57 = 450.00
+  Overwhelming Blink: benefit spell_damage flat enemies: 330.357 / 15 s x 0.5 cast_often x 1.5 aura_avg_targets @ 72.46 = 1196.95
+item_pavise 1250 1728.39 138.3%
+  candle: 135.1% | 138.3% | 138.3% | 138.3% | 145.7%; cast_on_target -3.1% +7.3%; enemy_attacks_share -0.7% +1.3%
+  Stats: benefit armor flat self: 3 @ 135.71 = 407.14
+  Stats: benefit mana flat self: 175 @ 3.20 = 560.00
+  Stats: benefit health flat self: 175 @ 4.00 = 700.00
+  Protect: benefit physical_barrier flat ally: 250 x 7 s / 16 s x 0.4 cast_on_target @ 1.40 = 61.25
+item_pers 1400 1755.56 125.4%
+  candle: 125.4% | 125.4% | 125.4% | 125.4% | 125.4%
+  Stats: benefit health_regen flat self: 5.5 @ 155.56 = 855.56
+  Stats: benefit mana_regen flat self: 2.25 @ 400.00 = 900.00
+item_phase_boots 1450 2203.37 152.0%
+  candle: 144.1% | 145.8% | 152.0% | 158.5% | 160.2%; cast_often -1.5% +1.5%; expected_move_speed -1.0% +1.0%
+  Stats: benefit move_speed flat self: melee 55 @ 11.11 = 611.11 | ranged 45 @ 11.11 = 500.00
+  Stats: benefit attack_damage flat self: 15 @ 66.67 = 1000.00
+  Stats: benefit armor flat self: 4 @ 135.71 = 542.86
+  Phase: benefit move_speed pct self: melee 20 x 3 s / 8 s x 0.5 cast_often @ 38.33 = 143.75 | ranged 10 x 3 s / 8 s x 0.5 cast_often @ 38.33 = 71.87
+  Phase: not priced: The owner walks through units, a melee owner also turns faster. No basic item sells it, so it has no price.
+item_phylactery 2600 5009.96 192.7%
+  candle: 182.5% | 191.7% | 192.7% | 197.1% | 203.6%; attacks_per_second -9.1% +6.2%; expected_move_speed -1.9% +1.9%
+  Stats: benefit all_stats flat self: 6 @ 282.26 = 1693.53
+  Stats: benefit health_regen flat self: 5.5 @ 155.56 = 855.56
+  Stats: benefit mana_regen flat self: 2.25 @ 400.00 = 900.00
+  Empower Spell: benefit spell_damage flat enemy: 130 / 8 s @ 72.46 = 1177.54
+  Empower Spell: benefit move_speed pct enemy: 40 x 2 s / 8 s @ 38.33 = 383.33
+item_pipe 3725 3910.38 105.0%
+  candle: 98.2% | 105.0% | 105.0% | 105.0% | 118.6%; aura_avg_targets -6.6% +13.1%; cast_in_fight -1.4% +3.6%; enemy_attacks_share -0.5% +0.3%
+  Stats: benefit health_regen flat self: 14 @ 155.56 = 2177.78
+  Stats: benefit magic_resistance pct self: 20 @ 50.00 = 1000.00
+  Insight Aura: benefit magic_resistance pct allies: 8 x 1.5 aura_avg_targets @ 50.00 = 600.00
+  Barrier: benefit magic_barrier flat allies: 425 x 8 s / 50 s x 0.5 cast_in_fight x 1.5 aura_avg_targets @ 2.60 = 132.60
+item_platemail 1400 1357.14 96.9%
+  candle: 96.9% | 96.9% | 96.9% | 96.9% | 96.9%
+  Stats: benefit armor flat self: 10 @ 135.71 = 1357.14
+item_point_booster 1200 1260.00 105.0%
+  candle: 105.0% | 105.0% | 105.0% | 105.0% | 105.0%
+  Stats: benefit mana flat self: 175 @ 3.20 = 560.00
+  Stats: benefit health flat self: 175 @ 4.00 = 700.00
+item_power_treads 1400 2622.09 187.3%
+  candle: 170.9% | 170.9% | 187.3% | 210.5% | 210.5%
+  Stats: benefit move_speed flat self: melee 55 @ 11.11 = 611.11 | ranged 45 @ 11.11 = 500.00
+  Stats: benefit attack_speed flat self: 25 @ 28.57 = 714.29
+  Switch Attribute: benefit primary_attribute flat self: 10 @ 135.40 = 1353.98
+item_quarterstaff 900 952.38 105.8%
+  candle: 105.8% | 105.8% | 105.8% | 105.8% | 105.8%
+  Stats: benefit attack_speed flat self: 10 @ 28.57 = 285.71
+  Stats: benefit attack_damage flat self: 10 @ 66.67 = 666.67
+item_radiance 4700 12355.07 262.9%
+  candle: 208.9% | 262.9% | 262.9% | 262.9% | 357.3%; aura_avg_targets -46.3% +92.5%; attacks_per_second -27.8% +18.8%
+  Stats: benefit attack_damage flat self: 55 @ 66.67 = 3666.67
+  Stats: benefit evasion pct self: 25 @ 86.67 = 2166.67
+  Burn: benefit spell_damage flat enemies: 60 x 1.5 aura_avg_targets @ 72.46 = 6521.74
+  Burn: not priced: aura_damage_illusions
+item_rapier 5600 17733.33 316.7%
+  candle: 316.7% | 316.7% | 316.7% | 316.7% | 316.7%
+  Stats: benefit attack_damage flat self: 100 @ 66.67 = 6666.67
+  Transmute: benefit attack_damage flat self: 250 @ 66.67 = 16666.67
+  drops on death = -5600.00
+item_reaver 2800 2992.40 106.9%
+  candle: 85.3% | 85.3% | 106.9% | 144.8% | 144.8%
+  Stats: benefit strength flat self: 25 @ 119.70 = 2992.40
+item_refresher 5000 4977.78 99.6%
+  candle: 99.6% | 99.6% | 99.6% | 99.6% | 99.6%
+  Stats: benefit health_regen flat self: 14 @ 155.56 = 2177.78
+  Stats: benefit mana_regen flat self: 7 @ 400.00 = 2800.00
+  Reset Cooldowns: not priced: AbilityCooldown, cooldown_duration
+item_relic 3400 3666.67 107.8%
+  candle: 107.8% | 107.8% | 107.8% | 107.8% | 107.8%
+  Stats: benefit attack_damage flat self: 55 @ 66.67 = 3666.67
+item_ring_of_basilius 425 700.00 164.7%
+  candle: 117.6% | 164.7% | 164.7% | 164.7% | 258.8%; aura_avg_targets -47.1% +94.1%
+  Stats: benefit mana_regen flat self: 0.25 @ 400.00 = 100.00
+  Basilius Aura: benefit mana_regen flat allies: 1 x 1.5 aura_avg_targets @ 400.00 = 600.00
+item_ring_of_health 700 700.00 100.0%
+  candle: 100.0% | 100.0% | 100.0% | 100.0% | 100.0%
+  Stats: benefit health_regen flat self: 4.5 @ 155.56 = 700.00
+item_ring_of_protection 175 271.43 155.1%
+  candle: 155.1% | 155.1% | 155.1% | 155.1% | 155.1%
+  Stats: benefit armor flat self: 2 @ 135.71 = 271.43
+item_ring_of_regen 175 194.44 111.1%
+  candle: 111.1% | 111.1% | 111.1% | 111.1% | 111.1%
+  Stats: benefit health_regen flat self: 1.25 @ 155.56 = 194.44
+item_ring_of_tarrasque 1700 1866.67 109.8%
+  candle: 109.8% | 109.8% | 109.8% | 109.8% | 109.8%
+  Stats: benefit health_regen flat self: 12 @ 155.56 = 1866.67
+item_ristuls_devotion 3800 7518.67 197.9%
+  candle: 144.9% | 197.9% | 197.9% | 197.9% | 303.7%; aura_avg_targets -52.9% +105.8%
+  Stats: benefit armor flat self: 8 @ 135.71 = 1085.71
+  Stats: benefit mana_regen flat self: 1 @ 400.00 = 400.00
+  Ristul's Aura: benefit armor flat allies: 2 x 1.5 aura_avg_targets @ 135.71 = 407.14
+  Ristul's Aura: benefit mana_regen flat allies: 1 x 1.5 aura_avg_targets @ 400.00 = 600.00
+  Ristul's Aura: benefit lifesteal pct allies: 20 x 1.5 aura_avg_targets @ 50.00 = 1500.00
+  Ristul's Aura: benefit spell_lifesteal pct allies: 18 x 1.5 aura_avg_targets @ 43.33 = 1170.00
+  Ristul's Aura: benefit attack_damage flat allies: 23.5582 x 1.5 aura_avg_targets @ 66.67 = 2355.82
+item_robe 450 529.62 117.7%
+  candle: 86.2% | 86.2% | 117.7% | 175.1% | 175.1%
+  Stats: benefit intellect flat self: 6 @ 88.27 = 529.62
+item_rod_of_atos 2250 2594.42 115.3%
+  candle: 94.7% | 99.6% | 115.3% | 144.0% | 155.4%; cast_on_target -4.7% +11.4%; expected_move_speed -1.0% +1.0%
+  Stats: benefit intellect flat self: 15 @ 88.27 = 1324.05
+  Stats: benefit health flat self: 275 @ 4.00 = 1100.00
+  Cripple: benefit root s enemy: 2 / 18 s x 0.4 cast_on_target @ 3833.33 = 170.37
+  Cripple: not priced: Also shows an invisible target. No basic item sells it, so it has no price.
+item_sange 2000 2278.56 113.9%
+  candle: 89.8% | 92.9% | 113.9% | 150.1% | 154.2%; expected_slow -2.2% +2.9%; slowed_share -2.2% +2.9%; expected_move_speed -0.6% +0.6%
+  Stats: benefit strength flat self: 16 @ 119.70 = 1915.14
+  Stats: benefit slow_resistance pct self: 25 @ 3.45 = 86.25
+  Stats: benefit health_regen_amp pct self: 16 @ 17.32 = 277.17
+item_sange_and_yasha 4000 4985.13 124.6%
+  candle: 98.4% | 104.7% | 124.6% | 133.8% | 141.2%; enemy_disabled_share -5.2% +5.9%; expected_slow -2.0% +2.6%; slowed_share -2.0% +2.6%; expected_move_speed -2.0% +2.0%; enemy_spell_damage -1.0% +1.0%; attacks_per_second -0.4% +0.3%
+  Stats: benefit strength flat self: 16 @ 119.70 = 1915.14
+  Stats: benefit agility flat self: 16 @ 74.29 = 1188.63
+  Stats: benefit status_resistance pct self: 16 @ 27.72 = 443.52
+  Stats: benefit attack_speed flat self: 20 @ 28.57 = 571.43
+  Stats: benefit move_speed pct self: 10 @ 38.33 = 383.33
+  Stats: benefit health_regen_amp pct self: 20 @ 18.98 = 379.57
+  Stats: benefit slow_resistance pct self: 30 @ 3.45 = 103.50
+item_satanic 5050 6344.07 125.6%
+  candle: 108.3% | 113.7% | 125.6% | 146.7% | 159.6%; cast_on_target -5.4% +12.9%
+  Stats: benefit strength flat self: 25 @ 119.70 = 2992.40
+  Stats: benefit attack_damage flat self: 25 @ 66.67 = 1666.67
+  Stats: benefit lifesteal pct self: 25 @ 50.00 = 1250.00
+  Unholy Rage: benefit lifesteal pct self: 145 x 6 s / 40 s x 0.4 cast_on_target @ 50.00 = 435.00
+  Unholy Rage: not priced: A basic dispel of the owner. No basic item sells it, so it has no price.
+item_shadow_amulet 900 900.00 100.0%
+  candle: 100.0% | 100.0% | 100.0% | 100.0% | 100.0%
+  Fade: benefit invisibility flat ally: 1 @ 900.00 = 900.00
+item_shawl 450 500.00 111.1%
+  candle: 111.1% | 111.1% | 111.1% | 111.1% | 111.1%
+  Stats: benefit magic_resistance pct self: 10 @ 50.00 = 500.00
+item_sheepstick 5200 7309.16 140.6%
+  candle: 111.5% | 126.9% | 140.6% | 165.4% | 201.9%; cast_on_target -15.2% +36.4%; enemy_spell_damage -2.2% +2.3%; enemy_disabled_share -1.5% +1.8%; attacks_per_second -0.9% +0.6%; expected_move_speed -0.6% +0.6%
+  Stats: benefit intellect flat self: 30 @ 88.27 = 2648.09
+  Stats: benefit mana_regen flat self: 8.5 @ 400.00 = 3400.00
+  Hex: benefit stun s enemy: 2.8 / 20 s x 0.4 cast_on_target @ 22519.01 = 1261.06
+item_shivas_guard 4500 5952.10 132.3%
+  candle: 114.4% | 132.3% | 132.3% | 132.3% | 168.7%; aura_avg_targets -17.0% +34.0%; cast_in_fight -5.2% +12.9%; attacks_per_second -2.0% +1.4%; expected_move_speed -0.4% +0.4%
+  Stats: benefit armor flat self: 17 @ 135.71 = 2307.14
+  Stats: benefit aoe_radius flat self: 60 @ 22.50 = 1350.00
+  Freezing Aura: benefit attack_speed flat enemies: 40 x 1.5 aura_avg_targets @ 28.57 = 1714.29
+  Arctic Blast: benefit spell_damage flat enemies: 225 / 27 s x 0.5 cast_in_fight x 1.5 aura_avg_targets @ 72.46 = 452.90
+  Arctic Blast: benefit move_speed pct enemies: 30 x 4 s / 27 s x 0.5 cast_in_fight x 1.5 aura_avg_targets @ 38.33 = 127.78
+item_silver_edge 5700 7469.38 131.0%
+  candle: 127.2% | 131.0% | 131.0% | 131.0% | 134.7%; cast_often -3.2% +3.2%; attacks_per_second -1.7% +1.1%; expected_move_speed -1.5% +1.5%
+  Stats: benefit attack_damage flat self: 70 @ 66.67 = 4666.67
+  Stats: benefit attack_speed flat self: 35 @ 28.57 = 1000.00
+  Shadow Walk: benefit invisibility flat self: 1 @ 900.00 = 900.00
+  Shadow Walk: benefit move_speed pct self: 18 x 17 s / 23 s x 0.5 cast_often @ 38.33 = 255.00
+  Shadow Walk: benefit spell_damage flat enemy: 300 / 23 s x 0.5 cast_often @ 72.46 = 472.59
+  Shadow Walk: benefit move_speed flat enemy: 145 x 5 s / 23 s x 0.5 cast_often @ 11.11 = 175.12
+  Shadow Walk: not priced: The owner walks through units. No basic item sells it, so it has no price.
+  Shadow Walk: not priced: Turns off the passive abilities of the target. The value depends on the enemy hero.
+  Shadow Walk: not priced: The same attack cannot miss. The model does not know the evasion of enemies.
+item_skadi 5900 10509.47 178.1%
+  candle: 166.0% | 175.9% | 178.1% | 188.5% | 226.2%; attack_uptime -9.4% +37.6%; melee_share -2.7% +2.5%; expected_move_speed -1.0% +1.0%
+  Stats: benefit all_stats flat self: 32 @ 282.26 = 9032.17
+  Cold Attack: benefit move_speed pct enemy: 30.3125 x 0.4 attack_uptime @ 38.33 = 464.79
+  Cold Attack: benefit attack_speed pct enemy: 25 x 0.4 attack_uptime @ 60.66 = 606.57
+  Cold Attack: benefit heal_reduction pct enemy: 50 x 0.4 attack_uptime @ 20.30 = 405.94
+item_skypiercer 6000 8886.83 148.1%
+  candle: 128.4% | 133.4% | 148.1% | 173.8% | 185.1%; cast_on_target -4.6% +11.1%; enemy_attacks_share -1.1% +1.9%; enemy_spell_damage -1.1% +1.1%; expected_slow -0.7% +1.0%; slowed_share -0.7% +1.0%; attacks_per_second -0.4% +0.3%; expected_move_speed -0.2% +0.2%
+  Stats: benefit strength flat self: 35 @ 119.70 = 4189.37
+  Stats: benefit armor flat self: 5 @ 135.71 = 678.57
+  Stats: benefit health_regen flat self: 5 @ 155.56 = 777.78
+  Stats: benefit slow_resistance pct self: 25 @ 3.45 = 86.25
+  Stats: benefit health_regen_amp pct self: 20 @ 27.23 = 544.65
+  Stats: benefit evasion pct self: 25 @ 86.67 = 2166.67
+  Disarm: benefit disarm s enemy: 3 / 12 s x 0.4 cast_on_target @ 4435.43 = 443.54
+item_slippers 140 222.87 159.2%
+  candle: 109.7% | 109.7% | 159.2% | 252.6% | 252.6%
+  Stats: benefit agility flat self: 3 @ 74.29 = 222.87
+item_sobi_mask 175 280.00 160.0%
+  candle: 160.0% | 160.0% | 160.0% | 160.0% | 160.0%
+  Stats: benefit mana_regen flat self: 0.7 @ 400.00 = 280.00
+item_solar_crest 2575 3424.18 133.0%
+  candle: 121.2% | 133.0% | 133.0% | 133.0% | 162.4%; cast_in_fight -11.8% +29.4%; enemy_attacks_share -0.6% +1.1%; expected_move_speed -0.6% +0.6%
+  Stats: benefit armor flat self: 7 @ 135.71 = 950.00
+  Stats: benefit move_speed flat self: 25 @ 11.11 = 277.78
+  Stats: benefit mana flat self: 200 @ 3.20 = 640.00
+  Stats: benefit health flat self: 200 @ 4.00 = 800.00
+  Shine: benefit physical_barrier flat ally: 350 x 7 s / 16 s x 0.5 cast_in_fight @ 1.40 = 107.19
+  Shine: benefit move_speed pct ally: 15 x 7 s / 16 s x 0.5 cast_in_fight @ 38.33 = 125.78
+  Shine: benefit attack_speed flat ally: 60 x 7 s / 16 s x 0.5 cast_in_fight @ 28.57 = 375.00
+  Shine: benefit armor flat ally: 5 x 7 s / 16 s x 0.5 cast_in_fight @ 135.71 = 148.44
+item_soul_booster 3000 3060.00 102.0%
+  candle: 102.0% | 102.0% | 102.0% | 102.0% | 102.0%
+  Stats: benefit health flat self: 425 @ 4.00 = 1700.00
+  Stats: benefit mana flat self: 425 @ 3.20 = 1360.00
+item_soul_ring 805 1115.53 138.6%
+  candle: 92.3% | 120.6% | 138.6% | 170.3% | 212.6%; temporary_mana_discount -28.2% +42.2%; cast_often -3.1% +3.1%
+  Stats: benefit strength flat self: 6 @ 119.70 = 718.18
+  Stats: benefit armor flat self: 2 @ 135.71 = 271.43
+  Sacrifice: benefit mana_regen flat self: 170 / 30 s x 0.5 cast_often x 0.5 temporary_mana_discount @ 400.00 = 566.67
+  Sacrifice: cost heal flat self: 170 / 30 s x 0.5 cast_often @ 155.56 = -440.74
+item_specialists_array 2550 3466.56 135.9%
+  candle: 50.5% | 82.4% | 135.9% | 198.2% | 262.0%; aura_avg_targets -31.9% +63.7%
+  Stats: benefit agility flat self: 15 @ 74.29 = 1114.34
+  Stats: benefit attack_damage flat self: 20 @ 66.67 = 1333.33
+  Splitshot: benefit attack_damage flat self: melee 0 x 30% @ 66.67 = 0.00 | ranged 30 x 30% @ 66.67 = 600.00
+  Splitshot: benefit attack_damage pct self: melee 0 x 30% @ 124.13 = 0.00 | ranged 37.5 x 30% @ 124.13 = 1396.47
+item_sphere 4800 7509.45 156.4%
+  candle: 155.0% | 155.0% | 156.4% | 163.2% | 163.2%
+  Stats: benefit all_stats flat self: 17 @ 282.26 = 4798.34
+  Stats: benefit health_regen flat self: 6.5 @ 155.56 = 1011.11
+  Stats: benefit mana_regen flat self: 4.25 @ 400.00 = 1700.00
+  Spellblock: not priced: AbilityCooldown, block_cooldown
+item_spirit_vessel 2725 4284.55 157.2%
+  candle: 146.5% | 155.7% | 157.2% | 164.3% | 176.9%; charge_availability -9.0% +12.6%; attacks_per_second -1.9% +1.3%; heal_use_share -0.0% +0.0%
+  Stats: benefit mana_regen flat self: 1.75 @ 400.00 = 700.00
+  Stats: benefit all_stats flat self: 10 @ 282.26 = 2822.55
+  Stats: benefit armor flat self: 2 @ 135.71 = 271.43
+  Soul Release: benefit heal flat ally: 320 / 10 s x 0.1 charge_availability x 0.4 heal_use_share @ 155.56 = 199.11
+  Soul Release: benefit spell_damage flat enemy: 120 / 10 s x 0.1 charge_availability @ 72.46 = 86.96
+  Soul Release: benefit spell_damage flat enemy: 236.518 / 10 s x 0.1 charge_availability @ 72.46 = 171.39
+  Soul Release: benefit heal_reduction pct enemy: 42 x 8 s / 10 s x 0.1 charge_availability @ 9.85 = 33.11
+item_splintmail 950 950.00 100.0%
+  candle: 100.0% | 100.0% | 100.0% | 100.0% | 100.0%
+  Stats: benefit armor flat self: 7 @ 135.71 = 950.00
+item_staff_of_wizardry 1000 882.70 88.3%
+  candle: 64.6% | 64.6% | 88.3% | 131.3% | 131.3%
+  Stats: benefit intellect flat self: 10 @ 88.27 = 882.70
+item_starforge 6000 10318.51 172.0%
+  candle: 146.9% | 162.7% | 172.0% | 183.2% | 214.2%; cast_in_fight -9.2% +22.9%; aura_avg_targets -7.6% +15.3%; channel_discount -9.2% +13.7%; attacks_per_second -4.5% +3.0%; enemy_spell_damage -2.2% +2.3%; expected_move_speed -0.3% +0.3%; enemy_disabled_share -0.2% +0.3%
+  Stats: benefit strength flat self: 24 @ 119.70 = 2872.71
+  Stats: benefit agility flat self: 24 @ 74.29 = 1782.95
+  Stats: benefit intellect flat self: 40 @ 88.27 = 3530.79
+  Stats: benefit spell_amp pct self: 6 @ 36.96 = 221.74
+  Stats: benefit mana_regen_amp pct self: 20 @ 26.83 = 536.58
+  Meteor Hammer: benefit stun s enemies: 0.75 / 24 s x 0.5 cast_in_fight x 0.5 channel_discount x 1.5 aura_avg_targets @ 18756.80 = 219.81
+  Meteor Hammer: benefit spell_damage flat enemies: 150 / 24 s x 0.5 cast_in_fight x 0.5 channel_discount x 1.5 aura_avg_targets @ 72.46 = 169.84
+  Meteor Hammer: benefit spell_damage flat enemies: 360 / 24 s x 0.5 cast_in_fight x 0.5 channel_discount x 1.5 aura_avg_targets @ 72.46 = 407.61
+  Meteor Hammer: benefit move_speed pct enemies: 15 x 6 s / 24 s x 0.5 cast_in_fight x 0.5 channel_discount x 1.5 aura_avg_targets @ 38.33 = 53.91
+  Meteor Hammer: benefit spell_damage flat enemies: 257.743 / 24 s x 0.5 cast_in_fight x 0.5 channel_discount x 1.5 aura_avg_targets @ 72.46 = 291.83
+  Celestial Flare: benefit spell_damage flat enemies: 180 / 24 s x 0.5 cast_in_fight x 0.5 channel_discount x 1.5 aura_avg_targets @ 72.46 = 203.80
+  Celestial Flare: benefit move_speed pct enemies: 15 x 3 s / 24 s x 0.5 cast_in_fight x 0.5 channel_discount x 1.5 aura_avg_targets @ 38.33 = 26.95
+  Celestial Flare: not priced: Also follows every disable of the hero. The model does not know the spells of the hero.
+item_swift_blink 6800 4933.93 72.6%
+  candle: 59.2% | 61.7% | 72.6% | 93.1% | 95.6%; cast_often -2.4% +2.4%; expected_move_speed -0.6% +0.6%
+  Stats: benefit agility flat self: 25 @ 74.29 = 1857.24
+  Swift Blink: benefit displacement flat self: 1200 @ 1.88 = 2250.00
+  Swift Blink: benefit move_speed pct self: 40 x 6 s / 15 s x 0.5 cast_often @ 38.33 = 306.67
+  Swift Blink: benefit agility flat self: 35 x 6 s / 15 s x 0.5 cast_often @ 74.29 = 520.03
+  Swift Blink: not priced: The owner walks through units. No basic item sells it, so it has no price.
+item_talisman_of_evasion 1300 1300.00 100.0%
+  candle: 100.0% | 100.0% | 100.0% | 100.0% | 100.0%
+  Stats: benefit evasion pct self: 15 @ 86.67 = 1300.00
+item_tiara_of_selemene 1700 2000.00 117.6%
+  candle: 117.6% | 117.6% | 117.6% | 117.6% | 117.6%
+  Stats: benefit mana_regen flat self: 5 @ 400.00 = 2000.00
+item_tranquil_boots 900 1827.78 203.1%
+  candle: 155.4% | 203.1% | 203.1% | 203.1% | 250.7%; broken_share -47.7% +47.7%
+  Respite: benefit move_speed flat self: 65 x (1 - 0.5 broken_share) @ 11.11 = 361.11
+  Respite: benefit move_speed flat self: 40 x 0.5 broken_share @ 11.11 = 222.22
+  Respite: benefit health_regen flat self: 14 x (1 - 0.5 broken_share) @ 155.56 = 1088.89
+  Respite: benefit health_regen flat self: 2 x 0.5 broken_share @ 155.56 = 155.56
+item_travel_boots 2500 1000.00 40.0%
+  candle: 40.0% | 40.0% | 40.0% | 40.0% | 40.0%
+  Stats: benefit move_speed flat self: 90 @ 11.11 = 1000.00
+  Upgrade: Town Portal Scroll: not priced: tp_cooldown
+item_travel_boots_2 4500 1222.22 27.2%
+  candle: 27.2% | 27.2% | 27.2% | 27.2% | 27.2%
+  Stats: benefit move_speed flat self: 110 @ 11.11 = 1222.22
+  Upgrade: Town Portal Scroll: not priced: tp_cooldown, tp_channel_time
+item_ultimate_orb 2800 4233.83 151.2%
+  candle: 149.0% | 149.0% | 151.2% | 161.5% | 161.5%
+  Stats: benefit all_stats flat self: 15 @ 282.26 = 4233.83
+item_ultimate_scepter 4200 4082.55 97.2%
+  candle: 96.2% | 96.2% | 97.2% | 101.8% | 101.8%
+  Stats: benefit all_stats flat self: 10 @ 282.26 = 2822.55
+  Stats: benefit health flat self: 175 @ 4.00 = 700.00
+  Stats: benefit mana flat self: 175 @ 3.20 = 560.00
+  Ability Upgrade: not priced: A new or a stronger ability, different for each hero.
+item_urn_of_shadows 875 1472.23 168.3%
+  candle: 153.4% | 167.3% | 168.3% | 172.6% | 191.8%; charge_availability -13.5% +18.9%; heal_use_share -2.6% +2.6%; attacks_per_second -2.0% +1.3%
+  Stats: benefit mana_regen flat self: 1 @ 400.00 = 400.00
+  Stats: benefit all_stats flat self: 2 @ 282.26 = 564.51
+  Stats: benefit armor flat self: 2 @ 135.71 = 271.43
+  Soul Release: benefit heal flat ally: 240 / 10 s x 0.1 charge_availability x 0.4 heal_use_share @ 155.56 = 149.33
+  Soul Release: benefit spell_damage flat enemy: 120 / 10 s x 0.1 charge_availability @ 72.46 = 86.96
+item_vanguard 1700 2074.01 122.0%
+  candle: 114.8% | 114.8% | 122.0% | 129.6% | 129.6%
+  Stats: benefit health flat self: 250 @ 4.00 = 1000.00
+  Stats: benefit health_regen flat self: 4.5 @ 155.56 = 700.00
+  Damage Block: benefit damage_block flat self: melee 50 x 60% @ 16.80 = 503.93 | ranged 25 x 60% @ 16.80 = 251.97
+item_veil_of_discord 1700 2584.44 152.0%
+  candle: 128.4% | 138.1% | 152.0% | 177.3% | 194.5%; cast_in_fight -5.2% +13.0%; aura_avg_targets -4.3% +8.7%; enemy_spell_damage -6.4% +6.6%; attacks_per_second -2.6% +1.8%
+  Stats: benefit health flat self: 175 @ 4.00 = 700.00
+  Stats: benefit intellect flat self: 10 @ 88.27 = 882.70
+  Stats: benefit spell_lifesteal pct self: 18 @ 43.33 = 780.00
+  Spell Weakness: benefit spell_amp pct enemies: 8 x 16 s / 16 s x 0.5 cast_in_fight x 1.5 aura_avg_targets @ 36.96 = 221.74
+item_vitality_booster 1000 1000.00 100.0%
+  candle: 100.0% | 100.0% | 100.0% | 100.0% | 100.0%
+  Stats: benefit health flat self: 250 @ 4.00 = 1000.00
+item_vladmir 2200 4997.01 227.1%
+  candle: 160.1% | 227.1% | 227.1% | 227.1% | 361.2%; aura_avg_targets -67.1% +134.1%
+  Stats: benefit armor flat self: 2 @ 135.71 = 271.43
+  Stats: benefit mana_regen flat self: 0.75 @ 400.00 = 300.00
+  Vladmir's Aura: benefit armor flat allies: 1 x 1.5 aura_avg_targets @ 135.71 = 203.57
+  Vladmir's Aura: benefit mana_regen flat allies: 1 x 1.5 aura_avg_targets @ 400.00 = 600.00
+  Vladmir's Aura: benefit lifesteal pct allies: 20 x 1.5 aura_avg_targets @ 50.00 = 1500.00
+  Vladmir's Aura: benefit attack_damage flat allies: 21.2201 x 1.5 aura_avg_targets @ 66.67 = 2122.01
+item_void_stone 700 700.00 100.0%
+  candle: 100.0% | 100.0% | 100.0% | 100.0% | 100.0%
+  Stats: benefit mana_regen flat self: 1.75 @ 400.00 = 700.00
+item_voodoo_mask 650 650.00 100.0%
+  candle: 100.0% | 100.0% | 100.0% | 100.0% | 100.0%
+  Stats: benefit spell_lifesteal pct self: 15 @ 43.33 = 650.00
+item_wind_lace 225 166.67 74.1%
+  candle: 74.1% | 74.1% | 74.1% | 74.1% | 74.1%
+  Stats: benefit move_speed flat self: 15 @ 11.11 = 166.67
+item_wind_waker 6800 5746.47 84.5%
+  candle: 61.3% | 72.3% | 84.5% | 106.7% | 132.8%; cast_on_target -10.8% +26.0%; enemy_spell_damage -1.6% +1.7%; enemy_disabled_share -1.2% +1.4%; attacks_per_second -0.9% +0.6%; expected_move_speed -0.1% +0.1%
+  Stats: benefit move_speed flat self: 25 @ 11.11 = 277.78
+  Stats: benefit mana_regen flat self: 3 @ 400.00 = 1200.00
+  Stats: benefit intellect flat self: 35 @ 88.27 = 3089.44
+  Cyclone: benefit cyclone s enemy: 2.5 / 19 s x 0.4 cast_on_target @ 20956.50 = 1102.97
+  Cyclone: benefit spell_damage flat enemy: 50 / 19 s x 0.4 cast_on_target @ 72.46 = 76.28
+  Cyclone: not priced: A cast on the owner removes debuffs and stops all damage. The model counts only a cast on an enemy.
+  Cyclone: not priced: tornado_speed
+item_witch_blade 2775 5662.63 204.1%
+  candle: 163.2% | 177.9% | 204.1% | 243.8% | 257.3%; attacks_per_second -14.5% +9.8%; attack_uptime -2.3% +9.2%; expected_move_speed -0.8% +0.8%
+  Stats: benefit attack_speed flat self: 40 @ 28.57 = 1142.86
+  Stats: benefit intellect flat self: 12 @ 88.27 = 1059.24
+  Stats: benefit mana_regen flat self: 1.5 @ 400.00 = 600.00
+  Stats: benefit armor flat self: 5 @ 135.71 = 678.57
+  Witch Blade: benefit spell_damage flat enemy: 249.84 / 9 s @ 72.46 = 2011.59
+  Witch Blade: benefit move_speed pct enemy: 25 x 4 s / 9 s x 0.4 attack_uptime @ 38.33 = 170.37
+  Witch Blade: not priced: The same attack cannot miss. The model does not know the evasion of enemies.
+  Witch Blade: not priced: projectile_speed
+item_wizard_hat 250 400.00 160.0%
+  candle: 160.0% | 160.0% | 160.0% | 160.0% | 160.0%
+  Stats: benefit mana flat self: 125 @ 3.20 = 400.00
+item_wraith_band 505 1310.59 259.5%
+  candle: 244.1% | 244.1% | 259.5% | 283.7% | 283.7%
+  Stats: benefit agility flat self: 5 @ 74.29 = 371.45
+  Stats: benefit strength flat self: 2 @ 119.70 = 239.39
+  Stats: benefit intellect flat self: 2 @ 88.27 = 176.54
+  Stats: benefit attack_speed flat self: 10 @ 28.57 = 285.71
+  Stats: benefit armor flat self: 1.75 @ 135.71 = 237.50
+item_yasha 2000 1847.20 92.4%
+  candle: 72.4% | 73.9% | 92.4% | 127.2% | 128.7%; expected_move_speed -1.5% +1.5%
+  Stats: benefit agility flat self: 16 @ 74.29 = 1188.63
+  Stats: benefit attack_speed flat self: 15 @ 28.57 = 428.57
+  Stats: benefit move_speed pct self: 6 @ 38.33 = 230.00
+item_yasha_and_kaya 4000 4476.00 111.9%
+  candle: 86.4% | 91.4% | 111.9% | 122.5% | 127.5%; enemy_spell_damage -4.5% +4.7%; attacks_per_second -1.8% +1.3%; expected_move_speed -1.2% +1.2%
+  Stats: benefit agility flat self: 16 @ 74.29 = 1188.63
+  Stats: benefit intellect flat self: 16 @ 88.27 = 1412.32
+  Stats: benefit attack_speed flat self: 20 @ 28.57 = 571.43
+  Stats: benefit mana_regen_amp pct self: 25 @ 22.03 = 550.73
+  Stats: benefit move_speed pct self: 10 @ 38.33 = 383.33
+  Stats: benefit spell_amp pct self: 10 @ 36.96 = 369.57
+  Cast Speed: not priced: cast_speed_pct

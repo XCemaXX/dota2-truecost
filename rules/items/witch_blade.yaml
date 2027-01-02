@@ -1,0 +1,10 @@
+item_witch_blade:
+  checked_by: agent
+  stats:
+    - {benefit: attack_speed, unit: flat, amount: bonus_attack_speed}
+    - {benefit: intellect, unit: flat, amount: bonus_intellect}
+    - {benefit: mana_regen, unit: flat, amount: bonus_mana_regen}
+    - {benefit: armor, unit: flat, amount: bonus_armor}
+  abilities:
+    Witch Blade:
+      use: witch_blade

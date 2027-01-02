@@ -1,0 +1,13 @@
+item_heavens_halberd:
+  checked_by: agent
+  stats:
+    - {benefit: strength, unit: flat, amount: bonus_strength, since: 7.42a}
+    - {benefit: armor, unit: flat, amount: bonus_armor}
+    - {benefit: health_regen, unit: flat, amount: bonus_health_regen}
+    - {benefit: evasion, unit: pct, amount: bonus_evasion, until: 7.41e}
+  abilities:
+    Disarm:
+      effects:
+        - {benefit: disarm, unit: s, amount: disarm_melee * melee_share + disarm_range * ranged_share, to: enemy, when: {cast: AbilityCooldown}, times: [cast_on_target], text: "One enemy cannot attack.", note: "The two keys are for a melee and a ranged target. The model takes the share of such heroes."}
+      skip:
+        - {keys: [AbilityManaCost], reason: resource}

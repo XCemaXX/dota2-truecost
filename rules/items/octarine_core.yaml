@@ -1,0 +1,10 @@
+item_octarine_core:
+  checked_by: agent
+  stats:
+    - {benefit: health, unit: flat, amount: bonus_health}
+    - {benefit: mana, unit: flat, amount: bonus_mana}
+    - {benefit: mana_regen, unit: flat, amount: bonus_mana_regen}
+  abilities:
+    Cooldown Reduction:
+      effects:
+        - {benefit: cooldown_reduction, unit: pct, amount: bonus_cooldown, to: self, when: always, text: "Spells and items are ready sooner."}

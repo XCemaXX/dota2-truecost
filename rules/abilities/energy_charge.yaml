@@ -1,0 +1,16 @@
+to: self
+when: {cast: full_charge_time}
+effects:
+  - benefit: heal
+    unit: flat
+    amount: restore_per_charge * max_charges
+    text: "Every enemy spell near gives a charge, up to {max_charges}. A charge restores {restore_per_charge} health."
+    note: "Health of a full store by the time between two uses = regeneration. In the game it comes in one burst."
+  - benefit: mana_regen
+    unit: flat
+    amount: restore_per_charge * max_charges
+    text: "A charge also restores {restore_per_charge} mana."
+    note: "The same as the health."
+skip:
+  - {keys: [AbilityCooldown], reason: cooldown, note: "The flow of charges limits the healing, not the cooldown."}
+  - {keys: [charge_radius], reason: area}

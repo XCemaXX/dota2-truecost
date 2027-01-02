@@ -1,0 +1,24 @@
+item_skypiercer:
+  checked_by: agent
+  text: "The disarm is priced as if an enemy hero is always near and speeds up the cooldown: an upper bound."
+  stats:
+    - {benefit: strength, unit: flat, amount: bonus_strength}
+    - {benefit: armor, unit: flat, amount: bonus_armor}
+    - {benefit: health_regen, unit: flat, amount: bonus_health_regen}
+    - {benefit: slow_resistance, unit: pct, amount: slow_resistance}
+    - {benefit: health_regen_amp, unit: pct, amount: hp_regen_amp}
+    - {benefit: evasion, unit: pct, amount: bonus_evasion}
+  abilities:
+    Disarm:
+      effects:
+        - benefit: disarm
+          unit: s
+          amount: disarm_duration
+          to: enemy
+          when: {cast: AbilityCooldown / (buff_cooldown_acceleration_pct / 100)}
+          times: [cast_on_target]
+          text: "One enemy cannot attack. An enemy hero near speeds up the cooldown."
+          note: "100 is the normal speed of a cooldown: a comment of Valve at Time Zone of Faceless Void, and the wiki gives a factor of 1.25. Riposte: the model takes an enemy hero as always near, so the price is an upper bound."
+      skip:
+        - {keys: [close_radius], reason: area}
+        - {keys: [AbilityManaCost], reason: resource}

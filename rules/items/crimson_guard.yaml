@@ -1,0 +1,35 @@
+item_crimson_guard:
+  checked_by: agent
+  text: "Every hero blocks as its own attack type. Guard counts an average group of allies, ranged ones block less."
+  stats:
+    - {benefit: health, unit: flat, amount: bonus_health}
+    - {benefit: health_regen, unit: flat, amount: bonus_health_regen}
+    - {benefit: armor, unit: flat, amount: bonus_armor}
+  abilities:
+    Buckler Aura:
+      since: 7.42a
+      effects:
+        - {benefit: armor, unit: flat, amount: bonus_aoe_armor, to: allies, when: always, times: [aura_avg_targets], text: "Allies near have more armor."}
+      skip:
+        - {keys: [aura_radius], reason: area, covered_by: aura_avg_targets}
+        - {keys: [add_nostack_debuff], reason: visual}
+    Guard:
+      to: allies
+      when: {cast: AbilityCooldown, lasts: duration}
+      times: [cast_in_fight, aura_avg_targets]
+      effects:
+        - benefit: damage_block
+          unit: flat
+          amount: block_damage_active * melee_share + (block_damage_active - block_penalty_ranged) * ranged_share
+          text: "Allies block a part of every physical attack for {duration} s, ranged allies block less."
+        - benefit: damage_block
+          unit: flat
+          amount: max_hp_pct / 100 * expected_max_hp
+          text: "The block also grows by a share of the maximum health of the caster."
+      skip:
+        - {keys: [block_chance_active], reason: other, note: "The block of Guard is certain."}
+        - {keys: [bonus_aoe_radius], reason: area, covered_by: aura_avg_targets}
+        - {keys: [AbilityManaCost], reason: resource}
+    Damage Block:
+      effects:
+        - {benefit: damage_block, unit: flat, amount: {melee: block_damage_melee, ranged: block_damage_ranged}, to: self, when: {attack: block_chance}, text: "Blocks a part of some physical hits.", note: "A chance for each hit that the owner takes, not for its own attacks."}

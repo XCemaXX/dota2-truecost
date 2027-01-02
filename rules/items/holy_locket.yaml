@@ -1,0 +1,35 @@
+item_holy_locket:
+  checked_by: agent
+  text: "Stronger healing is priced by the healing that owners give in matches. The bonus to healing after a use has no price."
+  assumptions:
+    healing_per_second: {low: 2.6, mid: 5.5, high: 8.3, kind: measured, name: "Healing per second", why: "Healing that the owner gives to heroes, mean over the whole match: 162 owners in matches of 7.42.", range: "p10 and p90 of the owners."}
+  stats:
+    - {benefit: all_stats, unit: flat, amount: bonus_all_stats}
+  abilities:
+    Energy Charge:
+      to: ally
+      when: {cast: charge_gain_timer}
+      effects:
+        - benefit: heal
+          unit: flat
+          amount: health_restore_per_charge
+          text: "A charge heals {health_restore_per_charge} health, one charge comes every {charge_gain_timer} s. Priced as regeneration."
+        - benefit: mana_regen
+          unit: flat
+          amount: mana_restore_per_charge
+          text: "Each charge also restores {mana_restore_per_charge} mana."
+      unpriced:
+        - {keys: [incoming_heal_increase_active, active_buff_duration], why: "For {active_buff_duration} s after a use the target gets {incoming_heal_increase_active}% more from any healing. The model does not know how much others heal it."}
+        - {keys: [charge_radius], why: "Enemy spells near give charges too. The model counts only the charges that come with time."}
+      skip:
+        - {keys: [max_charges, AbilityCharges, ItemInitialCharges], reason: not_counted, note: "How many charges the item stores. The model counts the charges that come, so a bigger store adds nothing."}
+        - {keys: [AbilityChargeRestoreTime, use_cooldown], reason: cooldown, note: "The flow of charges limits the healing, not the cooldown of a use. The restore time is the same number as charge_gain_timer."}
+    Holy Blessing:
+      effects:
+        - benefit: health_regen
+          unit: flat
+          amount: heal_increase_passive / 100 * healing_per_second
+          to: ally
+          when: always
+          text: "All healing by the owner is stronger."
+          note: "Extra health per second at the price of health regeneration."

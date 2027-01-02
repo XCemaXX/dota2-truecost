@@ -1,0 +1,8 @@
+item_wraith_band:
+  checked_by: agent
+  stats:
+    - {benefit: agility, unit: flat, amount: bonus_agility}
+    - {benefit: strength, unit: flat, amount: bonus_strength}
+    - {benefit: intellect, unit: flat, amount: bonus_intellect}
+    - {benefit: attack_speed, unit: flat, amount: bonus_attack_speed}
+    - {benefit: armor, unit: flat, amount: bonus_armor}

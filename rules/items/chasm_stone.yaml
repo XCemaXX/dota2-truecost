@@ -1,0 +1,4 @@
+item_chasm_stone:
+  checked_by: agent
+  stats:
+    - {benefit: aoe_radius, unit: flat, amount: aoe_bonus}

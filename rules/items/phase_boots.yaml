@@ -1,0 +1,21 @@
+item_phase_boots:
+  checked_by: agent
+  text: "Movement speed differs by hero attack type. The model takes the mean of all heroes."
+  stats:
+    - {benefit: move_speed, unit: flat, amount: bonus_movement_speed, until: 7.41e}
+    - {benefit: move_speed, unit: flat, amount: {melee: bonus_movement_speed_melee, ranged: bonus_movement_speed_ranged}, since: 7.42a}
+    - {benefit: attack_damage, unit: flat, amount: {melee: bonus_damage_melee, ranged: bonus_damage_range}, until: 7.41e}
+    - {benefit: attack_damage, unit: flat, amount: bonus_damage, since: 7.42a}
+    - {benefit: armor, unit: flat, amount: bonus_armor}
+  abilities:
+    Phase:
+      effects:
+        - benefit: move_speed
+          unit: pct
+          amount: {melee: phase_movement_speed, ranged: phase_movement_speed_range}
+          to: self
+          when: {cast: AbilityCooldown, lasts: phase_duration}
+          times: [cast_often]
+          text: "Faster movement for {phase_duration} s after each cast."
+      unpriced:
+        - {why: "The owner walks through units, a melee owner also turns faster. No basic item sells it, so it has no price."}

@@ -1,0 +1,26 @@
+item_ethereal_blade:
+  checked_by: agent
+  text: "Ether Blast is priced as a cast on an enemy: damage, a slow, a disarm and less magic resistance."
+  stats:
+    - {benefit: agility, unit: flat, amount: bonus_agility}
+    - {benefit: strength, unit: flat, amount: bonus_strength}
+    - {benefit: intellect, unit: flat, amount: bonus_intellect}
+  abilities:
+    Ether Blast:
+      to: enemy
+      when: {cast: AbilityCooldown, lasts: duration}
+      times: [cast_on_target]
+      effects:
+        - benefit: spell_damage
+          unit: flat
+          amount: blast_damage_base + blast_stat_multiplier * (expected_strength + expected_agility + expected_intellect)
+          when: {cast: AbilityCooldown}
+          text: "Damage from all attributes of the hero, spread over the cooldown."
+        - {benefit: move_speed, unit: pct, amount: -blast_movement_slow, text: "Slows one enemy for {duration} s. A slow is priced as the same speed for us."}
+        - {benefit: magic_resistance, unit: pct, amount: -ethereal_damage_bonus, text: "The enemy takes more magic damage for {duration} s. Priced as the same magic resistance for us."}
+        - {benefit: disarm, unit: s, amount: duration, when: {cast: AbilityCooldown}, text: "The enemy cannot attack.", note: "Nobody can attack the enemy either. This has no price, as under a cyclone."}
+      unpriced:
+        - {keys: [duration_ally], why: "A cast on an ally or on the owner stops attacks on them. The model counts only a cast on an enemy."}
+      skip:
+        - {keys: [projectile_speed], reason: timing}
+        - {keys: [AbilityManaCost], reason: resource}

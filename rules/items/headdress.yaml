@@ -1,0 +1,10 @@
+item_headdress:
+  checked_by: agent
+  stats:
+    - {benefit: health_regen, unit: flat, amount: health_regen}
+  abilities:
+    Regeneration Aura:
+      effects:
+        - {benefit: health_regen, unit: flat, amount: aura_health_regen, to: allies, when: always, times: [aura_avg_targets], text: "Allies near restore health all the time."}
+      skip:
+        - {keys: [aura_radius], reason: area, covered_by: aura_avg_targets}

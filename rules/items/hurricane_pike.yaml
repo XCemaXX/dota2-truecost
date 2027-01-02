@@ -1,0 +1,30 @@
+item_hurricane_pike:
+  checked_by: agent
+  stats:
+    - {benefit: intellect, unit: flat, amount: bonus_intellect}
+    - {benefit: health, unit: flat, amount: bonus_health}
+    - {benefit: agility, unit: flat, amount: bonus_agility}
+    - {benefit: strength, unit: flat, amount: bonus_strength}
+  abilities:
+    Hurricane Thrust:
+      effects:
+        - {benefit: displacement, unit: flat, amount: push_length, to: self, when: once, text: "Pushes a hero. Priced by the distance.", note: "The price comes from a jump item, its cooldown is already in the price."}
+        - benefit: attack_speed
+          unit: flat
+          amount: {melee: null, ranged: bonus_attack_speed}
+          to: self
+          when: {cast: AbilityCooldown, lasts: range_duration}
+          times: [cast_on_target]
+          text: "Faster attacks on the pushed enemy for {range_duration} s."
+          note: "Wiki: only for ranged heroes."
+      unpriced:
+        - {why: "No limit of range for the attacks of a ranged owner on the pushed enemy. No basic item sells attack range, so it has no price."}
+      skip:
+        - {keys: [enemy_length], reason: not_counted, note: "One cast pushes a hero, or the owner and an enemy away from each other. The model counts one push, the longer one."}
+        - {keys: [max_attacks], reason: not_counted, note: "The attack speed ends after this number of attacks."}
+        - {keys: [cast_range_enemy], reason: area}
+        - {keys: [push_time], reason: timing}
+        - {keys: [AbilityManaCost], reason: resource}
+    Dragon's Reach:
+      unpriced:
+        - {keys: [base_attack_range], why: "No basic item sells attack range, so it has no price."}

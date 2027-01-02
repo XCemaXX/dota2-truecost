@@ -1,0 +1,9 @@
+item_greater_crit:
+  checked_by: agent
+  text: "A crit is priced as its average extra attack damage."
+  stats:
+    - {benefit: attack_damage, unit: flat, amount: bonus_damage}
+  abilities:
+    Critical Strike:
+      effects:
+        - {benefit: attack_damage, unit: pct, amount: crit_multiplier - 100, to: self, when: {attack: crit_chance}, text: "An attack can deal critical damage."}

@@ -1,0 +1,11 @@
+[hidden] { display: none !important; }
+.about, .legend p { max-width: 900px; font-size: 0.9em; line-height: 1.45; color: #c4c4c4; }
+.about { margin-bottom: 12px; }
+.legend p { margin-top: 6px; }
+.controls { display: flex; gap: 10px 18px; flex-wrap: wrap; margin-bottom: 10px; font-size: 0.9em; color: #aaa; }
+.controls select, .controls input:not([type="checkbox"]) {
+    background: #2d3436; color: #eee; border: 1px solid #555; border-radius: 4px;
+    padding: 6px 8px; font: inherit; max-width: 100%;
+}
+#empty { margin: 16px 0; color: #f4d03f; }
+@media (max-width: 768px) { body { padding: 10px; } }

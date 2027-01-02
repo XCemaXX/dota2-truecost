@@ -1,0 +1,4 @@
+aura_avg_targets: {low: 1.0, mid: 1.5, high: 2.5, kind: judgement, name: "Aura targets", why: "Average number of heroes that an aura reaches."}
+cooldown_efficiency: {low: 0.6, mid: 0.75, high: 0.9, kind: judgement, name: "Cooldown efficiency", why: "Players do not cast at once when the cooldown ends."}
+channel_discount: {low: 0.3, mid: 0.5, high: 0.8, kind: judgement, name: "Channel discount", why: "A long channel is interrupted or dodged."}
+expected_enemy_hp: {low: 2000, mid: 3000, high: 4000, kind: judgement, name: "Enemy health", why: "Health of an average enemy hero."}

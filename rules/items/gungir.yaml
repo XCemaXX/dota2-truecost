@@ -1,0 +1,17 @@
+item_gungir:
+  checked_by: agent
+  stats:
+    - {benefit: health, unit: flat, amount: bonus_hp}
+    - {benefit: mana, unit: flat, amount: bonus_mana}
+    - {benefit: intellect, unit: flat, amount: bonus_intellect}
+    - {benefit: aoe_radius, unit: flat, amount: bonus_aoe}
+  abilities:
+    Eternal Chains:
+      effects:
+        - {benefit: root, unit: s, amount: duration, to: enemies, when: {cast: AbilityCooldown}, times: [cast_on_target, aura_avg_targets], text: "Roots every enemy in the area."}
+      unpriced:
+        - {why: "Also shows an invisible target. No basic item sells it, so it has no price."}
+      skip:
+        - {keys: [radius], reason: area, covered_by: aura_avg_targets}
+        - {keys: [radius_tooltip], reason: visual}
+        - {keys: [AbilityManaCost], reason: resource}

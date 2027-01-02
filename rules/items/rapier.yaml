@@ -1,0 +1,13 @@
+item_rapier:
+  checked_by: agent
+  text: "Two modes that do not stack. The model counts the attack mode: most owners never switch in matches."
+  stats:
+    - {benefit: attack_damage, unit: flat, amount: bonus_damage_base}
+  abilities:
+    Transmute:
+      to: self
+      effects:
+        - {benefit: attack_damage, unit: flat, amount: bonus_damage, when: always, text: "Attack damage while the spell mode is off."}
+      skip:
+        - {keys: [bonus_spell_amp], reason: not_counted, note: "The spell mode instead of the attack damage. 217 of 245 owners in matches of 7.42 and 7.41 never switched, and the item starts in the attack mode."}
+        - {keys: [AbilityCooldown], reason: cooldown, note: "Wiki: it starts when the mode goes off. It delays a switch, it does not limit a mode."}

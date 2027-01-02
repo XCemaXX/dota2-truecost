@@ -1,0 +1,4 @@
+item_energy_booster:
+  checked_by: agent
+  stats:
+    - {benefit: mana, unit: flat, amount: bonus_mana}

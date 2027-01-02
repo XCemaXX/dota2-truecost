@@ -1,0 +1,21 @@
+item_consecrated_wraps:
+  checked_by: agent
+  stats:
+    - {benefit: magic_resistance, unit: pct, amount: bonus_spell_resist}
+    - {benefit: all_stats, unit: flat, amount: bonus_all_stats}
+    - {benefit: health, unit: flat, amount: bonus_health}
+  abilities:
+    Hallowed:
+      to: self
+      effects:
+        - {benefit: move_speed, unit: pct, amount: movement_speed_pct_on_stack_gain, when: always, text: "A new charge gives speed for {duration} s.", note: "A charge comes before the speed ends. Damage stops the charges for a short time and a full item gains none, the model ignores both."}
+        - benefit: barrier
+          unit: flat
+          amount: barrier_per_stack
+          when: {cast: AbilityChargeRestoreTime, lasts: duration}
+          text: "Damage turns the charges into a barrier for {duration} s, {barrier_per_stack} for each charge."
+          note: "The factor is above 1 because a barrier lasts longer than a charge restores. Starts by itself, so it is always in time. Wiki: the barrier stops all damage."
+      skip:
+        - {keys: [AbilityCharges, ItemInitialCharges], reason: not_counted, note: "One barrier can hold all charges. The model counts one charge per restore time."}
+        - {keys: [max_barrier_tooltip], reason: visual}
+        - {keys: [damage_must_be_player_owned_or_roshan], reason: not_counted, note: "Condition: only damage from players and Roshan stops the charges.", since: 7.42a}

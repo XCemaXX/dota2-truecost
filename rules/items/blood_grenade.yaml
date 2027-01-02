@@ -1,0 +1,11 @@
+item_blood_grenade:
+  checked_by: agent
+  stats:
+    - {benefit: health, unit: flat, amount: bonus_health}
+  abilities:
+    Throw Grenade:
+      unpriced:
+        - {keys: [impact_damage, damage_over_time, tick_rate, debuff_duration, movespeed_slow, AbilityHealthCost, ItemInitialCharges], why: "Damage and a slow for one throw, then the item is gone."}
+      skip:
+        - {keys: [radius, speed], reason: area}
+        - {keys: [AbilityCooldown], reason: cooldown, note: "The item has one use."}

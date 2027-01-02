@@ -1,0 +1,11 @@
+item_travel_boots:
+  checked_by: agent
+  text: "The teleport to buildings and creeps and the free scrolls have no price."
+  stats:
+    - {benefit: move_speed, unit: flat, amount: bonus_movement_speed}
+  abilities:
+    "Upgrade: Town Portal Scroll":
+      unpriced:
+        - {keys: [tp_cooldown], why: "A teleport across the map, without scrolls. No basic item sells the same."}
+      skip:
+        - {keys: [maximum_distance, vision_radius], reason: area}

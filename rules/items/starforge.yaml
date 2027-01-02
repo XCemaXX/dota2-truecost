@@ -1,0 +1,32 @@
+item_starforge:
+  checked_by: agent
+  text: "The active is priced as Meteor Hammer plus a share of the health of the target. Celestial Flare counts only after the stun of the item."
+  stats:
+    - {benefit: strength, unit: flat, amount: bonus_strength}
+    - {benefit: agility, unit: flat, amount: bonus_agility}
+    - {benefit: intellect, unit: flat, amount: bonus_intellect}
+    - {benefit: spell_amp, unit: pct, amount: spell_amp}
+    - {benefit: mana_regen_amp, unit: pct, amount: mana_regen_multiplier}
+  abilities:
+    Meteor Hammer:
+      use: meteor
+      effects:
+        - benefit: spell_damage
+          unit: flat
+          amount: impact_damage_units_pct_health / 100 * expected_enemy_hp
+          text: "The impact also deals a share of the maximum health of the target."
+    Celestial Flare:
+      to: enemies
+      when: {cast: AbilityCooldown}
+      times: [cast_in_fight, channel_discount, aura_avg_targets]
+      effects:
+        - benefit: spell_damage
+          unit: flat
+          amount: burn_per_second * passive_debuff_duration
+          text: "After the stun of the hammer the targets burn for {passive_debuff_duration} s more."
+          note: "Wiki: it starts after any disable of the owner and stacks with the burn of the hammer. It counts one tick more than the seconds of the file, the model takes the seconds."
+        - {benefit: move_speed, unit: pct, amount: slow_pct, when: {cast: AbilityCooldown, lasts: passive_debuff_duration}, text: "This burn slows them too."}
+      unpriced:
+        - {why: "Also follows every disable of the hero. The model does not know the spells of the hero."}
+      skip:
+        - {keys: [passive_burn_interval], reason: timing}

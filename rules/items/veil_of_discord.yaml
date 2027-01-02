@@ -1,0 +1,20 @@
+item_veil_of_discord:
+  checked_by: agent
+  text: "Spell Weakness lasts as long as its cooldown, so a cast on every cooldown would make it permanent."
+  stats:
+    - {benefit: health, unit: flat, amount: bonus_health}
+    - {benefit: intellect, unit: flat, amount: bonus_intellect}
+    - {benefit: spell_lifesteal, unit: pct, amount: spell_lifesteal}
+  abilities:
+    Spell Weakness:
+      effects:
+        - benefit: spell_amp
+          unit: pct
+          amount: spell_amp
+          to: enemies
+          when: {cast: AbilityCooldown, lasts: resist_debuff_duration}
+          times: [cast_in_fight, aura_avg_targets]
+          text: "Enemies in the area take more spell damage. Priced as the same spell amplification for us."
+      skip:
+        - {keys: [debuff_radius], reason: area, covered_by: aura_avg_targets}
+        - {keys: [AbilityManaCost], reason: resource}

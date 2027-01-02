@@ -1,0 +1,9 @@
+item_aether_lens:
+  checked_by: agent
+  stats:
+    - {benefit: mana, unit: flat, amount: bonus_mana}
+    - {benefit: mana_regen, unit: flat, amount: bonus_mana_regen}
+  abilities:
+    Aethereal Focus:
+      unpriced:
+        - {keys: [cast_range_bonus], why: "No basic item sells cast range, so it has no price."}

@@ -1,0 +1,24 @@
+# Numbers of a hero. All are measurements, not guesses: from data/heroes_<patch>.json at the level when the item is bought
+# (data/purchase_levels_<patch>.json; an item with few purchases takes the level of a usual item).
+# Mean of all heroes, or one hero for a candle, with the usual items of a hero at this level: data/hero_items_<patch>.json,
+# one bag for every hero, from professional matches. The priced item is in it as often as in the matches: a small overcount.
+# stat: a name of `hero_stats` in src/facts/heroes.py. The permanent stats of the item itself are added.
+# of: enemy = always the mean of all heroes, without the item.
+# The price of an effect on an ally or an enemy takes the mean hero without the item too.
+
+expected_attack_damage: {stat: damage, name: "Expected Attack Damage", why: "Attack damage of the hero that gets the effect."}
+expected_main_damage: {stat: main_damage, of: enemy, name: "Expected Main Damage", why: "Damage of an allied hero without the flat damage of items: the base and the damage from attributes."}
+expected_own_main_damage: {stat: main_damage, name: "Expected Own Main Damage", why: "Damage of the owner without the flat damage of items: the base and the damage from attributes."}
+expected_physical_damage: {stat: damage, of: enemy, name: "Expected Phys Damage", why: "One hit of an enemy hero."}
+expected_armor: {stat: armor, name: "Expected Armor", why: "All armor of the owner."}
+expected_attack_speed: {stat: attack_speed, name: "Expected Attack Speed", why: "Attack speed of the hero that gets the effect."}
+expected_attack_time: {stat: attack_time, name: "Expected Attack Time", why: "Seconds between attacks at 100 attack speed."}
+expected_hp_regen: {stat: health_regen, name: "Expected HP Regen", why: "Health regeneration of the hero that gets the effect."}
+expected_mana_regen: {stat: mana_regen, name: "Expected Mana Regen", why: "Mana regeneration of the hero that gets the effect."}
+expected_mana_pool: {stat: mana, name: "Expected Mana Pool", why: "Maximum mana of the owner."}
+expected_max_hp: {stat: health, name: "Expected Max HP", why: "Maximum health of the owner."}
+expected_strength: {stat: str, name: "Expected Strength", why: "All strength of the owner."}
+expected_agility: {stat: agi, name: "Expected Agility", why: "All agility of the owner."}
+expected_intellect: {stat: int, name: "Expected Intellect", why: "All intellect of the owner."}
+expected_enemy_hp: {stat: health, of: enemy, name: "Expected Enemy HP", why: "Maximum health of an enemy hero."}
+expected_enemy_mana: {stat: mana, of: enemy, name: "Expected Enemy Mana", why: "Maximum mana of an enemy hero."}

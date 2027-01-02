@@ -1,0 +1,24 @@
+item_dagon:
+  also: [item_dagon_2, item_dagon_3, item_dagon_4, item_dagon_5]
+  checked_by: agent
+  text: "One hit is spread over the cooldown and priced as damage per second."
+  stats:
+    - {benefit: all_stats, unit: flat, amount: bonus_all_stats}
+    - {benefit: health, unit: flat, amount: bonus_health}
+    - {benefit: mana, unit: flat, amount: bonus_mana}
+  abilities:
+    Energy Burst:
+      effects:
+        - benefit: spell_damage
+          unit: flat
+          amount: damage
+          to: enemy
+          when: {cast: AbilityCooldown}
+          times: [cast_on_target]
+          text: "Damage of one cast, spread over the cooldown."
+      skip:
+        - {keys: [mana_cost_tooltip], reason: visual}
+        - {keys: [AbilityManaCost], reason: resource}
+    Cast Range:
+      unpriced:
+        - {keys: [cast_range_bonus], why: "No basic item sells cast range, so it has no price."}

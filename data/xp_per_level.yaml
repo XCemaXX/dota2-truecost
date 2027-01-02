@@ -1,0 +1,8 @@
+# Experience to go from the previous level to the next one, levels 2..30, by the patch that set it.
+# Source: 7.42 patch notes, columns "Old" and "New"; the sums match the totals named there.
+# OpenDota /constants/xp_level still returned the old table on 2026-12-30.
+
+"7.41": [240, 400, 520, 600, 680, 760, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600, 1700,
+         1800, 1900, 2000, 2200, 2400, 2600, 2800, 3000, 4000, 5000, 6000, 7000, 8000]
+"7.42": [250, 400, 550, 800, 850, 925, 1050, 1150, 1225, 1300, 1375, 1450, 1525, 1600, 1675, 1750,
+         1825, 1900, 2000, 2200, 2400, 2600, 2800, 3000, 4000, 5000, 6000, 7000, 8000]

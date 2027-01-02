@@ -1,0 +1,4 @@
+item_ring_of_health:
+  checked_by: agent
+  stats:
+    - {benefit: health_regen, unit: flat, amount: bonus_health_regen}

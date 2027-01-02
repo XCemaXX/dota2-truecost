@@ -1,0 +1,10 @@
+item_faerie_fire:
+  checked_by: agent
+  stats:
+    - {benefit: attack_damage, unit: flat, amount: bonus_damage}
+  abilities:
+    Imbue:
+      unpriced:
+        - {keys: [hp_restore, ItemInitialCharges], why: "Health for one use, then the item is gone."}
+      skip:
+        - {keys: [AbilityCooldown], reason: cooldown, note: "The item has one use."}

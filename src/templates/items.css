@@ -1,0 +1,43 @@
+/* A sticky head needs a page that scrolls, not a box. */
+.table-container { overflow: visible; }
+details.legend { margin-bottom: 10px; }
+details.legend summary { cursor: pointer; color: #5dade2; font-size: 0.9em; }
+.view-all .for-stats, .view-stats .for-all { display: none; }
+#items thead th { z-index: 2; }
+#items thead th:not(.name), tr.item td:not(.name) { text-align: right; }
+#items thead th.candle { cursor: default; }
+@media (min-width: 769px) { #items thead th.middle { min-width: 104px; } }
+tr.item { cursor: pointer; }
+tr.item td { white-space: nowrap; }
+tr.item td.name { white-space: normal; }
+tr.item td.name > div { display: flex; align-items: center; gap: 10px; }
+tr.item td a { font-size: 0.8em; opacity: 0.7; }
+tr.item small { display: block; white-space: normal; font-size: 0.78em; color: #aaa; line-height: 1.2; }
+/* The section says it already. */
+tr.item .badge.part { display: none; }
+tr.item.open { background: rgba(93, 173, 226, 0.1); }
+tr.item.wanted { outline: 2px solid #f4d03f; }
+tr.item { scroll-margin-top: 60px; }
+tr.more:hover { background: none; }
+tr.title td { color: #f4d03f; padding-top: 24px; }
+
+.track {
+    background: repeating-linear-gradient(
+        to right, rgba(255, 255, 255, 0.09) 0 1px, transparent 1px calc(100% / 3));
+}
+th.candle, td.candle { width: 270px; min-width: 200px; padding-left: 22px; padding-right: 22px; }
+
+@media (max-width: 1150px) { .difference, .bottom { display: none; } }
+@media (max-width: 768px) {
+    #items, #items > thead, #items > tbody, tr.more, tr.title, tr.more > td, tr.title > td { display: block; }
+    /* The candle takes its own line. */
+    #items thead tr, tr.item { display: grid; grid-template-columns: minmax(0, 1fr) 58px 62px 96px; align-items: center; }
+    #items thead { position: sticky; top: 0; z-index: 2; background: #2d3436; }
+    #items thead th { position: static; border: none; min-width: 0; }
+    #items thead th, tr.item td { padding: 5px 4px; font-size: 0.88em; border: none; }
+    #items .value, #items .stats { display: none; }
+    #items thead th.candle, tr.item td.candle { grid-column: 1 / -1; order: 1; width: auto; padding: 2px 14px 6px; }
+    tr.item { border-bottom: 1px solid #333; scroll-margin-top: 84px; }
+    tr.item td a { display: none; }
+    tr.more > td { padding: 0; }
+}

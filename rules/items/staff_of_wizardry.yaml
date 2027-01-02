@@ -1,0 +1,4 @@
+item_staff_of_wizardry:
+  checked_by: agent
+  stats:
+    - {benefit: intellect, unit: flat, amount: bonus_intellect}

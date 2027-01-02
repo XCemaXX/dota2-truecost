@@ -1,0 +1,155 @@
+# When the window moves, delete both lists by hand, with their names, and write the new current patch.
+# model_changes: one record per edit of the model, {what: [names], why: "..."}
+# incomparable: {item: name, why: "..."}
+patch: 7.42a
+model_changes:
+  - what: [barrier, physical_barrier, magic_barrier]
+    why: "A point of barrier costs as the part of the damage that it stops: attacks, spells or all of it, measured in matches. It was a guess of half a point of health for every barrier."
+  - what: item_skypiercer
+    why: "Riposte makes the cooldown 1.25 times faster, not 2.25: 100 percent is the normal speed."
+  - what: [item_sange_and_yasha, item_aeon_disk]
+    why: "Status resistance makes disables shorter too, not only slows. It cost as slow resistance."
+  - what: spell_amp
+    why: "Priced as one percent of the spell damage of an average hero. It was the price of spell lifesteal."
+  - what: cooldown_reduction
+    why: "One percent more spells gives more disables too, not only more damage. It was equal to spell amp."
+  - what: item_hand_of_midas
+    why: "The usual gold of the creep is lost, 50. The charge at the start is one more use. The model counted neither. The charges work for 1400 seconds, as in matches, not 1500."
+  - what: [item_cyclone, item_wind_waker]
+    why: "The damage at the end of the cyclone has a price. It had none."
+  - what: item_starforge
+    why: "Celestial Flare follows the stun of the item itself, so its damage and slow count for each cast. They had no price."
+  - what: item_ethereal_blade
+    why: "A cast on an enemy has a price: damage from all attributes of the hero, a slow, a disarm and less magic resistance. It had none."
+  - what: item_butterfly
+    why: "The attack speed of 7.41e is a percent. It was read as plain units."
+  - what: item_berserkers_sabatons
+    why: "The slow resistance of the toggle has a price: it falls with the health of the owner. It had none."
+  - what: item_silver_edge
+    why: "The cap on the speed of the target is priced as a slow. It had no price."
+  - what: item_blade_mail
+    why: "The active part returns spell damage too, it is priced by the spell damage of an average enemy. Only the damage of attacks had a price."
+  - what: [item_vladmir, item_ristuls_devotion]
+    why: "The aura adds a percent of the main attack damage: the base and the attributes. The flat damage of items was counted too."
+  - what: [item_bfury, item_specialists_array, item_hydras_breath]
+    why: "Attacks that also hit enemies near the target have a price: the average group of 1.5 heroes minus the main target. They had none."
+  - what: [item_skadi, item_orb_of_frost, item_orb_of_corrosion]
+    why: "A slow that differs for melee and ranged targets counts the real share of such heroes, as every owner does. It was half and half."
+  - what: [item_overwhelming_blink, item_veil_of_discord, item_bloodstone, item_pipe]
+    why: "An effect in an area reaches an average group of 1.5 heroes, as every aura does. It was one hero."
+  - what: item_black_king_bar
+    why: "The duration of the second use, 8 s. It was the first and longest one, in matches the mean is 7.7 s."
+  - what: item_lotus_orb
+    why: "Echo Shell has no price now, as the block of Linken's Sphere. It was a share of a full disable, a guess for this item."
+  - what: item_nullifier
+    why: "The slow of Nullify is priced as any slow. It had no price."
+  - what: item_bloodstone
+    why: "Bloodpact is priced as spell lifesteal for its time, as the active lifesteal of Satanic. It had no price."
+  - what: item_soul_ring
+    why: "The lost health costs its full price: it does not come back. The discount for temporary mana halved it too."
+  - what: item_mask_of_madness
+    why: "The silence of the owner costs as any silence, as the disarm of the owner of Ghost Scepter does. It was half, a guess for this item."
+  - what: item_consecrated_wraps
+    why: "The speed of Hallowed is always on. A guess of 0.85 of the time stood for the pauses after damage."
+  - what: item_rapier
+    why: "Only the attack mode counts: most owners never switch to the spell mode in matches. It was half of the time."
+  - what: item_desolator
+    why: "The souls are counted from the kills in matches: 0.3 of the maximum. It was half."
+  - what: [item_magic_stick, item_magic_wand]
+    why: "One use in 240 seconds for both items, as in matches, and every use as a full store of charges. It was a guess of charges per second."
+  - what: attack_uptime
+    why: "A slow, less healing and other states that hits hold work only while the owner attacks: 0.4 of a fight. They were there all the time."
+  - what: missing_hp_share
+    why: "30 percent of the health of the owner. It was one number of health for every owner."
+  - what: heal_use_share
+    why: "In matches the charges go more often to enemies: 0.4 for allies. It was half."
+  - what: [cast_often, cast_in_fight, cast_on_target, item_black_king_bar]
+    why: "Measured in matches: how much of its cooldowns an item is used, in the whole match for speed and mana, in team fights for the rest. It was one guess of 0.75 for every item."
+  - what: [stun, silence, root, disarm, cyclone, spell_immunity]
+    why: "A disable costs what the enemy does not do in this time: damage, movement, its own disables. Seconds are divided by the cooldown, as for a buff. It was one guess for a second by the root of the cooldown."
+  - what: [item_basher, item_abyssal_blade]
+    why: "The bash is a share of the time: attacks per second, the chance and the cooldown of the bash. The page took the chance alone, for the stun and for its damage. The stun counts only while the owner attacks: 0.4 of a fight, between the two items in matches."
+  - what: charge_availability
+    why: "Measured in matches: a charge is spent on 6 to 10 percent of the cooldowns. The old 0.3 was a guess."
+  - what: item_tranquil_boots
+    why: "The speed of whole and of broken boots both come from the data. A guess of 0.75 of the full speed stood for them."
+  - what: [item_echo_sabre, item_harpoon, item_hurricane_pike, item_manta]
+    why: "Echo Strike is for melee heroes only, the attack speed of Hurricane Pike for ranged ones, illusions of ranged heroes deal less damage. Every hero got the better number."
+  - what: item_power_treads
+    why: "The owner picks the primary attribute of the hero. It was strength for every hero."
+  - what: heroes
+    why: "Every hero of the game counts once, with its own attack type: 62 melee and 66 ranged. The page took half and half."
+  - what: item_crimson_guard
+    why: "The block of Guard grows by the health of the caster. It was the health of an enemy."
+  - what: [item_hydras_breath, item_mage_slayer]
+    why: "Damage that attacks renew all the time is priced per second and never stops in a fight. The page did not count the poison of Hydra's Breath, and took the burn of Mage Slayer for attack damage."
+  - what: item_spirit_vessel
+    why: "The heal reduction needs a charge that goes to an enemy, as the damage does. It was counted on every cooldown."
+  - what: [item_disperser, item_diffusal_blade]
+    why: "A fading effect is the mean of its steps from the data. Slow resistance of Disperser works only after a cast."
+  - what: [item_witch_blade, item_devastator, item_overwhelming_blink]
+    why: "The damage counts all intellect or all strength of the hero, not only what the item gives."
+  - what: [item_echo_sabre, item_harpoon]
+    why: "Echo Strike is one more attack per cooldown, in attack speed. It was a guess of 20 attack speed."
+  - what: expected_move_speed
+    why: "Measured: the mean base speed of all heroes plus Boots of Speed."
+  - what: [expected_attack_damage, expected_physical_damage, expected_attack_speed, expected_hp_regen, expected_mana_regen, expected_mana_pool, expected_max_hp, expected_strength, expected_intellect, expected_enemy_hp]
+    why: "Measured at the level when the item is bought: the hero files, the usual items of a hero in matches and the stats of the item. They were guesses, one for all items."
+  - what: [item_meteor_hammer, item_starforge, item_bloodslinger, item_shivas_guard, item_crimson_guard, item_disperser, item_diffusal_blade, item_manta, item_veil_of_discord, item_echo_sabre, item_harpoon, item_aeon_disk]
+    why: "A share of the cooldowns that players use stands on every cast of a player, and never on what starts by itself."
+  - what: item_radiance
+    why: "Burn is priced as damage per second without a share of the game: the price of damage already counts the time out of a fight."
+  - what: item_holy_locket
+    why: "A charge comes every few seconds, health and mana are priced as regeneration. The page counted a share of one full stack, and mana as health. The healing of the owner is measured: 5.5 a second, the guess was 20."
+  - what: [item_shivas_guard, item_phylactery, item_caduceus, item_orb_of_venom, item_urn_of_shadows, item_spirit_vessel, item_essence_distiller]
+    why: "The damage or the healing of a use is divided by its cooldown. It was counted once in full."
+  - what: [spell_damage, heal]
+    why: "Damage and healing are priced per second: amount by the cooldown, at the price of attack damage per second and of regeneration. One point cost as one point of health before."
+  - what: all_stats
+    why: "One point gives all three attributes, so it costs their sum. It was their average."
+  - what: [strength, agility, intellect]
+    why: "Priced as the sum of what one point gives, mean of all heroes. They were Ogre Axe, Blade of Alacrity and Staff of Wizardry, 100 gold each."
+  - what: mana_regen
+    why: "Priced by Void Stone, the clean item nearest to 1000 gold. It was Sobi Mask."
+  - what: health_regen
+    why: "Priced by Ring of Health, the clean item nearest to 1000 gold. It was Ring of Regen."
+  - what: armor
+    why: "Priced by Splintmail, the clean item nearest to 1000 gold. It was Chainmail."
+  - what: attack_speed
+    why: "Priced by Blitz Knuckles, the clean item nearest to 1000 gold. It was Gloves of Haste."
+  - what: attack_damage
+    why: "Priced by Broadsword, the clean item nearest to 1000 gold. It was Blades of Attack, a cheap component."
+  - what: [item_ghost, item_crellas_crozier]
+    why: "The ghost form is full evasion for its share of the time, minus a disarm of the owner. It was the whole price of Ghost Scepter."
+  - what: armor_reduction
+    why: "Priced as armor. It was the whole Blight Stone."
+  - what: [item_aether_lens, item_dagon, item_dagon_2, item_dagon_3, item_dagon_4, item_dagon_5]
+    why: "Cast range has no price now. It was the rest of Aether Lens, so any edit of that item moved it."
+  - what: item_moon_shard
+    why: "Night vision has no price now. It was the rest of this item, so the item always showed 100%."
+  - what: [item_maelstrom, item_mjollnir]
+    why: "The lightning is priced as attack damage that hits a group. It was the rest of Maelstrom."
+  - what: slow_resistance
+    why: "Priced by the speed that it gives back under a slow. It was the rest of Sange and jumped from 13 to 7 gold between the patches."
+  - what: cooldown_reduction
+    why: "Priced as spell amp. It was the rest of Octarine Core, so an edit of any other stat of that item moved it."
+  - what: item_phase_boots
+    why: "The active speed is a percent, the published page counted it as plain units."
+  - what: item_bloodthorn
+    why: "Pierce reads passive_proc_damage, and the bonus damage under Soul Rend counts in both patches. The published page took one for the other."
+  - what: [item_sange_and_yasha, item_yasha_and_kaya]
+    why: "A hero gets the melee speed or the ranged speed. The published page counted both in full."
+  - what: [item_disperser, item_manta, item_solar_crest, item_swift_blink, item_heart, item_skadi, item_hydras_breath]
+    why: "A percent of speed, of attack speed or of maximum health. The published page counted it as plain units."
+  - what: item_pipe
+    why: "The barrier works for its duration after a cast. The published page counted it as permanent."
+  - what: [item_crimson_guard, item_vanguard]
+    why: "The passive block works with a chance. The published page counted it as certain."
+  - what: item_diffusal_blade
+    why: "The ability slows and does not root. The published page counted a root that left the game."
+  - what: item_sphere
+    why: "The barrier belongs to an item upgrade that is not in the game."
+  - what: item_bloodthorn
+    why: "The debuff on spell damage comes with every attack. The published page tied it to the cooldown of Soul Rend."
+  - what: item_harpoon
+    why: "Draw Forth is priced by the distance that it removes. The published page read push_length, which the game does not use here."

@@ -1,0 +1,28 @@
+item_bfury:
+  checked_by: agent
+  text: "The bonus damage to creeps has no price."
+  stats:
+    - {benefit: attack_damage, unit: flat, amount: bonus_damage}
+    - {benefit: health_regen, unit: flat, amount: bonus_health_regen}
+    - {benefit: mana_regen, unit: flat, amount: bonus_mana_regen}
+  abilities:
+    Cleave:
+      effects:
+        - benefit: attack_damage
+          unit: pct
+          amount: {melee: cleave_damage_percent * (aura_avg_targets - 1), ranged: null}
+          to: self
+          when: always
+          text: "Attacks of a melee hero also hit enemies near the target. Priced as attack damage of the hero."
+          note: "Wiki: only for melee heroes, a share of all their damage. aura_avg_targets counts the main target too, so one less. The cone is narrower than an aura: an upper bound."
+      skip:
+        - {keys: [cleave_damage_percent_creep], reason: creeps}
+        - {keys: [cleave_starting_width, cleave_ending_width, cleave_distance], reason: area}
+    Quell:
+      skip:
+        - {keys: [quelling_bonus, quelling_bonus_ranged], reason: creeps}
+    Chop Tree:
+      skip:
+        - {keys: [AbilityCooldown], reason: cooldown, note: "Cutting a tree has no price."}
+  skip:
+    - {keys: [upgraded_cleave_bonus, upgraded_damage_bonus], reason: other, note: "Nothing in the tooltip or the wiki uses these keys."}

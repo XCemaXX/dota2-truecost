@@ -1,0 +1,16 @@
+item_skadi:
+  checked_by: agent
+  text: "The slow differs for melee and ranged targets, the model takes the mean."
+  stats:
+    - {benefit: all_stats, unit: flat, amount: bonus_all_stats}
+  abilities:
+    Cold Attack:
+      to: enemy
+      when: always
+      times: [attack_uptime]
+      effects:
+        - {benefit: move_speed, unit: pct, amount: -cold_slow_melee * melee_share + -cold_slow_ranged * ranged_share, text: "Attacks slow the target. A slow is priced as the same speed for us.", note: "The two keys are for a melee and a ranged target. The model takes the share of such heroes."}
+        - {benefit: attack_speed, unit: pct, amount: -cold_attack_slow_melee * melee_share + -cold_attack_slow_ranged * ranged_share, text: "Attacked enemies attack slower. Priced as the same attack speed for us.", note: "The two keys are for a melee and a ranged target. The model takes the share of such heroes."}
+        - {benefit: heal_reduction, unit: pct, amount: restoration_reduction, text: "Attacked enemies restore less health."}
+      skip:
+        - {keys: [cold_duration], reason: timing, note: "Each attack renews it."}

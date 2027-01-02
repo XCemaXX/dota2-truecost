@@ -1,0 +1,4 @@
+item_crown:
+  checked_by: agent
+  stats:
+    - {benefit: all_stats, unit: flat, amount: bonus_all_stats}

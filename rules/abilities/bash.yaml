@@ -1,0 +1,19 @@
+to: enemy
+when: {attack: {melee: bash_chance_melee, ranged: bash_chance_ranged}}
+effects:
+  - benefit: stun
+    unit: s
+    amount:
+      melee: bash_duration * attacks_per_second / (1 + bash_cooldown * bash_chance_melee / 100 * attacks_per_second)
+      ranged: bash_duration * attacks_per_second / (1 + bash_cooldown * bash_chance_ranged / 100 * attacks_per_second)
+    times: [attack_uptime]
+    text: "An attack can stun the target for {bash_duration} s."
+    note: "Share of the time under the stun while the owner attacks: the next bash waits for bash_cooldown, then for the chance."
+  - benefit: attack_damage
+    unit: flat
+    amount:
+      melee: bonus_chance_damage / (1 + bash_cooldown * bash_chance_melee / 100 * attacks_per_second)
+      ranged: bonus_chance_damage / (1 + bash_cooldown * bash_chance_ranged / 100 * attacks_per_second)
+    to: self
+    text: "The same attack deals more damage."
+    note: "Mean over all attacks: no bash comes during bash_cooldown."

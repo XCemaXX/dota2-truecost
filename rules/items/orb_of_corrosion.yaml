@@ -1,0 +1,15 @@
+item_orb_of_corrosion:
+  checked_by: agent
+  text: "The slow differs for melee and ranged targets, the model takes the mean."
+  stats:
+    - {benefit: agility, unit: flat, amount: bonus_agility}
+  abilities:
+    Corrosion:
+      to: enemy
+      when: always
+      effects:
+        - {benefit: armor_reduction, unit: flat, amount: -corruption_armor, text: "Attacked enemies lose armor."}
+        - {benefit: move_speed, unit: pct, amount: -slow_melee * melee_share + -slow_ranged * ranged_share, times: [attack_uptime], text: "Attacks slow the target. A slow is priced as the same speed for us.", note: "The two keys are for a melee and a ranged target. The model takes the share of such heroes."}
+        - {benefit: heal_reduction, unit: pct, amount: heal_reduction, times: [attack_uptime], text: "Attacked enemies restore less health."}
+      skip:
+        - {keys: [duration], reason: timing, note: "Each attack renews it."}

@@ -1,0 +1,12 @@
+item_essence_distiller:
+  checked_by: agent
+  stats:
+    - {benefit: mana_regen, unit: flat, amount: mana_regen}
+    - {benefit: all_stats, unit: flat, amount: bonus_all_stats}
+    - {benefit: armor, unit: flat, amount: bonus_armor}
+    - {benefit: mana, unit: flat, amount: bonus_mana}
+  abilities:
+    Soul Release:
+      use: soul_release
+      unpriced:
+        - {keys: [ground_duration, latch_range, latch_vision, linger_after_latch_duration], why: "A cast on the ground: the soul waits there, catches a hero near and gives vision. Vision has no price."}

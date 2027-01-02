@@ -1,0 +1,4 @@
+item_tiara_of_selemene:
+  checked_by: agent
+  stats:
+    - {benefit: mana_regen, unit: flat, amount: bonus_mana_regen}

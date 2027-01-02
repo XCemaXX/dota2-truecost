@@ -1,0 +1,20 @@
+item_starforge:
+  checked_by: agent
+  stats:
+    - {benefit: strength, unit: flat, amount: bonus_strength}
+    - {benefit: agility, unit: flat, amount: bonus_agility}
+    - {benefit: intellect, unit: flat, amount: bonus_intellect}
+    - {benefit: spell_amp, unit: pct, amount: spell_amp}
+    - {benefit: mana_regen_amp, unit: pct, amount: mana_regen_multiplier}
+  abilities:
+    Meteor Hammer:
+      use: meteor
+      effects:
+        - benefit: spell_damage
+          unit: flat
+          amount: impact_damage_units_pct_health / 100 * expected_enemy_hp
+          text: "The impact also deals a share of the maximum health of the target."
+    Celestial Flare:
+      unpriced:
+        - keys: [burn_per_second, slow_pct, passive_debuff_duration, passive_burn_interval]
+          why: "Starts when a disable of the owner ends, and that depends on the spells of the hero."

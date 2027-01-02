@@ -1,0 +1,10 @@
+/* A candle in a cell of a table, and the marks of its axis. */
+.marks { position: relative; height: 1.2em; font-size: 11px; font-weight: normal; color: #aaa; }
+.marks span { position: absolute; transform: translateX(-50%); }
+.track { position: relative; height: 20px; }
+.track i, .track b { position: absolute; }
+.track .unit { top: 0; bottom: 0; border-left: 1px dashed rgba(255, 255, 255, 0.55); }
+.track .whisker { top: 9px; height: 2px; background: #9fb3c8; }
+.track .body { top: 3px; height: 14px; background: #3f7fae; border-radius: 2px; }
+.track .mean { top: 1px; height: 18px; width: 3px; margin-left: -1.5px; background: #fff; border-radius: 1px; }
+.track .more { right: -9px; top: 3px; font-size: 10px; color: #9fb3c8; }

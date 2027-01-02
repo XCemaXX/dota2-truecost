@@ -1,0 +1,21 @@
+item_solar_crest:
+  checked_by: agent
+  text: "Shine is a buff of one ally. A cast on the owner has no price of its own."
+  stats:
+    - {benefit: armor, unit: flat, amount: bonus_armor}
+    - {benefit: move_speed, unit: flat, amount: self_movement_speed}
+    - {benefit: mana, unit: flat, amount: bonus_mana}
+    - {benefit: health, unit: flat, amount: bonus_health}
+  abilities:
+    Shine:
+      to: ally
+      when: {cast: AbilityCooldown, lasts: duration}
+      times: [cast_in_fight]
+      effects:
+        - {benefit: physical_barrier, unit: flat, amount: absorb_amount, text: "Absorbs physical damage for {duration} s."}
+        - {benefit: move_speed, unit: pct, amount: target_movement_speed, text: "The ally moves faster for {duration} s."}
+        - {benefit: attack_speed, unit: flat, amount: target_attack_speed, text: "The ally attacks faster for {duration} s."}
+        - {benefit: armor, unit: flat, amount: target_armor, text: "The ally has more armor for {duration} s."}
+      skip:
+        - {keys: [self_efficacy], reason: not_counted, note: "A cast on the owner gives this share of armor, move speed and attack speed. The model counts a cast on an ally.", since: 7.42a}
+        - {keys: [AbilityManaCost], reason: resource}

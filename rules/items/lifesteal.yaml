@@ -1,0 +1,4 @@
+item_lifesteal:
+  checked_by: agent
+  stats:
+    - {benefit: lifesteal, unit: pct, amount: lifesteal_percent}

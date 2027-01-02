@@ -1,0 +1,5 @@
+item_diadem:
+  checked_by: agent
+  text: "Costs much less than its three attributes one by one. This is a discount of Valve, not an error of the model."
+  stats:
+    - {benefit: all_stats, unit: flat, amount: bonus_all_stats}

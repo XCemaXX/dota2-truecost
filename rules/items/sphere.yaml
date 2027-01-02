@@ -1,0 +1,13 @@
+item_sphere:
+  checked_by: agent
+  text: "The block of a spell has no price."
+  stats:
+    - {benefit: all_stats, unit: flat, amount: bonus_all_stats}
+    - {benefit: health_regen, unit: flat, amount: bonus_health_regen}
+    - {benefit: mana_regen, unit: flat, amount: bonus_mana_regen}
+  abilities:
+    Spellblock:
+      unpriced:
+        - {keys: [AbilityCooldown, block_cooldown], why: "Blocks one targeted spell of an enemy, for the owner or for an ally. The model has no price for one blocked spell."}
+      skip:
+        - {keys: [damage_absorb, upgrade_absorb_duration], reason: other, note: "They belong to an item upgrade that is not in the game."}

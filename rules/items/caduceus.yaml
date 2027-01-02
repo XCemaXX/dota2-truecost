@@ -1,0 +1,53 @@
+item_caduceus:
+  checked_by: agent
+  text: "The push costs as the one of Force Staff. The damage, the slow and the heal of Empower Spell are spread over their cooldowns."
+  stats:
+    - {benefit: strength, unit: flat, amount: bonus_strength}
+    - {benefit: agility, unit: flat, amount: bonus_agility}
+    - {benefit: intellect, unit: flat, amount: bonus_intellect}
+    - {benefit: health, unit: flat, amount: bonus_health}
+    - {benefit: health_regen, unit: flat, amount: bonus_health_regen}
+    - {benefit: mana_regen, unit: flat, amount: bonus_mana_regen}
+  abilities:
+    Force:
+      effects:
+        - benefit: displacement
+          unit: flat
+          amount: push_length
+          to: self
+          when: once
+          text: "Pushes a hero. Priced by the distance."
+          note: "The price comes from a jump item, its cooldown is already in the price."
+      skip:
+        - {keys: [AbilityCooldown], reason: cooldown, note: "Cooldown of the push. The price of displacement holds the cooldown of its anchor."}
+        - {keys: [push_time], reason: timing}
+        - {keys: [enemy_cast_range], reason: area}
+        - {keys: [AbilityManaCost], reason: resource}
+    Empower Spell:
+      effects:
+        - benefit: spell_damage
+          unit: flat
+          amount: bonus_spell_damage
+          to: enemy
+          when: {cast: enemy_proc_cooldown}
+          text: "Extra damage of a targeted spell, spread over the cooldown."
+        - benefit: move_speed
+          unit: pct
+          amount: slow
+          to: enemy
+          when: {cast: enemy_proc_cooldown, lasts: slow_duration}
+          text: "Slows the target for {slow_duration} s. A slow is priced as the same speed for us."
+          note: "Starts by itself, so it is always in time."
+        - benefit: move_speed
+          unit: pct
+          amount: haste
+          to: ally
+          when: {cast: ally_proc_cooldown, lasts: haste_duration}
+          text: "A spell on an ally makes the ally faster for {haste_duration} s."
+          note: "Starts by itself, so it is always in time."
+        - benefit: heal
+          unit: flat
+          amount: bonus_heal
+          to: ally
+          when: {cast: ally_proc_cooldown}
+          text: "A spell on an ally also heals, spread over the cooldown and priced as regeneration."

@@ -1,0 +1,14 @@
+item_orb_of_venom:
+  checked_by: agent
+  text: "The poison is priced as damage per second."
+  abilities:
+    Poison Attack:
+      effects:
+        - benefit: spell_damage
+          unit: flat
+          amount: damage * poison_duration
+          to: enemy
+          when: {cast: AbilityCooldown}
+          text: "An attack poisons the target for {poison_duration} s, the damage is spread over the cooldown."
+      skip:
+        - {keys: [tick_interval], reason: timing}

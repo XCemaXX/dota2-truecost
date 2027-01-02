@@ -1,0 +1,8 @@
+item_magic_wand:
+  checked_by: agent
+  text: "The time between two uses is measured in matches. The model takes every use as a full store of charges."
+  stats:
+    - {benefit: all_stats, unit: flat, amount: bonus_all_stats}
+  abilities:
+    Energy Charge:
+      use: energy_charge

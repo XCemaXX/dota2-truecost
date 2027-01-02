@@ -1,0 +1,10 @@
+item_sange_and_yasha:
+  checked_by: agent
+  stats:
+    - {benefit: strength, unit: flat, amount: bonus_strength}
+    - {benefit: agility, unit: flat, amount: bonus_agility}
+    - {benefit: status_resistance, unit: pct, amount: status_resistance}
+    - {benefit: attack_speed, unit: flat, amount: bonus_attack_speed}
+    - {benefit: move_speed, unit: pct, amount: {melee: movement_speed_percent_bonus_melee, ranged: movement_speed_percent_bonus}}
+    - {benefit: health_regen_amp, unit: pct, amount: hp_regen_amp}
+    - {benefit: slow_resistance, unit: pct, amount: slow_resistance}

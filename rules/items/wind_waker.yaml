@@ -1,0 +1,12 @@
+item_wind_waker:
+  checked_by: agent
+  text: "Priced as a cast on an enemy. In matches most casts are on the owner or an ally, this has no price."
+  stats:
+    - {benefit: move_speed, unit: flat, amount: bonus_movement_speed}
+    - {benefit: mana_regen, unit: flat, amount: bonus_mana_regen}
+    - {benefit: intellect, unit: flat, amount: bonus_intellect}
+  abilities:
+    Cyclone:
+      use: cyclone
+      unpriced:
+        - {keys: [tornado_speed], why: "Can save an ally, and the owner can move inside the tornado."}

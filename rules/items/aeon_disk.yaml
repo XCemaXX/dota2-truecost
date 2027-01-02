@@ -1,0 +1,16 @@
+item_aeon_disk:
+  checked_by: agent
+  text: "Only the status resistance of Combo Breaker is priced. The dispel and the stop of all damage are not."
+  stats:
+    - {benefit: health, unit: flat, amount: bonus_health}
+    - {benefit: mana, unit: flat, amount: bonus_mana}
+  abilities:
+    Combo Breaker:
+      effects:
+        - {benefit: status_resistance, unit: pct, amount: status_resistance, to: self, when: {cast: AbilityCooldown, lasts: buff_duration}, text: "Debuffs are shorter for {buff_duration} s.", note: "Starts by itself when health falls below the threshold, so it is always in time."}
+      unpriced:
+        - {keys: [health_threshold_pct], why: "When health falls below the threshold, removes debuffs and stops all damage to the owner and from the owner. The model has no price for a saved life."}
+      skip:
+        - {keys: [max_level], reason: not_counted, note: "The cooldown grows with the level of the item, the model takes the first and shortest one."}
+        - {keys: [cooldown_duration], reason: cooldown, note: "The same numbers as AbilityCooldown."}
+        - {keys: [initial_cooldown], reason: cooldown, note: "By the name of the key it is the first cooldown of a new item."}

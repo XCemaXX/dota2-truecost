@@ -1,0 +1,8 @@
+item_branches:
+  checked_by: agent
+  stats:
+    - {benefit: all_stats, unit: flat, amount: bonus_all_stats}
+  abilities:
+    Plant Tree:
+      skip:
+        - {keys: [tree_duration], reason: other, note: "The item is used up for a tree, that has no price."}

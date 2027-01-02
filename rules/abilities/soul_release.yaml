@@ -1,0 +1,20 @@
+effects:
+  - benefit: heal
+    unit: flat
+    amount: soul_heal_amount * duration
+    to: ally
+    when: {cast: AbilityCooldown}
+    times: [charge_availability, heal_use_share]
+    text: "Heals an ally for {duration} s, spread over the cooldown and priced as regeneration."
+    note: "A cast every cooldown while there are charges: charge_availability is the part of the cooldowns that has one."
+  - benefit: spell_damage
+    unit: flat
+    amount: soul_damage_amount * duration * (1 - heal_use_share)
+    to: enemy
+    when: {cast: AbilityCooldown}
+    times: [charge_availability]
+    text: "Or damages an enemy for {duration} s, spread over the cooldown."
+    note: "A cast every cooldown while there are charges: charge_availability is the part of the cooldowns that has one."
+skip:
+  - {keys: [soul_initial_charge, soul_additional_charges], reason: timing, covered_by: charge_availability}
+  - {keys: [soul_radius], reason: area}

@@ -1,0 +1,8 @@
+item_infused_raindrop:
+  checked_by: agent
+  stats:
+    - {benefit: mana_regen, unit: flat, amount: mana_regen}
+  abilities:
+    Magical Damage Block:
+      unpriced:
+        - {keys: [magic_damage_block, min_damage, initial_charges, ItemInitialCharges, AbilityCooldown], why: "A few charges, then the item is gone."}

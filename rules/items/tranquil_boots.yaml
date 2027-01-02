@@ -1,0 +1,15 @@
+item_tranquil_boots:
+  checked_by: agent
+  assumptions:
+    broken_share: {low: 0.3, mid: 0.5, high: 0.7, kind: judgement, name: "Broken Share", why: "Share of the time when a recent attack has turned the bonus of the boots off.", range: "Low: a support away from fights. High: a hero that fights or farms all the time."}
+  abilities:
+    Respite:
+      to: self
+      effects:
+        - {benefit: move_speed, unit: flat, amount: bonus_movement_speed, when: {toggle: 1 - broken_share}, text: "Speed while the owner attacks no hero and nobody attacks the owner."}
+        - {benefit: move_speed, unit: flat, amount: broken_movement_speed, when: {toggle: broken_share}, text: "Speed for {break_time} s after such an attack."}
+        - {benefit: health_regen, unit: flat, amount: bonus_health_regen, when: {toggle: 1 - broken_share}, text: "Regeneration while the owner attacks no hero and nobody attacks the owner."}
+        - {benefit: health_regen, unit: flat, amount: broken_health_regen, when: {toggle: broken_share}, text: "Regeneration for {break_time} s after such an attack.", since: 7.42a}
+      skip:
+        - {keys: [AbilityCooldown, break_time], reason: timing, note: "The bonus is off for this time after an attack. broken_share stands for it."}
+        - {keys: [heal_amount, heal_duration, heal_interval, break_count, break_threshold], reason: other, note: "Nothing in the tooltip or the wiki uses these keys."}

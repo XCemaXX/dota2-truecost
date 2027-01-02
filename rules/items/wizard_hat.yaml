@@ -1,0 +1,4 @@
+item_wizard_hat:
+  checked_by: agent
+  stats:
+    - {benefit: mana, unit: flat, amount: bonus_mana}

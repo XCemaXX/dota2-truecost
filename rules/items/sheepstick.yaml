@@ -1,0 +1,14 @@
+item_sheepstick:
+  checked_by: agent
+  stats:
+    - {benefit: intellect, unit: flat, amount: bonus_intellect}
+    - {benefit: mana_regen, unit: flat, amount: bonus_mana_regen}
+  abilities:
+    Hex:
+      effects:
+        - {benefit: stun, unit: s, amount: sheep_duration, to: enemy, when: {cast: AbilityCooldown}, times: [cast_on_target], text: "Turns one enemy into an animal: no attacks, no spells, no items. Priced as a stun."}
+      skip:
+        - {keys: [sheep_movement_speed], reason: not_counted, note: "The target still walks slowly. It takes less than 2% of the price of the item."}
+        - {keys: [AbilityManaCost], reason: resource}
+  skip:
+    - {keys: [upgrade_radius], reason: other, note: "Nothing in the tooltip or the wiki uses this key."}

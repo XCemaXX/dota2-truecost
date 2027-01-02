@@ -1,0 +1,25 @@
+item_spirit_vessel:
+  checked_by: agent
+  stats:
+    - {benefit: mana_regen, unit: flat, amount: bonus_mana_regen}
+    - {benefit: all_stats, unit: flat, amount: bonus_all_stats}
+    - {benefit: armor, unit: flat, amount: bonus_armor}
+  abilities:
+    Soul Release:
+      use: soul_release
+      effects:
+        - benefit: spell_damage
+          unit: flat
+          amount: enemy_hp_drain / 100 * expected_enemy_hp * duration * (1 - heal_use_share)
+          to: enemy
+          when: {cast: AbilityCooldown}
+          times: [charge_availability]
+          text: "The enemy also loses a share of its health every second."
+          note: "Wiki: the damage follows the health of the target as it drops. The model takes full health for the whole time."
+        - benefit: heal_reduction
+          unit: pct
+          amount: restoration_reduction_enemy * (1 - heal_use_share)
+          to: enemy
+          when: {cast: AbilityCooldown, lasts: duration}
+          times: [charge_availability]
+          text: "The enemy heals less for {duration} s."

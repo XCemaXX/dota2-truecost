@@ -1,0 +1,11 @@
+item_ancient_janggo:
+  checked_by: agent
+  stats:
+    - {benefit: strength, unit: flat, amount: bonus_str}
+  abilities:
+    Swiftness Aura:
+      use: swiftness_aura
+    Endurance:
+      use: endurance
+      skip:
+        - {keys: [charges_tooltip], reason: visual}

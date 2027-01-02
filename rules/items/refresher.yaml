@@ -1,0 +1,13 @@
+item_refresher:
+  checked_by: agent
+  text: "Ready spells and items have no price: their value depends on the hero."
+  stats:
+    - {benefit: health_regen, unit: flat, amount: bonus_health_regen}
+    - {benefit: mana_regen, unit: flat, amount: bonus_mana_regen}
+  abilities:
+    Reset Cooldowns:
+      unpriced:
+        - {keys: [AbilityCooldown, cooldown_duration], why: "A second cast of every spell. Depends on the spells of the hero."}
+      skip:
+        - {keys: [AbilityManaCost], reason: resource}
+        - {keys: [max_level], reason: other, note: "The item has one level."}

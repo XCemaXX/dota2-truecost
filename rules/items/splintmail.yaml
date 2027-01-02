@@ -1,0 +1,4 @@
+item_splintmail:
+  checked_by: agent
+  stats:
+    - {benefit: armor, unit: flat, amount: bonus_armor}

@@ -1,0 +1,17 @@
+item_mage_slayer:
+  checked_by: agent
+  text: "The burn is priced as damage per second. The debuff on spell damage is priced as spell amp of our own."
+  stats:
+    - {benefit: magic_resistance, unit: pct, amount: bonus_magical_armor}
+    - {benefit: health_regen, unit: flat, amount: bonus_health_regen}
+    - {benefit: mana_regen, unit: flat, amount: bonus_mana_regen}
+    - {benefit: attack_damage, unit: flat, amount: bonus_damage}
+  abilities:
+    Mage Slayer:
+      to: enemy
+      when: always
+      effects:
+        - {benefit: spell_damage, unit: flat, amount: dps, text: "Attacks burn the target every second.", note: "Attacks renew the burn, so it never stops in a fight."}
+        - {benefit: spell_amp, unit: pct, amount: spell_amp_debuff, times: [attack_uptime], text: "Attacked enemy deals less spell damage. Priced as spell damage of our own."}
+      skip:
+        - {keys: [duration], reason: timing, note: "Each attack renews it."}

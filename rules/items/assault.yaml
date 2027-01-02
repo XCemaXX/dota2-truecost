@@ -1,0 +1,13 @@
+item_assault:
+  checked_by: agent
+  stats:
+    - {benefit: attack_speed, unit: flat, amount: bonus_attack_speed}
+    - {benefit: armor, unit: flat, amount: bonus_armor}
+  abilities:
+    Assault Aura:
+      effects:
+        - {benefit: attack_speed, unit: flat, amount: aura_attack_speed, to: allies, when: always, times: [aura_avg_targets], text: "Allies near attack faster."}
+        - {benefit: armor, unit: flat, amount: aura_positive_armor, to: allies, when: always, times: [aura_avg_targets], text: "Allies near have more armor."}
+        - {benefit: armor_reduction, unit: flat, amount: -aura_negative_armor, to: enemies, when: always, times: [aura_avg_targets], text: "Enemies near lose armor."}
+      skip:
+        - {keys: [aura_radius], reason: area, covered_by: aura_avg_targets}

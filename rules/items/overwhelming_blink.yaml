@@ -1,0 +1,34 @@
+item_overwhelming_blink:
+  checked_by: agent
+  text: "The damage grows with the strength of the hero."
+  stats:
+    - {benefit: strength, unit: flat, amount: bonus_strength}
+  abilities:
+    Overwhelming Blink:
+      effects:
+        - {benefit: displacement, unit: flat, amount: blink_range, to: self, when: once, text: "Teleports the hero.", note: "The price of displacement holds the cooldown of Blink Dagger."}
+        - benefit: move_speed
+          unit: pct
+          amount: movement_slow
+          to: enemies
+          when: {cast: AbilityCooldown, lasts: duration}
+          times: [cast_often, aura_avg_targets]
+          text: "Slows enemies for {duration} s. A slow is priced as the same speed for us."
+        - benefit: attack_speed
+          unit: flat
+          amount: attack_slow
+          to: enemies
+          when: {cast: AbilityCooldown, lasts: duration}
+          times: [cast_often, aura_avg_targets]
+          text: "Enemies attack slower. Priced as the same attack speed for us."
+        - benefit: spell_damage
+          unit: flat
+          amount: damage_base + (damage_pct_instant + damage_pct_over_time) / 100 * expected_strength
+          to: enemies
+          when: {cast: AbilityCooldown}
+          times: [cast_often, aura_avg_targets]
+          text: "Damage of the landing and after it, a part of it from all strength of the hero. Spread over the cooldown."
+      skip:
+        - {keys: [blink_damage_cooldown], reason: not_counted, note: "Damage from a hero blocks the blink for this time."}
+        - {keys: [blink_range_clamp], reason: area}
+        - {keys: [radius], reason: area, covered_by: aura_avg_targets}

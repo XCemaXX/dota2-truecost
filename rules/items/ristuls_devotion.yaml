@@ -1,0 +1,16 @@
+item_ristuls_devotion:
+  checked_by: agent
+  stats:
+    - {benefit: armor, unit: flat, amount: armor}
+    - {benefit: mana_regen, unit: flat, amount: mana_regen}
+  abilities:
+    Ristul's Aura:
+      effects:
+        - {benefit: armor, unit: flat, amount: armor_aura, to: allies, when: always, times: [aura_avg_targets], text: "Allies near have more armor."}
+        - {benefit: mana_regen, unit: flat, amount: mana_regen_aura, to: allies, when: always, times: [aura_avg_targets], text: "Allies near restore mana all the time."}
+        - {benefit: lifesteal, unit: pct, amount: lifesteal_aura, to: allies, when: always, times: [aura_avg_targets], text: "Attacks of allies near heal them."}
+        - {benefit: spell_lifesteal, unit: pct, amount: spell_lifesteal_aura, to: allies, when: always, times: [aura_avg_targets], text: "Spells of allies near heal them."}
+        - {benefit: attack_damage, unit: flat, amount: damage_aura / 100 * expected_main_damage, to: allies, when: always, times: [aura_avg_targets], text: "Attacks of allies deal more damage.", note: "Wiki: a percent of the main attack damage, so flat damage of items does not count."}
+      skip:
+        - {keys: [aura_radius], reason: area, covered_by: aura_avg_targets}
+        - {keys: [lifesteal_creeps_tooltip], reason: creeps}

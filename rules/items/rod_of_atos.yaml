@@ -1,0 +1,13 @@
+item_rod_of_atos:
+  checked_by: agent
+  stats:
+    - {benefit: intellect, unit: flat, amount: bonus_intellect}
+    - {benefit: health, unit: flat, amount: bonus_hp}
+  abilities:
+    Cripple:
+      effects:
+        - {benefit: root, unit: s, amount: duration, to: enemy, when: {cast: AbilityCooldown}, times: [cast_on_target], text: "Roots one enemy."}
+      unpriced:
+        - {why: "Also shows an invisible target. No basic item sells it, so it has no price."}
+      skip:
+        - {keys: [AbilityManaCost], reason: resource}

@@ -1,0 +1,9 @@
+item_invis_sword:
+  checked_by: agent
+  text: "Invisibility costs as Shadow Amulet. The speed and the damage of the first attack are priced apart."
+  stats:
+    - {benefit: attack_damage, unit: flat, amount: bonus_damage}
+    - {benefit: attack_speed, unit: flat, amount: bonus_attack_speed}
+  abilities:
+    Shadow Walk:
+      use: shadow_walk

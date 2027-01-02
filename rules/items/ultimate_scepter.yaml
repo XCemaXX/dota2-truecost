@@ -1,0 +1,11 @@
+item_ultimate_scepter:
+  checked_by: agent
+  text: "Only the stats have a price. The upgrade is different for each hero."
+  stats:
+    - {benefit: all_stats, unit: flat, amount: bonus_all_stats}
+    - {benefit: health, unit: flat, amount: bonus_health}
+    - {benefit: mana, unit: flat, amount: bonus_mana}
+  abilities:
+    Ability Upgrade:
+      unpriced:
+        - {why: "A new or a stronger ability, different for each hero."}

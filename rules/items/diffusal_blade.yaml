@@ -1,0 +1,21 @@
+item_diffusal_blade:
+  checked_by: agent
+  stats:
+    - {benefit: agility, unit: flat, amount: bonus_agility}
+    - {benefit: intellect, unit: flat, amount: bonus_intellect}
+  abilities:
+    Manabreak:
+      use: manabreak
+    Inhibit:
+      effects:
+        - benefit: move_speed
+          unit: pct
+          amount: (100 + 100 / purge_rate) / 2
+          to: enemy
+          when: {cast: AbilityCooldown, lasts: purge_slow_duration}
+          text: "Slows one enemy, the slow fades in {purge_rate} equal steps. A slow is priced as the same speed for us."
+          times: [cast_on_target]
+          note: "Wiki: the slow starts at 100% and falls in equal steps."
+      skip:
+        - {keys: [purge_root_duration], reason: other, note: "The game has no root here. The key is a leftover."}
+        - {keys: [AbilityManaCost], reason: resource}

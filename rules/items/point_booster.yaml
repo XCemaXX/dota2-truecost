@@ -1,0 +1,5 @@
+item_point_booster:
+  checked_by: agent
+  stats:
+    - {benefit: mana, unit: flat, amount: bonus_mana}
+    - {benefit: health, unit: flat, amount: bonus_health}

@@ -1,0 +1,24 @@
+item_arcane_boots:
+  checked_by: agent
+  text: "Replenish is priced as mana regeneration of allies, for the share of the casts that players make."
+  stats:
+    - {benefit: move_speed, unit: flat, amount: bonus_movement}
+    - {benefit: mana_regen, unit: flat, amount: mana_regen}
+    - {benefit: mana, unit: flat, amount: bonus_mana}
+  abilities:
+    Basilius Aura:
+      effects:
+        - {benefit: mana_regen, unit: flat, amount: aura_mana_regen, to: allies, when: always, times: [aura_avg_targets], text: "Allies near restore mana all the time."}
+      skip:
+        - {keys: [aura_radius], reason: area, covered_by: aura_avg_targets}
+    Replenish:
+      effects:
+        - benefit: mana_regen
+          unit: flat
+          amount: replenish_amount
+          to: allies
+          when: {cast: AbilityCooldown}
+          times: [cast_often, aura_avg_targets]
+          text: "Mana for allies, spread over the cooldown and priced as regeneration."
+      skip:
+        - {keys: [replenish_radius], reason: area, covered_by: aura_avg_targets}

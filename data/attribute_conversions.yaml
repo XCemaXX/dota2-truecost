@@ -1,0 +1,33 @@
+# What one attribute point gives. The functions live in the game binaries, not in the shipped files.
+#
+# Sources:
+#   herodata     - dota2.com/datafeed/herodata minus the base values in heroes_<patch>.json,
+#                  solved on 5 heroes of all 4 types; repeated in tests/test_heroes.py.
+#                  For 7.41e: solved on 2 heroes, research/04_game_files.md
+#   localization - resource/localization/dota_english.txt of the mirror; values there are rounded
+#   patch notes  - 7.42
+#   wiki         - liquipedia_parsed/items_liquipedia.json, "additional_info" of Eye of Skadi
+#
+# `since`: the patch that set the value. `checked`: the last patch the value was checked on.
+# The first row is the oldest one that we need, a patch before it has no value.
+
+health_per_str:
+  - { since: 7.33, value: 22, source: "herodata", checked: 7.41e }
+  - { since: 7.42, value: 20, source: "herodata, localization, patch notes", checked: 7.42a }
+health_regen_per_str:
+  - { since: 7.20, value: 0.1, source: "herodata, localization", checked: 7.42a }
+armor_per_agi:  # localization shows 0.16
+  - { since: 7.27, value: 1/6, source: "herodata", checked: 7.42a }
+attack_speed_per_agi:
+  - { since: 7.21, value: 1, source: "localization, wiki", checked: 7.42a }
+mana_per_int:
+  - { since: 7.07, value: 12, source: "herodata, localization", checked: 7.42a }
+mana_regen_per_int:
+  - { since: 7.20, value: 0.05, source: "herodata, localization", checked: 7.42a }
+magic_resistance_pct_per_int:  # herodata returns the base resistance without the INT part
+  - { since: 7.33, value: 0.1, source: "research/04_game_files.md", checked: 7.41e }
+  - { since: 7.42, value: 0.125, source: "localization, patch notes, wiki", checked: 7.42a }
+damage_per_primary_attribute:
+  - { since: 7.00, value: 1, source: "herodata", checked: 7.42a }
+damage_per_attribute_universal:  # per point of each of the three attributes; herodata does not add it
+  - { since: 7.38, value: 0.45, source: "localization, wiki", checked: 7.42a }

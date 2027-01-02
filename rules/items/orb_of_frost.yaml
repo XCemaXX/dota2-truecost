@@ -1,0 +1,13 @@
+item_orb_of_frost:
+  checked_by: agent
+  text: "The slow differs for melee and ranged targets, the model takes the mean."
+  abilities:
+    Frost:
+      to: enemy
+      when: always
+      times: [attack_uptime]
+      effects:
+        - {benefit: move_speed, unit: pct, amount: -slow_melee * melee_share + -slow_ranged * ranged_share, text: "Attacks slow the target. A slow is priced as the same speed for us.", note: "The two keys are for a melee and a ranged target. The model takes the share of such heroes."}
+        - {benefit: heal_reduction, unit: pct, amount: heal_reduction, text: "Attacked enemies restore less health."}
+      skip:
+        - {keys: [duration], reason: timing, note: "Each attack renews it."}

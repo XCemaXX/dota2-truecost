@@ -1,0 +1,34 @@
+item_harpoon:
+  checked_by: agent
+  stats:
+    - {benefit: attack_damage, unit: flat, amount: bonus_damage}
+    - {benefit: strength, unit: flat, amount: bonus_strength}
+    - {benefit: agility, unit: flat, amount: bonus_agility}
+    - {benefit: mana_regen, unit: flat, amount: bonus_mana_regen}
+    - {benefit: intellect, unit: flat, amount: bonus_intellect, until: 7.41e}
+  abilities:
+    Echo Strike:
+      effects:
+        - {benefit: attack_speed, unit: flat, amount: {melee: 100 * expected_attack_time, ranged: null}, to: self, when: {cast: passive_cooldown}, text: "A second attack follows at once. Priced as the attack speed that gives one more attack per cooldown.", note: "Starts by itself, so it is always in time. Valve: only melee attacks strike twice, and the slow comes with them."}
+        - {benefit: move_speed, unit: pct, amount: {melee: movement_slow, ranged: null}, to: enemy, when: {cast: passive_cooldown, lasts: slow_duration}, times: [attack_uptime], text: "Slows the target. A slow is priced as the same speed for us."}
+    Draw Forth:
+      effects:
+        - benefit: displacement
+          unit: flat
+          amount:
+            melee: cast_range_enemy
+            ranged: cast_range_enemy * pull_distance_pct / 100 + cast_range_enemy * pull_distance_pct / 100
+          to: self
+          when: once
+          text: "Pulls the owner and the target to each other. Priced by the distance."
+          note: "How much the distance shrinks: a melee owner and the target meet, for a ranged owner each moves a part. An upper bound: the cast is from the maximum distance. The price holds the cooldown of a jump item."
+      skip:
+        - {keys: [AbilityCooldown], reason: cooldown, note: "The price of displacement holds the cooldown of its anchor."}
+        - {keys: [push_length], reason: other, note: "Nothing in the game uses it here."}
+        - {keys: [min_distance, max_distance], reason: area}
+        - {keys: [pull_duration, projectile_speed], reason: timing}
+        - {keys: [AbilityManaCost], reason: resource}
+    Reach:
+      since: 7.42a
+      unpriced:
+        - {keys: [base_attack_range_melee], why: "No basic item sells attack range, so it has no price."}

@@ -1,0 +1,102 @@
+# Our guesses. Numbers of heroes are in hero_numbers.yaml. mid sets the number of the site.
+# kind: fact, measured, judgement. low, high: the edges for a whisker; range: why these edges.
+
+aura_avg_targets:
+  {low: 1, mid: 1.5, high: 2.5, kind: judgement,
+   name: "Avg Aura Targets", why: "Average number of heroes that an aura or an area effect reaches.",
+   range: "Low: one hero. High: half of a team of five."}
+# How much of its cooldowns an item is used: uses / (time / cooldown). The time is the one when the item matters:
+# all the match for speed and mana, only team fights for the rest. Exactly one of them stands on every cast of a player,
+# none on what starts by itself. From research/queries/item_usage.py, professional matches of 7.42 (fights) and 7.41.
+cast_often:
+  {low: 0.4, mid: 0.5, high: 0.6, kind: measured,
+   name: "Cast Often", why: "Share of the whole match. Speed, jumps and mana: players use them all the match, also Drum of Endurance.",
+   range: "Edges of the group: Shadow Blade 0.41, Phase Boots 0.60."}
+cast_in_fight:
+  {low: 0.3, mid: 0.5, high: 1, kind: judgement,
+   name: "Cast in Fights", why: "Share of the team fights, 0.50 in matches without Black King Bar. Buffs, heals and area effects for a team fight.",
+   range: "Where a fight begins is not clear, it moves the share up to three times. Low: the whole match. High: only the seconds of the deaths, at most every cooldown."}
+cast_on_target:
+  {low: 0.15, mid: 0.4, high: 1, kind: judgement,
+   name: "Cast on a Target", why: "Share of the team fights, 0.39 in matches. Kept for one target or for a bad moment: disables, single nukes, saves, Satanic and Blade Mail.",
+   range: "As for a cast in fights. Low: the whole match. High: only the seconds of the deaths, at most every cooldown."}
+cast_when_ready:
+  {low: 0.35, mid: 1, high: 1.2, kind: judgement,
+   name: "Cast When Ready", why: "Spell immunity is used as soon as the cooldown ends. In the team fights of matches it is 1.21 for Black King Bar: the cooldown is longer than a fight and runs between fights.",
+   range: "Low: the share of the whole match. High: the share of the team fights, 2940 owners."}
+# 1 / 1.5
+illusion_survival:
+  {low: 0.4, mid: 0.6666666667, high: 0.9, kind: judgement,
+   name: "Illusion Survival", why: "Illusions take more damage and die before their time ends. This share of their damage stays.",
+   range: "Low: the enemy has area damage. High: the enemy does not hit them."}
+channel_discount:
+  {low: 0.3, mid: 0.5, high: 0.8, kind: judgement,
+   name: "Channel Discount", why: "A long channel is interrupted or dodged.",
+   range: "Low: the enemy sees the channel and moves or stops it. High: an ally holds the enemy."}
+toggle_uptime:
+  {low: 0.3, mid: 0.5, high: 0.7, kind: judgement,
+   name: "Toggle Uptime", why: "Share of the time a toggle with a health drain is on.",
+   range: "Low: on only in fights. High: on also for the farm between them."}
+charge_availability:
+  {low: 0.05, mid: 0.1, high: 0.17, kind: measured,
+   name: "Charge Availability", why: "Uses of an item with soul charges by the uses that its cooldown allows: 0.06 to 0.10 in 851 matches of 7.42.",
+   range: "p10 and p90 of the owners of Essence Distiller and Spirit Vessel."}
+full_charge_time:
+  {low: 227, mid: 240, high: 480, kind: measured,
+   name: "Full Charge Time", why: "Seconds between two uses: 227 for Magic Stick, 240 for Magic Wand, 33072 owners in matches of 7.42 and 7.41 together. The model takes every use as a full one.",
+   range: "Low: Magic Stick. High: every use has half of the charges."}
+heal_use_share:
+  {low: 0.3, mid: 0.4, high: 0.5, kind: judgement,
+   name: "Heal Use Share", why: "Part of the charges that heal an ally. The other charges harm an enemy, never both.",
+   range: "In matches a third of the charges of Urn of Shadows goes to allies, under a half of Essence Distiller."}
+armor_damage_factor:
+  {mid: 0.06, kind: fact,
+   name: "Armor Factor", why: "Game constant: effective health that one armor adds."}
+
+# attack_speed of a hero / 100 / attack_time, mean of all heroes, level 17 without items.
+# p10 and p90 of heroes are 0.78 and 1.09. They are no edges here: a spread of heroes is not an unknown number.
+attacks_per_second:
+  {low: 0.81, mid: 0.92, high: 1.15, kind: measured,
+   name: "Attacks per Second", why: "Mean of all heroes at level 17 without items. One number for every item: it is 0.81 at level 9 and 1.01 at level 24.",
+   range: "Low: level 9. High: level 17 with 40 attack speed from items."}
+
+# mean move_speed of all heroes + 45 of Boots of Speed
+expected_move_speed:
+  {low: 300, mid: 345, high: 390, kind: measured,
+   name: "Expected Move Speed", why: "Mean base speed of all heroes plus Boots of Speed.",
+   range: "Low: no boots. High: Boots of Travel."}
+expected_slow:
+  {low: 15, mid: 30, high: 50, kind: judgement,
+   name: "Expected Slow", why: "Percent of speed that an enemy slow takes: the median slow of the items. Spells of heroes are not counted.",
+   range: "About the quartiles of the slows of all items."}
+slowed_share:
+  {low: 0.15, mid: 0.3, high: 0.5, kind: judgement,
+   name: "Slowed Share", why: "Share of the time in a fight when the owner is slowed.",
+   range: "In a fight of 15 s: about 2, 5 and 8 seconds under a slow."}
+attack_uptime:
+  {low: 0.25, mid: 0.4, high: 1, kind: judgement,
+   name: "Attack Uptime", why: "Share of a fight when the owner attacks a hero: 0.26 for Skull Basher and 0.51 for Abyssal Blade in matches of 7.42, from the hits on heroes. On every state of an enemy that hits hold: a stun, a slow, less healing. Not on damage of hits: attack damage works only on hits too, it is in its price.",
+   range: "Low: Skull Basher. High: a state that lasts from one attack to the next all the fight."}
+missing_hp_share:
+  {low: 0.15, mid: 0.3, high: 0.5, kind: judgement,
+   name: "Missing HP Share", why: "Part of the maximum health that the owner usually lacks. A guess.",
+   range: "Low: mostly full. High: always in a fight."}
+# A full disable is added up from what the enemy does not do, see enemy_damage and full_disable in prices.yaml.
+enemy_spell_damage:
+  {low: 26, mid: 51, high: 77, kind: judgement,
+   name: "Enemy Spell Damage", why: "Spell damage per second of the cooldown of an average hero at level 15, from the hero files (research/queries/hero_spell_damage.py). One number for every item, as attacks_per_second: it is 24 at level 8 and 54 at level 21. Many spells are read by hand.",
+   range: "Half and one and a half: areas that the target leaves, against damage in percents that is not counted."}
+enemy_attacks_share:
+  {low: 0.3, mid: 0.35, high: 0.44, kind: measured,
+   name: "Enemy Attacks Share", why: "Attacks in the damage of attacks and spells to heroes, 851 matches of 7.42, every hero alike (research/queries/damage_split.py).",
+   range: "Low: all players alike. High: hits made stronger by an ability count as attacks."}
+enemy_disabled_share:
+  {low: 0.06, mid: 0.12, high: 0.18, kind: judgement,
+   name: "Enemy Disables", why: "Seconds of a disable by the cooldown over the spells of an average hero, from the hero files. A disabled enemy does not disable us.",
+   range: "Half and one and a half: the hero does not hit, or hits several heroes."}
+spell_immunity_weight:
+  {low: 0.7, mid: 1.0, high: 1.5, kind: judgement, name: "Spell Immunity Weight", why: "Compared with a second of a full disable.",
+   range: "Low: the enemies have few disables. High: it stops the disables of several enemies at once."}
+reflection_share:
+  {low: 0.3, mid: 0.5, high: 0.8, kind: judgement, name: "Reflection Share", why: "Damage comes back only when enemies attack the owner.",
+   range: "Low: enemies choose another target. High: the owner stands in front."}

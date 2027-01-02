@@ -1,0 +1,6 @@
+item_kaya:
+  checked_by: agent
+  stats:
+    - {benefit: intellect, unit: flat, amount: bonus_intellect}
+    - {benefit: spell_amp, unit: pct, amount: spell_amp}
+    - {benefit: mana_regen_amp, unit: pct, amount: mana_regen_multiplier}

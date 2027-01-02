@@ -1,0 +1,6 @@
+item_shawl:
+  checked_by: agent
+  stats:
+    - {benefit: magic_resistance, unit: pct, amount: bonus_magical_armor}
+  skip:
+    - {keys: [tooltip_resist], reason: visual}

@@ -1,0 +1,19 @@
+item_black_king_bar:
+  checked_by: agent
+  text: "Spell immunity is priced as the disables that it stops. Magic resistance counts only for the same time."
+  stats:
+    - {benefit: strength, unit: flat, amount: bonus_strength}
+    - {benefit: attack_damage, unit: flat, amount: bonus_damage}
+  abilities:
+    Avatar:
+      to: self
+      effects:
+        - {benefit: spell_immunity, unit: s, amount: duration - 1, when: {cast: AbilityCooldown}, times: [cast_when_ready], text: "No debuffs from enemy spells, {duration} s at the first use, a second less at the next two."}
+        - {benefit: magic_resistance, unit: pct, amount: spell_reduce, when: {cast: AbilityCooldown, lasts: duration - 1}, times: [cast_when_ready], text: "Less magic damage for the same time."}
+      unpriced:
+        - {why: "Also removes weak debuffs. The model has no price for a dispel."}
+        - {why: "Also stops pure damage. No basic item sells it, so it has no price."}
+      skip:
+        - {keys: [max_level], reason: not_counted, note: "The duration drops by a second at the second and at the third use. The model takes that of the second use, in matches the mean is 7.7 s."}
+        - {keys: [model_scale], reason: visual}
+        - {keys: [AbilityManaCost], reason: resource}

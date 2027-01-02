@@ -40,9 +40,6 @@ a:hover { text-decoration: underline; }
     padding: 12px 20px; border-radius: 8px;
     border-left: 4px solid #5dade2;
 }
-.stat-card.overvalued { border-left-color: #27a95d; }
-.stat-card.undervalued { border-left-color: #e74c3c; }
-.stat-card.fair { border-left-color: #86cef3; }
 .stat-value { font-size: 22px; font-weight: bold; }
 .stat-label { font-size: 11px; color: #aaa; text-transform: uppercase; }
 
@@ -75,269 +72,285 @@ tr:hover { background: rgba(93, 173, 226, 0.1); }
     th, td { padding: 8px; font-size: 0.9em; }
 }
 
-.controls {
-    display: flex; gap: 15px; align-items: center; flex-wrap: wrap;
-    margin-bottom: 20px;
+/* The place of a picture keeps its size when there is no file. */
+.picture { display: inline-block; flex: none; width: 44px; height: 32px; }
+/* Compact overrides for data pages (denser layout) */
+h1 { margin-bottom: 5px; }
+.nav { margin-bottom: 10px; }
+.stats-row { gap: 10px; margin-bottom: 10px; }
+.stat-card { padding: 6px 14px; border-radius: 6px; border-left-width: 3px; }
+[hidden] { display: none !important; }
+.about { max-width: 900px; font-size: 0.9em; line-height: 1.5; color: #c4c4c4; margin: 10px 0; }
+.about li { margin-left: 18px; }
+.warning { color: #f4d03f; }
+.controls { display: flex; gap: 10px 18px; flex-wrap: wrap; font-size: 0.9em; color: #aaa; }
+.controls select, .controls input {
+    background: #2d3436; color: #eee; border: 1px solid #555; border-radius: 4px; padding: 6px 8px; font: inherit;
 }
-.controls select {
-    background: rgba(45, 52, 54, 0.8); color: #5dade2; border: 1px solid #555;
-    padding: 8px 12px; border-radius: 5px; font-size: 1em; cursor: pointer;
+h2 { font-size: 1.05em; color: #f4d03f; margin: 18px 0 6px; }
+td:not(:first-child), th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+tr.item { cursor: pointer; }
+tr.item.plain { cursor: default; }
+tr.more td { text-align: left; background: rgba(0, 0, 0, 0.3); font-size: 0.9em; color: #c4c4c4; line-height: 1.5; }
+tr.more p { max-width: 900px; overflow-wrap: anywhere; }
+.big { font-weight: bold; }
+td { white-space: nowrap; }
+td:first-child { white-space: normal; }
+.named { display: flex; align-items: center; gap: 10px; }
+.muted { color: #999; }
+.badge { font-size: 0.7em; padding: 1px 6px; border-radius: 3px; background: rgba(244, 208, 63, 0.18); color: #f4d03f; }
+@media (max-width: 768px) {
+    body { padding: 10px; }
+    th:first-child, td:first-child { position: sticky; left: 0; background: #1f2137; max-width: 130px; }
+    .named { flex-direction: column; align-items: flex-start; gap: 3px; }
+    tr.more td { position: static; max-width: none; background: #14152a; }
+    tr.more p { max-width: calc(100vw - 40px); }
 }
-.controls select:hover { background: rgba(93, 173, 226, 0.2); }
-.controls button {
-    background: #5dade2; color: #1a1a2e; border: none;
-    padding: 8px 20px; border-radius: 5px; cursor: pointer;
-    font-size: 1em; font-weight: bold;
-}
-.controls button:hover { background: #3498db; }
-.controls label { color: #aaa; }
-#message { color: #f4d03f; margin: 20px 0; }
-.help-icon {
-    display: inline-block; width: 14px; height: 14px; line-height: 14px;
-    text-align: center; border-radius: 50%; background: #5dade2; color: #1a1a2e;
-    font-size: 10px; font-weight: bold; cursor: help; margin-left: 4px;
-}
-th .sort-mode { font-size: 0.75em; color: #aaa; font-weight: normal; margin-left: 4px; }
 </style>
 </head>
 <body>
 <div class="container">
-    <h1>Patch Comparison</h1>
-    <p class="subtitle">Compare effective costs between patches</p>
-    <div class="nav">
-        <a href="index.html">Chart</a>
-        <a href="comparison.html" class="active">Comparison</a>
-    </div>
-
-    <div id="content"></div>
+<h1>What moved between patches</h1>
+<div class="nav"><a href="index.html">Chart</a> <a href="comparison.html" class="active">Comparison</a></div>
+<div class="controls">
+<label>Old <select autocomplete="off" id="old"></select></label>
+<label>New <select autocomplete="off" id="new"></select></label>
+<label>Find <input autocomplete="off" id="search" type="search" placeholder="Item name"></label>
 </div>
-
+<div id="results"></div>
 <script src="patches.js"></script>
+</div>
 <script>
-function init() {
-    var el = document.getElementById('content');
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const results = $("results");
+  const escape = (text) =>
+    String(text).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const percent = (x) => x.toFixed(1) + "%";
+  const points = (x) =>
+    Math.abs(x) < 0.05
+      ? '<span class="muted">0</span>'
+      : (x > 0 ? "+" : "&minus;") + Math.abs(x).toFixed(1);
+  const price = (a, b) => (a === b ? a : `${a} &rarr; ${b}`);
 
-    if (typeof PATCHES_LIST === 'undefined' || PATCHES_LIST.length < 2) {
-        el.innerHTML = '<p id="message">Comparison requires at least 2 published patches.</p>';
-        return;
-    }
+  // An item that left the game can have no file: the empty place keeps its size.
+  const picture = (id) =>
+    `<img class="picture" src="images/items/${id.replace("item_", "")}.png" width="44" height="32" alt=""
+      loading="lazy" onerror="this.removeAttribute('src')">`;
 
-    var optionsA = '', optionsB = '';
-    for (var i = PATCHES_LIST.length - 1; i >= 0; i--) {
-        var selA = (i === PATCHES_LIST.length - 2) ? ' selected' : '';
-        var selB = (i === PATCHES_LIST.length - 1) ? ' selected' : '';
-        optionsA += '<option value="' + PATCHES_LIST[i] + '"' + selA + '>Patch ' + PATCHES_LIST[i] + '</option>';
-        optionsB += '<option value="' + PATCHES_LIST[i] + '"' + selB + '>Patch ' + PATCHES_LIST[i] + '</option>';
-    }
+  const NAME = {
+    key: "name",
+    title: "Item",
+    show: (r) =>
+      `<div class="named">${picture(r.id)}<span><strong>${escape(r.name)}</strong>` +
+      (r.part_without_price ? ' <span class="badge">part without a price</span>' : "") +
+      "</span></div>",
+  };
+  const PRICE = { key: "cost_after", title: "Price, g", show: (r) => price(r.cost_before, r.cost_after) };
+  const values = (old, now, tip) => [
+    { key: "before", title: old, tip, show: (r) => percent(r.before) },
+    { key: "after", title: now, tip, show: (r) => percent(r.after) },
+  ];
+  const shift = (key, title, big = false) => ({ key, title, big, show: (r) => points(r[key]) });
 
-    el.innerHTML =
-        '<div class="controls">' +
-        '<label>Old:</label><select id="patchA">' + optionsA + '</select>' +
-        '<label>New:</label><select id="patchB">' + optionsB + '</select>' +
-        '<button onclick="compare()">Compare</button>' +
-        '</div>' +
-        '<div id="results"></div>';
+  let shown = null; // columns, rows, sort, intro, tail
+  let open = new Set(); // ids of the rows that show their causes
+  let request = 0;
 
-    compare();
-}
-
-function loadPatchData(version) {
-    return new Promise(function(resolve, reject) {
-        var oldScript = document.getElementById('patchDataScript');
-        if (oldScript) oldScript.remove();
-
-        var script = document.createElement('script');
-        script.id = 'patchDataScript';
-        script.src = 'patch_' + version + '/data.js';
-        script.onload = function() {
-            resolve(structuredClone(window.PATCH_DATA));
-        };
-        script.onerror = function() {
-            reject(new Error('Failed to load patch ' + version));
-        };
-        document.head.appendChild(script);
+  function load(src, name) {
+    return new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = src;
+      script.onload = () => (script.remove(), resolve(window[name]));
+      script.onerror = () => (script.remove(), reject(new Error("Cannot load " + src)));
+      document.head.append(script);
     });
-}
+  }
 
-async function compare() {
-    var patchA = document.getElementById('patchA').value;
-    var patchB = document.getElementById('patchB').value;
-    var results = document.getElementById('results');
+  const list = (items, show = (i) => escape(i.name)) => items.map(show).join(", ") || "none";
+  const block = (title, text) => `<h2>${title}</h2><p>${text}</p>`;
 
-    if (patchA === patchB) {
-        results.innerHTML = '<p id="message">Select two different patches to compare.</p>';
-        return;
-    }
-
-    results.innerHTML = '<p id="message">Loading...</p>';
-
-    try {
-        var dataA = await loadPatchData(patchA);
-        var dataB = await loadPatchData(patchB);
-    } catch (e) {
-        results.innerHTML = '<p id="message">Error: ' + e.message + '</p>';
-        return;
-    }
-
-    var mapA = {};
-    dataA.items.forEach(function(item) { mapA[item.id] = item; });
-    var mapB = {};
-    dataB.items.forEach(function(item) { mapB[item.id] = item; });
-
-    var allIds = new Set([...Object.keys(mapA), ...Object.keys(mapB)]);
-
-    var rows = [];
-    allIds.forEach(function(id) {
-        var a = mapA[id];
-        var b = mapB[id];
-        var row = { id: id };
-
-        if (a && b) {
-            row.name = b.name;
-            row.effOld = a.effective_cost;
-            row.effNew = b.effective_cost;
-            row.realOld = a.real_cost;
-            row.realNew = b.real_cost;
-            // Efficiency ratio per patch: how "overvalued" the item is vs its gold cost.
-            // Metric: (ratioB / ratioA - 1) * 100  (relative change of the ratio from A to B)
-            var ratioA = a.real_cost ? a.effective_cost / a.real_cost : null;
-            var ratioB = b.real_cost ? b.effective_cost / b.real_cost : null;
-            row.ratioOld = ratioA;
-            row.ratioNew = ratioB;
-            row.changePct = (ratioA && ratioB) ? ((ratioB / ratioA) - 1) * 100 : null;
-            row.status = 'both';
-        } else if (b) {
-            row.name = b.name;
-            row.effNew = b.effective_cost;
-            row.realNew = b.real_cost;
-            row.ratioNew = b.real_cost ? b.effective_cost / b.real_cost : null;
-            row.changePct = null;
-            row.status = 'new';
-        } else {
-            row.name = a.name;
-            row.effOld = a.effective_cost;
-            row.realOld = a.real_cost;
-            row.ratioOld = a.real_cost ? a.effective_cost / a.real_cost : null;
-            row.changePct = null;
-            row.status = 'removed';
-        }
-
-        rows.push(row);
-    });
-
-    window._rows = rows;
-    window._patchA = patchA;
-    window._patchB = patchB;
-    // Sort state: key in name|changePct|effOld|effNew|realOld|realNew; mode in asc|desc|abs
-    window._sort = { key: 'changePct', mode: 'abs' };
-
-    renderResults();
-}
-
-function sortRows(rows, state) {
-    var key = state.key, mode = state.mode;
-    var nullsLast = function(v) { return v == null; };
-    var compare = function(a, b) {
-        var va = a[key], vb = b[key];
-        if (nullsLast(va) && nullsLast(vb)) return 0;
-        if (nullsLast(va)) return 1;
-        if (nullsLast(vb)) return -1;
-        if (mode === 'abs') return Math.abs(vb) - Math.abs(va);
-        if (typeof va === 'string') {
-            return mode === 'asc' ? va.localeCompare(vb) : vb.localeCompare(va);
-        }
-        return mode === 'asc' ? va - vb : vb - va;
+  // One model for both patches, every shift with its causes.
+  async function report(patch) {
+    const d = await load(`patch_${patch}/changes.js`, "PATCH_CHANGES");
+    return {
+      columns: [
+        NAME,
+        shift("by_valve", "Valve, total", true),
+        shift("by_item", "Valve: this item"),
+        shift("by_price", "Valve: prices of stats"),
+        PRICE,
+        ...values(d.previous, d.current, `Value / price, the model of ${d.current}`),
+        shift("melee", "Valve, melee"),
+        shift("ranged", "Valve, ranged"),
+        shift("by_model", "Our model"),
+      ],
+      rows: d.items,
+      causes: true,
+      sort: { key: "by_valve", mode: "size" },
+      intro: `<p>Value of an item as a percent of its price. The model of ${d.current} counts both
+        patches, so the shifts of Valve and ours stand apart. Shifts are in percent points.</p><ul>
+        <li><b>Valve: this item</b>: Valve changed the item or its price.</li>
+        <li><b>Valve: prices of stats</b>: Valve changed an item that sets the price of a stat, or what
+        an attribute gives.</li>
+        <li><b>Our model</b>: we count in another way than the published page of ${d.previous}. Not a part
+        of the total of Valve.</li></ul>
+        <p>The order of the steps is our choice: another order splits the same shift in another way.
+        Tap an item for the causes.</p>`,
+      tail:
+        block(`New in ${d.current}`, list(d.new, (i) => `${escape(i.name)} ${percent(i.percent)}`)) +
+        block("Gone from the shop", list(d.gone)) +
+        (d.incomparable.length
+          ? block("Cannot be compared", list(d.incomparable, (i) => escape(`${i.name}: ${i.why}`)))
+          : "") +
+        block(`Not moved: ${d.not_moved.length} items`, list(d.not_moved)),
     };
-    return rows.slice().sort(compare);
-}
+  }
 
-function onHeaderClick(key) {
-    var s = window._sort;
-    if (key === 'changePct') {
-        // Cycle: abs -> desc -> asc -> abs
-        if (s.key !== key) { s.key = key; s.mode = 'abs'; }
-        else if (s.mode === 'abs') s.mode = 'desc';
-        else if (s.mode === 'desc') s.mode = 'asc';
-        else s.mode = 'abs';
-    } else {
-        if (s.key !== key) { s.key = key; s.mode = 'asc'; }
-        else s.mode = (s.mode === 'asc') ? 'desc' : 'asc';
-    }
-    renderResults();
-}
+  // Published pages: each with the model of its time.
+  async function published(old, now) {
+    const a = await load(`patch_${old}/data.js`, "PATCH_DATA");
+    const b = await load(`patch_${now}/data.js`, "PATCH_DATA");
+    const before = new Map(a.items.map((i) => [i.id, i]));
+    const after = new Set(b.items.map((i) => i.id));
+    const value = (i) => (i.effective_cost / i.real_cost) * 100;
+    const rows = b.items
+      .filter((i) => before.has(i.id))
+      .map((i) => {
+        const was = before.get(i.id);
+        return {
+          id: i.id,
+          name: i.name,
+          part_without_price: i.part_without_price || was.part_without_price,
+          cost_before: was.real_cost,
+          cost_after: i.real_cost,
+          before: value(was),
+          after: value(i),
+          shift: value(i) - value(was),
+        };
+      });
+    return {
+      columns: [NAME, shift("shift", "Shift", true), PRICE, ...values(old, now, "Value / price")],
+      rows,
+      causes: false,
+      sort: { key: "shift", mode: "size" },
+      intro: `<p class="warning">These are the numbers of the published pages. The models could differ,
+        so a shift can be ours and not an edit of Valve.</p>
+        <p>Value of an item as a percent of its price. Shifts are in percent points.</p>`,
+      tail:
+        block(`Only on the page of ${now}`, list(b.items.filter((i) => !before.has(i.id)))) +
+        block(`Only on the page of ${old}`, list(a.items.filter((i) => !after.has(i.id)))) +
+        '<p class="muted">An item can leave the page and stay in the game: the model does not price it now.</p>',
+    };
+  }
 
-function renderResults() {
-    var results = document.getElementById('results');
-    var rows = window._rows;
-    var patchA = window._patchA, patchB = window._patchB;
-    var sorted = sortRows(rows, window._sort);
-
-    var formulaTip = 'Change % = (ratio_new / ratio_old − 1) × 100, where ratio = effective_cost / real_cost.\n'
-        + 'Shows how the over/undervaluation of the item shifted between patches.\n'
-        + 'Positive = item became relatively more overvalued in the new patch.';
-
-    var cols = [
-        { key: 'name',     label: 'Item' },
-        { key: 'changePct',label: 'Change %', tip: formulaTip },
-        { key: 'effOld',   label: 'Eff. Cost (' + patchA + ')' },
-        { key: 'effNew',   label: 'Eff. Cost (' + patchB + ')' },
-        { key: 'realOld',  label: 'Real Cost (' + patchA + ')' },
-        { key: 'realNew',  label: 'Real Cost (' + patchB + ')' }
+  function causes(row) {
+    const parts = [
+      ["This item", row.why_item],
+      ["Prices of stats", row.why_price],
+      ["Our model", row.why_model],
     ];
+    return parts
+      .filter(([, reasons]) => reasons.length)
+      .map(([title, reasons]) => `<p><b>${title}:</b> ${reasons.map(escape).join("; ")}</p>`)
+      .join("");
+  }
 
-    var html = '<div class="table-container"><table><thead><tr>';
-    cols.forEach(function(c) {
-        var cls = '';
-        var modeLabel = '';
-        if (window._sort.key === c.key) {
-            if (window._sort.mode === 'asc') cls = 'sorted-asc';
-            else if (window._sort.mode === 'desc') cls = 'sorted-desc';
-            else if (window._sort.mode === 'abs') modeLabel = '<span class="sort-mode">(|Δ|)</span>';
-        }
-        var tip = c.tip ? ' <span class="help-icon" title="' + c.tip.replace(/"/g, '&quot;') + '">?</span>' : '';
-        html += '<th class="' + cls + '" onclick="onHeaderClick(\'' + c.key + '\')">' + c.label + modeLabel + tip + '</th>';
-    });
-    html += '</tr></thead><tbody>';
+  function draw() {
+    const { columns, rows, sort, intro, tail } = shown;
+    const by = (a, b) =>
+      sort.key === "name" ? a.name.localeCompare(b.name) : a[sort.key] - b[sort.key];
+    const order = {
+      size: (a, b) => Math.abs(b[sort.key]) - Math.abs(a[sort.key]),
+      down: (a, b) => by(b, a),
+      up: by,
+    }[sort.mode];
+    const text = $("search").value.trim().toLowerCase();
+    const visible = rows.filter((r) => r.name.toLowerCase().includes(text)).sort(order);
+    const mark = { size: " (size)", down: " \u25BC", up: " \u25B2" }[sort.mode];
+    const head = columns
+      .map((c) => {
+        const title = c.title + (c.key === sort.key ? mark : "");
+        return `<th data-key="${c.key}" title="${c.tip || ""}">${title}</th>`;
+      })
+      .join("");
+    const body = visible
+      .map((r) => {
+        const cells = columns.map((c) => `<td${c.big ? ' class="big"' : ""}>${c.show(r)}</td>`).join("");
+        return shown.causes
+          ? `<tr class="item" tabindex="0" data-id="${r.id}">${cells}</tr>
+             <tr class="more"${open.has(r.id) ? "" : " hidden"}><td colspan="${columns.length}">${causes(r)}</td></tr>`
+          : `<tr class="item plain">${cells}</tr>`;
+      })
+      .join("");
+    results.innerHTML = `<div class="about">${intro}</div>
+      <div class="table-container"><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>
+      ${visible.length ? "" : "<p>No item found among those that moved.</p>"}
+      <div class="about">${tail}</div>`;
+  }
 
-    sorted.forEach(function(row) {
-        var changeStr, changeClass;
-        if (row.status === 'new') {
-            changeStr = 'NEW'; changeClass = 'text-blue';
-        } else if (row.status === 'removed') {
-            changeStr = 'REMOVED'; changeClass = 'text-muted';
-        } else if (row.changePct == null) {
-            changeStr = '-'; changeClass = 'text-muted';
-        } else {
-            changeStr = (row.changePct >= 0 ? '+' : '') + row.changePct.toFixed(1) + '%';
-            changeClass = row.changePct > 0 ? 'text-green' : (row.changePct < 0 ? 'text-red' : '');
-        }
+  async function compare() {
+    const mine = ++request;
+    const old = $("old").value;
+    const now = $("new").value;
+    try {
+      const next = await (PATCHES_REPORTS[now] === old ? report(now) : published(old, now));
+      if (mine !== request) return; // the reader has picked another pair
+      shown = next;
+      open = new Set();
+      draw();
+    } catch (error) {
+      if (mine === request) results.innerHTML = `<p class="about warning">${escape(error.message)}</p>`;
+    }
+  }
 
-        html += '<tr>';
-        html += '<td>' + row.name + '</td>';
-        html += '<td class="' + changeClass + '">' + changeStr + '</td>';
-        html += '<td>' + (row.effOld != null ? row.effOld.toFixed(1) : '-') + '</td>';
-        html += '<td>' + (row.effNew != null ? row.effNew.toFixed(1) : '-') + '</td>';
-        html += '<td>' + (row.realOld != null ? row.realOld : '-') + '</td>';
-        html += '<td>' + (row.realNew != null ? row.realNew : '-') + '</td>';
-        html += '</tr>';
-    });
-    html += '</tbody></table></div>';
+  function fill(select, patches, chosen) {
+    select.innerHTML = patches
+      .map((p) => `<option${p === chosen ? " selected" : ""}>${p}</option>`)
+      .join("");
+  }
 
-    var changed = rows.filter(function(r) { return r.status === 'both' && r.changePct != null && Math.abs(r.changePct) > 0.05; }).length;
-    var added = rows.filter(function(r) { return r.status === 'new'; }).length;
-    var removed = rows.filter(function(r) { return r.status === 'removed'; }).length;
+  function pickNew() {
+    const older = PATCHES_LIST.slice(0, PATCHES_LIST.indexOf($("new").value));
+    const kept = older.includes($("old").value) ? $("old").value : older.at(-1);
+    fill($("old"), older.reverse(), kept);
+    compare();
+  }
 
-    var summary = '<div class="stats-row">';
-    summary += '<div class="stat-card"><div class="stat-value">' + rows.length + '</div><div class="stat-label">Total Items</div></div>';
-    summary += '<div class="stat-card"><div class="stat-value">' + changed + '</div><div class="stat-label">Changed</div></div>';
-    if (added > 0) summary += '<div class="stat-card"><div class="stat-value">' + added + '</div><div class="stat-label">New</div></div>';
-    if (removed > 0) summary += '<div class="stat-card"><div class="stat-value">' + removed + '</div><div class="stat-label">Removed</div></div>';
-    summary += '</div>';
+  function toggle(row) {
+    const id = row.dataset.id;
+    open.has(id) ? open.delete(id) : open.add(id);
+    row.nextElementSibling.hidden = !open.has(id);
+  }
 
-    results.innerHTML = summary + html;
-}
+  results.addEventListener("click", (event) => {
+    const head = event.target.closest("th");
+    const row = event.target.closest("tr.item:not(.plain)");
+    if (head) {
+      const key = head.dataset.key;
+      const modes = { name: ["up", "down"], cost_after: ["down", "up"], before: ["down", "up"], after: ["down", "up"] };
+      const cycle = modes[key] || ["size", "down", "up"];
+      const next = shown.sort.key === key ? cycle.indexOf(shown.sort.mode) + 1 : 0;
+      shown.sort = { key, mode: cycle[next % cycle.length] };
+      draw();
+    } else if (row) {
+      toggle(row);
+    }
+  });
+  results.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && event.target.matches("tr.item")) toggle(event.target);
+  });
+  $("search").addEventListener("input", () => shown && draw());
+  $("new").addEventListener("change", pickNew);
+  $("old").addEventListener("change", compare);
 
-init();
+  if (PATCHES_LIST.length < 2) {
+    results.innerHTML = '<p class="about">A comparison needs two published patches.</p>';
+  } else {
+    fill($("new"), PATCHES_LIST.slice(1).reverse(), PATCHES_LATEST);
+    pickNew();
+  }
+})();
 </script>
 </body>
 </html>

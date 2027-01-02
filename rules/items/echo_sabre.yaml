@@ -1,0 +1,11 @@
+item_echo_sabre:
+  checked_by: agent
+  stats:
+    - {benefit: attack_damage, unit: flat, amount: bonus_damage}
+    - {benefit: strength, unit: flat, amount: bonus_strength}
+    - {benefit: mana_regen, unit: flat, amount: bonus_mana_regen}
+  abilities:
+    Echo Strike:
+      effects:
+        - {benefit: attack_speed, unit: flat, amount: {melee: 100 * expected_attack_time, ranged: null}, to: self, when: {cast: AbilityCooldown}, text: "A second attack follows at once. Priced as the attack speed that gives one more attack per cooldown.", note: "Starts by itself, so it is always in time. Valve: only melee attacks strike twice, and the slow comes with them."}
+        - {benefit: move_speed, unit: pct, amount: {melee: movement_slow, ranged: null}, to: enemy, when: {cast: AbilityCooldown, lasts: slow_duration}, times: [attack_uptime], text: "Slows the target. A slow is priced as the same speed for us."}

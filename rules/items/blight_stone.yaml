@@ -1,0 +1,8 @@
+item_blight_stone:
+  checked_by: agent
+  abilities:
+    Corruption:
+      effects:
+        - {benefit: armor_reduction, unit: flat, amount: -corruption_armor, to: enemy, when: always, text: "Attacked enemies lose armor."}
+      skip:
+        - {keys: [corruption_duration], reason: timing, note: "Each attack renews it."}

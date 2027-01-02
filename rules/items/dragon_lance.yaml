@@ -1,0 +1,10 @@
+item_dragon_lance:
+  checked_by: agent
+  text: "The attack range has no price."
+  stats:
+    - {benefit: agility, unit: flat, amount: bonus_agility}
+    - {benefit: strength, unit: flat, amount: bonus_strength}
+  abilities:
+    Dragon's Reach:
+      unpriced:
+        - {keys: [base_attack_range, base_attack_range_melee], why: "No basic item sells attack range, so it has no price."}

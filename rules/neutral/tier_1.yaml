@@ -1,0 +1,121 @@
+item_chipped_vest:
+  checked_by: agent
+  abilities:
+    Chipper:
+      effects:
+        - {benefit: attack_damage, unit: flat, amount: damage_return_hero, to: self, when: always, times: [reflection_share], text: "An attacker gets flat damage back. Priced as attack damage of the owner, as for Blade Mail."}
+      skip:
+        - {keys: [damage_return_creep], reason: creeps}
+
+item_ash_legion_shield:
+  checked_by: agent
+  abilities:
+    Shield Wall:
+      when: {cast: AbilityCooldown, lasts: duration}
+      times: [cast_in_fight]
+      effects:
+        - {benefit: physical_barrier, unit: flat, amount: block_amount, to: allies, times: [aura_avg_targets], text: "Absorbs physical damage for the owner and allies near, {duration} s after each cast."}
+        - {cost: move_speed, unit: flat, amount: slow, to: self, text: "The owner is slower for the same time."}
+      skip:
+        - {keys: [block_radius], reason: area, covered_by: aura_avg_targets}
+
+item_possessed_mask:
+  checked_by: agent
+  abilities:
+    Lifesteal:
+      effects:
+        - {benefit: heal, unit: flat, amount: lifesteal * attacks_per_second, to: self, when: always, times: [attack_uptime], text: "Every attack heals {lifesteal} health. Priced as regeneration while the owner attacks."}
+
+item_dormant_curio:
+  checked_by: agent
+  abilities:
+    Hidden Potential:
+      unpriced:
+        - {keys: [item_potency], why: "Makes the next artifacts stronger. The value depends on them."}
+
+item_red_ledger:
+  checked_by: agent
+  abilities:
+    Most Wanted:
+      unpriced:
+        - {keys: [base_gold, gold_per_level_difference, assist_gold_pct, AbilityCooldown], why: "Gold for kills of the heroes on the list. The model does not know how often the owner kills them."}
+      skip:
+        - {keys: [min_hit_list_size], reason: other, note: "Length of the list."}
+
+item_weighted_dice:
+  checked_by: agent
+  text: "The best of {roll_count} rolls of the base damage, and a higher maximum."
+  assumptions:
+    # (damage_max - damage_min) / 6: the mean of the best of two rolls is 2/3 of the spread instead of 1/2.
+    second_roll_gain: {low: 0.67, mid: 1.08, high: 1.67, kind: measured, name: "Gain of the second roll", why: "A sixth of the spread of the base damage of a hero, mean of all heroes.", range: "p10 and p90 of the heroes."}
+  abilities:
+    Loaded:
+      effects:
+        - {benefit: attack_damage, unit: flat, amount: bonus_max_damage * roll_count / (1 + roll_count) + second_roll_gain, to: self, when: always, text: "How much the mean damage of an attack grows."}
+      unpriced:
+        - {why: "The gold of a last hit is rolled more than once too. The model does not know how many last hits the owner makes."}
+
+item_polliwog_charm:
+  checked_by: agent
+  abilities:
+    Ribbit:
+      effects:
+        - {benefit: health_regen, unit: flat, amount: regen_boost, to: ally, when: {cast: AbilityCooldown, lasts: duration}, times: [cast_in_fight], text: "One ally restores health faster for {duration} s."}
+      unpriced:
+        - {keys: [water_movespeed], why: "Speed only in the river. The model does not know how long the ally stands there."}
+
+item_seeds_of_serenity:
+  checked_by: agent
+  abilities:
+    Verdurous Dale:
+      effects:
+        - {benefit: health_regen, unit: flat, amount: aura_health_regen + aura_health_regen_pct / 100 * expected_hp_regen, to: allies, when: {cast: AbilityCooldown, lasts: duration}, times: [cast_in_fight, aura_avg_targets], text: "Allies in the area restore health for {duration} s, more with the regeneration of the owner."}
+      skip:
+        - {keys: [radius], reason: area, covered_by: aura_avg_targets}
+
+item_foragers_kit:
+  checked_by: agent
+  abilities:
+    Forage:
+      unpriced:
+        - {keys: [gold_amount, max_trees, tree_creation_interval, AbilityCooldown], why: "A tree gives gold or something to eat, at random. The model does not know the chances and how often the owner stops for it."}
+      skip:
+        - {keys: [radius, tree_radius], reason: area}
+        - {keys: [old_destroy_radius], reason: area}
+        - {keys: [AbilityChannelTime], reason: timing, note: "The owner stands at a tree for this time. The ability has no price."}
+
+item_kobold_cup:
+  checked_by: agent
+  abilities:
+    One for the Road:
+      effects:
+        - {benefit: move_speed, unit: pct, amount: movespeed_pct, to: allies, when: {cast: AbilityCooldown, lasts: buff_duration}, times: [cast_often, aura_avg_targets], text: "The owner and allies near move faster for {buff_duration} s."}
+      skip:
+        - {keys: [buff_radius], reason: area, covered_by: aura_avg_targets}
+        - {keys: [AbilityManaCost], reason: resource}
+
+item_stonefeather_satchel:
+  checked_by: agent
+  text: "Feathers give speed, rocks give armor, never both."
+  assumptions:
+    feathers_share: {low: 0.3, mid: 0.5, high: 0.7, kind: judgement, name: "Time with Feathers", why: "Speed on the way, armor in a fight.", range: "Low: mostly rocks. High: mostly feathers."}
+  abilities:
+    Transmogrify:
+      to: self
+      effects:
+        - {benefit: move_speed, unit: flat, amount: feather_movespeed, when: {toggle: feathers_share}, text: "Speed while the feathers are in."}
+        - {benefit: armor, unit: flat, amount: rocks_armor, when: {toggle: 1 - feathers_share}, text: "Armor while the rocks are in."}
+      unpriced:
+        - {keys: [knockback_resistance], why: "Forced movement is longer with feathers and shorter with rocks. No basic item sells it, so it has no price."}
+      skip:
+        - {keys: [AbilityCooldown], reason: cooldown, note: "It delays a switch, it does not limit a mode."}
+
+item_pogo_stick:
+  checked_by: agent
+  abilities:
+    Vault:
+      effects:
+        - {benefit: displacement, unit: flat, amount: leap_distance, to: self, when: once, text: "Throws the hero forward. Priced by the distance.", note: "The price comes from a jump item, its cooldown is already in the price, and that it does not work after damage too."}
+      skip:
+        - {keys: [AbilityCooldown], reason: cooldown, note: "The price of displacement holds the cooldown of its anchor."}
+        - {keys: [leap_speed, leap_acceleration], reason: timing}

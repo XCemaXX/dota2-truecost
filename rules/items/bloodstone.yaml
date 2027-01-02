@@ -1,0 +1,17 @@
+item_bloodstone:
+  checked_by: agent
+  text: "Spell Weakness Aura weakens every enemy near."
+  stats:
+    - {benefit: health, unit: flat, amount: bonus_health}
+    - {benefit: mana, unit: flat, amount: bonus_mana}
+    - {benefit: intellect, unit: flat, amount: bonus_intellect}
+    - {benefit: spell_lifesteal, unit: pct, amount: spell_lifesteal}
+  abilities:
+    Spell Weakness Aura:
+      effects:
+        - {benefit: spell_amp, unit: pct, amount: aura_spell_vulnerability, to: enemies, when: always, times: [aura_avg_targets], text: "Enemies near take more spell damage. Priced as the same spell amplification for us."}
+      skip:
+        - {keys: [aura_radius], reason: area, covered_by: aura_avg_targets}
+    Bloodpact:
+      effects:
+        - {benefit: spell_lifesteal, unit: pct, amount: spell_lifesteal_while_active - spell_lifesteal, to: self, when: {cast: AbilityCooldown, lasts: buff_duration}, times: [cast_on_target], text: "More spell lifesteal for {buff_duration} s after each cast.", note: "Wiki: the total rises to spell_lifesteal_while_active. The same record as Unholy Rage of Satanic."}

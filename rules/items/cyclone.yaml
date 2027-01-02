@@ -1,0 +1,9 @@
+item_cyclone:
+  checked_by: agent
+  stats:
+    - {benefit: intellect, unit: flat, amount: bonus_intellect}
+    - {benefit: mana_regen, unit: flat, amount: bonus_mana_regen}
+    - {benefit: move_speed, unit: flat, amount: bonus_movement_speed}
+  abilities:
+    Cyclone:
+      use: cyclone

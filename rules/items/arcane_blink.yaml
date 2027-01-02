@@ -1,0 +1,26 @@
+item_arcane_blink:
+  checked_by: agent
+  text: "The jump costs by its distance, as Blink Dagger. That it is ready sooner has no price."
+  stats:
+    - {benefit: intellect, unit: flat, amount: bonus_intellect}
+  abilities:
+    Arcane Blink:
+      effects:
+        - {benefit: displacement, unit: flat, amount: blink_range, to: self, when: once, text: "Teleports the hero.", note: "The price of displacement holds the cooldown of Blink Dagger. This blink is ready sooner, the model ignores it."}
+        - benefit: heal
+          unit: flat
+          amount: heal_amount
+          to: self
+          when: {cast: AbilityCooldown}
+          times: [cast_often]
+          text: "Restores health of the owner, spread over the cooldown and priced as regeneration."
+        - benefit: mana_regen
+          unit: flat
+          amount: mana_amount
+          to: self
+          when: {cast: AbilityCooldown}
+          times: [cast_often]
+          text: "Restores mana of the owner, spread over the cooldown and priced as regeneration."
+      skip:
+        - {keys: [blink_damage_cooldown], reason: not_counted, note: "Damage from a hero blocks the blink for this time."}
+        - {keys: [blink_range_clamp], reason: area}

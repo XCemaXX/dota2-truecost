@@ -1,0 +1,20 @@
+to: self
+effects:
+  - benefit: ghost_form
+    unit: flat
+    amount: 1
+    when: {cast: AbilityCooldown, lasts: duration}
+    times: [cast_on_target]
+    text: "Attacks and physical damage do not hurt the owner for {duration} s. Priced as full evasion for this time."
+  - cost: disarm
+    unit: s
+    amount: duration
+    when: {cast: AbilityCooldown}
+    times: [cast_on_target]
+    text: "The owner cannot attack in this form."
+  - cost: magic_resistance
+    unit: pct
+    amount: -extra_spell_damage_percent
+    when: {cast: AbilityCooldown, lasts: duration}
+    times: [cast_on_target]
+    text: "The owner takes more magic damage in this form."

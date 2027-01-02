@@ -1,0 +1,126 @@
+item_psychic_headband:
+  checked_by: agent
+  abilities:
+    Psychic Push:
+      effects:
+        - {benefit: displacement, unit: flat, amount: push_length, to: enemy, when: once, text: "Pushes a hero away. Priced by the distance, as for Force Staff.", note: "The price comes from a jump item, its cooldown is already in the price."}
+      skip:
+        - {keys: [AbilityCooldown], reason: cooldown, note: "The price of displacement holds the cooldown of its anchor."}
+        - {keys: [push_duration], reason: timing}
+
+item_safety_bubble:
+  checked_by: agent
+  abilities:
+    Bubbled Up:
+      effects:
+        - {benefit: barrier, unit: flat, amount: shield, to: self, when: always, text: "Absorbs any damage of enemies. Priced as the same health.", note: "It comes back after {restore_time} s without damage, so it is there at the start of every fight."}
+      skip:
+        - {keys: [restore_time], reason: timing}
+
+item_metamorphic_mandible:
+  checked_by: agent
+  abilities:
+    Pupate:
+      to: self
+      when: {cast: AbilityCooldown, lasts: duration}
+      times: [cast_in_fight]
+      effects:
+        - {benefit: magic_resistance, unit: pct, amount: bonus_magic_resistance, text: "Less magic damage for {duration} s."}
+        - {benefit: move_speed, unit: pct, amount: bonus_movespeed, text: "Faster movement for the same time."}
+        - {cost: armor, unit: flat, amount: armor_decrease / 100 * expected_armor, text: "The owner loses a share of its armor for the same time."}
+      skip:
+        - {keys: [size_decrease], reason: visual}
+
+item_jidi_pollen_bag:
+  checked_by: agent
+  abilities:
+    Pollinate:
+      to: enemies
+      times: [cast_in_fight, aura_avg_targets]
+      effects:
+        - {benefit: spell_damage, unit: flat, amount: hp_damage / 100 * expected_enemy_hp, when: {cast: AbilityCooldown}, text: "Damage from the maximum health of each enemy near, spread over the cooldown.", note: "The damage cannot kill. Nothing reduces it."}
+        - {benefit: heal_reduction, unit: pct, amount: health_regen_loss, when: {cast: AbilityCooldown, lasts: debuff_duration}, text: "Enemies near restore less health for {debuff_duration} s."}
+      skip:
+        - {keys: [debuff_radius], reason: area, covered_by: aura_avg_targets}
+        - {keys: [damage_interval], reason: timing}
+
+item_brick:
+  checked_by: agent
+  abilities:
+    Brick:
+      effects:
+        - {benefit: spell_damage, unit: flat, amount: damage, to: enemy, when: {cast: AbilityCooldown}, times: [cast_on_target], text: "Damage to one enemy, spread over the cooldown."}
+      unpriced:
+        - {keys: [barrier_damage], why: "Destroys a barrier of the target. The model does not know how often an enemy has one."}
+      skip:
+        - {keys: [projectile_speed], reason: timing}
+
+item_crippling_crossbow:
+  checked_by: agent
+  assumptions:
+    mean_of_fading_slow: {mid: 0.5, kind: fact, name: "Mean of the slow", why: "The slow falls evenly to nothing, so its mean is a half."}
+  abilities:
+    Hobble:
+      to: enemy
+      when: {cast: AbilityCooldown, lasts: duration}
+      times: [cast_on_target]
+      effects:
+        - {benefit: spell_damage, unit: flat, amount: damage, when: {cast: AbilityCooldown}, text: "Damage of the shot, spread over the cooldown."}
+        - {benefit: move_speed, unit: pct, amount: slow_pct, times: [mean_of_fading_slow], text: "Slows one enemy for {duration} s, the slow fades. A slow is priced as the same speed for us."}
+        - {benefit: heal_reduction, unit: pct, amount: heal_reduce, text: "The enemy restores less health for the same time."}
+      skip:
+        - {keys: [projectile_speed], reason: timing}
+        - {keys: [AbilityManaCost], reason: resource}
+
+item_imp_claw:
+  checked_by: agent
+  abilities:
+    Critical Strike:
+      effects:
+        - {benefit: spell_damage, unit: flat, amount: (crit_multiplier - 100) / 100 * expected_attack_damage, to: enemy, when: {cast: AbilityCooldown}, text: "Extra damage of one attack, spread over the cooldown.", note: "Starts by itself. Damage per second costs the same from an attack and from a spell."}
+
+item_gunpowder_gauntlets:
+  checked_by: agent
+  abilities:
+    Beat the Crowd:
+      to: enemy
+      when: {cast: AbilityCooldown}
+      effects:
+        - {benefit: spell_damage, unit: flat, amount: bonus_damage, text: "Extra magic damage of one attack, spread over the cooldown.", note: "Starts by itself."}
+        - {benefit: spell_damage, unit: flat, amount: splash_pct / 100 * (expected_attack_damage + bonus_damage) * (aura_avg_targets - 1), text: "The same attack also hits other enemies near.", note: "The main target is already counted, so the group is one less."}
+      skip:
+        - {keys: [splash_radius], reason: area}
+
+item_defiant_shell:
+  checked_by: agent
+  abilities:
+    Reciprocity:
+      effects:
+        - {benefit: spell_damage, unit: flat, amount: counter_damage / 100 * expected_attack_damage, to: enemy, when: {cast: AbilityCooldown}, times: [reflection_share], text: "An attacked owner strikes back. Priced as damage spread over the cooldown.", note: "Starts by itself, only under attack. Damage per second costs the same from an attack and from a spell."}
+
+item_partisans_brand:
+  checked_by: agent
+  abilities:
+    Brand:
+      effects:
+        - {benefit: spell_amp, unit: pct, amount: bonus_damage_pct, to: self, when: always, text: "More spell damage to heroes and their creeps. Priced as spell amplification."}
+
+item_spellslinger:
+  checked_by: agent
+  abilities:
+    Salvo:
+      effects:
+        - {benefit: manacost_reduction, unit: pct, amount: mana_pct, to: self, when: always, text: "A part of the mana of each spell comes back. Priced as cheaper spells."}
+      skip:
+        - {keys: [duration, restore_tickrate], reason: timing}
+
+item_mana_draught:
+  checked_by: agent
+  abilities:
+    Bottoms Up:
+      effects:
+        - {benefit: mana_regen, unit: flat, amount: mana_restore + mana_restore_pct / 100 * expected_mana_pool, to: self, when: {cast: AbilityCooldown}, times: [cast_often], text: "Mana for the owner or an ally, spread over the cooldown and priced as regeneration. An attack of a hero stops it, the model ignores this."}
+      unpriced:
+        - {keys: [water_acceleration], why: "Ready sooner in the river. The model does not know how long the owner stands there."}
+      skip:
+        - {keys: [heal_duration], reason: timing}

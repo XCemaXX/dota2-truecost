@@ -1,0 +1,6 @@
+to: enemy
+when: always
+effects:
+  - {benefit: mana_burn, unit: flat, amount: feedback_mana_burn, text: "Every attack burns mana. One point costs as one point of attack damage."}
+skip:
+  - {keys: [damage_per_burn], reason: not_counted, note: "Damage per point of burnt mana. The price of mana burn takes it as 1."}

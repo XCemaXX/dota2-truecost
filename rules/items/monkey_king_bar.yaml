@@ -1,0 +1,16 @@
+item_monkey_king_bar:
+  checked_by: agent
+  stats:
+    - {benefit: attack_damage, unit: flat, amount: bonus_damage}
+    - {benefit: attack_speed, unit: flat, amount: bonus_attack_speed}
+  abilities:
+    Pierce:
+      effects:
+        - {benefit: attack_damage, unit: flat, amount: bonus_chance_damage, to: self, when: {attack: bonus_chance}, text: "An attack can deal extra damage.", note: "Wiki: the damage is magical. The model prices plain attack damage."}
+      unpriced:
+        - {why: "The same attack cannot miss. The model does not know the evasion of enemies."}
+        - {keys: [bonus_chance_damage_illu], why: "Illusions of the owner deal it too. The model does not know how many illusions a hero has.", since: 7.42a}
+    Reach:
+      until: 7.41e
+      unpriced:
+        - {keys: [melee_attack_range], why: "No basic item sells attack range, so it has no price."}

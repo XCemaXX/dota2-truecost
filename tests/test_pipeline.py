@@ -1,445 +1,235 @@
-"""
-Integration tests for the complete pipeline.
-"""
+"""Records of effective_costs.json that the page generators read."""
 
+import json
+import re
 from pathlib import Path
 
 import pytest
 
+from facts.window import read_patches
+from output.common import position
+from output.details import HERO_TYPES, badges, details
 
-class TestPipelineOutputs:
-    """Tests for pipeline output files."""
-
-    def test_items_parsed_exists(self, project_root: Path):
-        """Test that items_parsed.json exists."""
-        path = project_root / "output" / "items_parsed.json"
-        assert path.exists(), "items_parsed.json not found"
-
-    def test_calculated_axioms_exists(self, project_root: Path):
-        """Test that calculated_axioms.json exists."""
-        path = project_root / "output" / "calculated_axioms.json"
-        assert path.exists(), "calculated_axioms.json not found"
-
-    def test_effective_costs_exists(self, project_root: Path):
-        """Test that effective_costs.json exists."""
-        path = project_root / "output" / "effective_costs.json"
-        assert path.exists(), "effective_costs.json not found"
-
-    def test_html_outputs_exist(self, project_root: Path):
-        """Test that HTML outputs exist."""
-        for filename in ["axioms_table.html", "items_table.html", "interactive_chart.html"]:
-            path = project_root / "output" / filename
-            assert path.exists(), f"{filename} not found"
-
-
-class TestDataConsistency:
-    """Tests for data consistency across pipeline outputs."""
-
-    def test_items_count_consistency(self, items_parsed: dict, effective_costs: list):
-        """Test that items count is consistent."""
-        # effective_costs should have items from items_parsed (minus excluded)
-        assert len(effective_costs) <= len(items_parsed)
-        assert len(effective_costs) >= len(items_parsed) - 50  # Allow for exclusions
-
-    def test_axioms_count_consistency(self, rules, calculated_axioms: dict):
-        """Test axioms count matches between rules and output."""
-        assert len(calculated_axioms["axioms"]) == len(rules.axioms)
-
-    def test_all_items_have_cost(self, effective_costs: list):
-        """Test all items have real_cost and effective_cost."""
-        for item in effective_costs:
-            assert "real_cost" in item, f"Item {item.get('id')} missing real_cost"
-            assert "effective_cost" in item, f"Item {item.get('id')} missing effective_cost"
-
-
-class TestEfficiencyDistribution:
-    """Tests for efficiency distribution (sanity checks)."""
-
-    def test_average_efficiency_reasonable(self, effective_costs: list):
-        """Test that average efficiency is in reasonable range."""
-        efficiencies = [
-            item["efficiency_pct"]
-            for item in effective_costs
-            if item.get("efficiency_pct") and item["efficiency_pct"] > 0
-        ]
-
-        if efficiencies:
-            avg = sum(efficiencies) / len(efficiencies)
-            # Average should be roughly around 100% (80-150%)
-            assert 80 <= avg <= 150, f"Average efficiency {avg}% out of expected range"
-
-    def test_no_extreme_outliers(self, effective_costs: list):
-        """Test that there aren't too many extreme outliers."""
-        efficiencies = [
-            item["efficiency_pct"]
-            for item in effective_costs
-            if item.get("efficiency_pct") and item["efficiency_pct"] > 0
-        ]
-
-        if efficiencies:
-            extreme = [e for e in efficiencies if e > 500 or e < 10]
-            # Allow up to 10% extreme outliers
-            assert (
-                len(extreme) / len(efficiencies) < 0.1
-            ), f"Too many extreme outliers: {len(extreme)}/{len(efficiencies)}"
-
-
-class TestStatBreakdown:
-    """Tests for stat breakdown in effective costs."""
-
-    def test_items_have_stat_breakdown(self, effective_costs: list):
-        """Test that items have stat_breakdown field."""
-        for item in effective_costs[:10]:  # Check first 10 items
-            assert "stat_breakdown" in item, f"Item {item.get('id')} missing stat_breakdown"
-
-    def test_stat_breakdown_sums_correctly(self, effective_costs: list):
-        """Test that stat breakdown sums to effective cost."""
-        for item in effective_costs[:20]:  # Check first 20 items
-            if item.get("stat_breakdown"):
-                breakdown_total = sum(stat.get("total_value", 0) for stat in item["stat_breakdown"])
-                # Allow for rounding differences
-                effective = item.get("effective_cost", 0)
-                diff = abs(breakdown_total - effective)
-                assert (
-                    diff < 1.0
-                ), f"Item {item.get('id')}: breakdown {breakdown_total} != effective {effective}"
-
-
-class TestStatGroups:
-    """Tests for stat_groups feature in effective costs."""
-
-    def test_all_items_have_stat_groups(self, effective_costs: list):
-        """Test that every item has a stat_groups field that is a list."""
-        for item in effective_costs:
-            item_id = item.get("id")
-            assert "stat_groups" in item, f"Item {item_id} missing stat_groups field"
-            assert isinstance(
-                item["stat_groups"], list
-            ), f"Item {item_id} stat_groups is not a list"
-            # Note: stat_groups can be empty for items with no stats (e.g. item_magic_stick)
-
-    def test_stat_groups_have_required_fields(self, effective_costs: list):
-        """Test that each group has required fields with valid values."""
-        valid_group_types = {"passive", "active", "aura", "ignored", "risk"}
-
-        for item in effective_costs:
-            item_id = item.get("id")
-            for idx, group in enumerate(item.get("stat_groups", [])):
-                # Check required fields exist
-                assert "group_name" in group, f"Item {item_id} group {idx} missing group_name"
-                assert "group_type" in group, f"Item {item_id} group {idx} missing group_type"
-                assert "total_value" in group, f"Item {item_id} group {idx} missing total_value"
-                assert "stats" in group, f"Item {item_id} group {idx} missing stats"
-
-                # Check group_type is valid
-                group_type = group["group_type"]
-                assert (
-                    group_type in valid_group_types
-                ), f"Item {item_id} group {idx} has invalid group_type '{group_type}'"
-
-                # Check stats is a list
-                assert isinstance(
-                    group["stats"], list
-                ), f"Item {item_id} group {idx} stats is not a list"
-
-    def test_stat_groups_total_matches_effective_cost(self, effective_costs: list):
-        """Test that sum of all group total_value fields matches effective_cost."""
-        for item in effective_costs:
-            item_id = item.get("id")
-            groups_total = sum(group.get("total_value", 0) for group in item.get("stat_groups", []))
-            effective = item.get("effective_cost", 0)
-            diff = abs(groups_total - effective)
-            assert (
-                diff < 1.0
-            ), f"Item {item_id}: groups total {groups_total} != effective cost {effective}"
-
-    def test_stat_breakdown_still_exists(self, effective_costs: list):
-        """Test backward compatibility: every item should still have stat_breakdown."""
-        for item in effective_costs:
-            item_id = item.get("id")
-            assert (
-                "stat_breakdown" in item
-            ), f"Item {item_id} missing stat_breakdown (backward compatibility)"
-            assert isinstance(
-                item["stat_breakdown"], list
-            ), f"Item {item_id} stat_breakdown is not a list"
-
-    def test_stat_groups_active_have_cooldown(self, effective_costs: list):
-        """Test that active groups with cooldown field have valid positive values."""
-        for item in effective_costs:
-            item_id = item.get("id")
-            for group in item.get("stat_groups", []):
-                if group.get("group_type") == "active":
-                    # If group has cooldown field, it should be positive
-                    if "cooldown" in group:
-                        cooldown = group["cooldown"]
-                        assert cooldown > 0, (
-                            f"Item {item_id} active group '{group.get('group_name')}' "
-                            f"has non-positive cooldown: {cooldown}"
-                        )
-                    # Note: Some active groups use manual_uptime and won't have cooldown/duration
-
-    def test_specific_item_groups(self, effective_costs: list):
-        """Test specific well-known item (Mask of Madness) has expected groups."""
-        # Find Mask of Madness
-        mom = None
-        for item in effective_costs:
-            if item.get("id") == "item_mask_of_madness":
-                mom = item
-                break
-
-        assert mom is not None, "item_mask_of_madness not found in effective_costs"
-
-        # Get groups by type
-        groups_by_type = {}
-        for group in mom.get("stat_groups", []):
-            group_type = group.get("group_type")
-            if group_type not in groups_by_type:
-                groups_by_type[group_type] = []
-            groups_by_type[group_type].append(group)
-
-        # Should have passive group with Damage and Lifesteal
-        assert "passive" in groups_by_type, "MoM missing passive group"
-        passive_stats = set()
-        for group in groups_by_type["passive"]:
-            for stat in group.get("stats", []):
-                passive_stats.add(stat.get("stat"))
-        assert "bonus_damage" in passive_stats, "MoM passive missing bonus_damage"
-        assert "lifesteal_percent" in passive_stats, "MoM passive missing lifesteal_percent"
-
-        # Should have active group with Attack Speed, Movement Speed, and Armor Reduction (penalty)
-        assert "active" in groups_by_type, "MoM missing active group"
-        active_stats = set()
-        for group in groups_by_type["active"]:
-            for stat in group.get("stats", []):
-                active_stats.add(stat.get("stat"))
-            # Check cooldown/duration exist
-            assert (
-                "cooldown" in group or "duration" in group
-            ), "MoM active group missing cooldown/duration"
-        assert (
-            "berserk_bonus_attack_speed" in active_stats
-        ), "MoM active missing berserk_bonus_attack_speed"
-        assert (
-            "berserk_bonus_movement_speed" in active_stats
-        ), "MoM active missing berserk_bonus_movement_speed"
-        # Armor reduction is now in active group (with negate flag), not ignored
-        assert (
-            "berserk_armor_reduction" in active_stats
-        ), "MoM active missing berserk_armor_reduction (penalty stat)"
-
-    def test_no_duplicate_stats_across_groups(self, effective_costs: list):
-        """Test that no stat appears in multiple groups (except ignored can have any)."""
-        for item in effective_costs:
-            item_id = item.get("id")
-
-            # Collect stats from non-ignored groups
-            non_ignored_stats = []
-            for group in item.get("stat_groups", []):
-                if group.get("group_type") != "ignored":
-                    for stat in group.get("stats", []):
-                        stat_name = stat.get("stat")
-                        non_ignored_stats.append(stat_name)
-
-            # Check for duplicates
-            seen = set()
-            for stat_name in non_ignored_stats:
-                assert (
-                    stat_name not in seen
-                ), f"Item {item_id} has duplicate stat '{stat_name}' in non-ignored groups"
-                seen.add(stat_name)
-
-    def test_mom_armor_penalty_negative(self, effective_costs: list):
-        """Test that MoM's armor reduction (negate stat) has negative total_value."""
-        # Find Mask of Madness
-        mom = None
-        for item in effective_costs:
-            if item.get("id") == "item_mask_of_madness":
-                mom = item
-                break
-
-        assert mom is not None, "item_mask_of_madness not found"
-
-        # Find Berserk active group
-        berserk_group = None
-        for group in mom.get("stat_groups", []):
-            if (
-                group.get("group_type") == "active"
-                and "berserk" in group.get("group_name", "").lower()
-            ):
-                berserk_group = group
-                break
-
-        assert berserk_group is not None, "MoM Berserk group not found"
-
-        # Find armor reduction stat
-        armor_stat = None
-        for stat in berserk_group.get("stats", []):
-            if stat.get("stat") == "berserk_armor_reduction":
-                armor_stat = stat
-                break
-
-        assert armor_stat is not None, "berserk_armor_reduction not found in Berserk group"
-
-        # Should have negative total_value (it's a penalty)
-        total_value = armor_stat.get("total_value", 0)
-        assert total_value < 0, f"MoM armor reduction should be negative, got {total_value}g"
-
-    def test_armlet_drain_penalty_negative(self, effective_costs: list):
-        """Test that Armlet's HP drain (negate stat) has negative total_value."""
-        # Find Armlet
-        armlet = None
-        for item in effective_costs:
-            if item.get("id") == "item_armlet":
-                armlet = item
-                break
-
-        assert armlet is not None, "item_armlet not found"
-
-        # Find Unholy Strength active group
-        unholy_group = None
-        for group in armlet.get("stat_groups", []):
-            if (
-                group.get("group_type") == "active"
-                and "unholy" in group.get("group_name", "").lower()
-            ):
-                unholy_group = group
-                break
-
-        assert unholy_group is not None, "Armlet Unholy Strength group not found"
-
-        # Find health drain stat
-        drain_stat = None
-        for stat in unholy_group.get("stats", []):
-            if stat.get("stat") == "unholy_health_drain_per_second":
-                drain_stat = stat
-                break
-
-        assert (
-            drain_stat is not None
-        ), "unholy_health_drain_per_second not found in Unholy Strength group"
-
-        # Should have negative total_value (it's a penalty)
-        total_value = drain_stat.get("total_value", 0)
-        assert total_value < 0, f"Armlet HP drain should be negative, got {total_value}g"
-
-    def test_ghost_spell_vulnerability(self, effective_costs: list):
-        """Test that Ghost Scepter's spell vulnerability (negate stat) has negative total_value."""
-        # Find Ghost Scepter
-        ghost = None
-        for item in effective_costs:
-            if item.get("id") == "item_ghost":
-                ghost = item
-                break
-
-        assert ghost is not None, "item_ghost not found"
-
-        # Find Ghost Form active group
-        ghost_form = None
-        for group in ghost.get("stat_groups", []):
-            if (
-                group.get("group_type") == "active"
-                and "ghost" in group.get("group_name", "").lower()
-            ):
-                ghost_form = group
-                break
-
-        assert ghost_form is not None, "Ghost Form group not found"
-
-        # Find extra spell damage stat
-        spell_vuln_stat = None
-        for stat in ghost_form.get("stats", []):
-            if "extra_spell_damage" in stat.get("stat", ""):
-                spell_vuln_stat = stat
-                break
-
-        assert (
-            spell_vuln_stat is not None
-        ), "extra_spell_damage_percent not found in Ghost Form group"
-
-        # Should have negative total_value (it's a penalty)
-        total_value = spell_vuln_stat.get("total_value", 0)
-        assert (
-            total_value < 0
-        ), f"Ghost Scepter spell vulnerability should be negative, got {total_value}g"
-
-    def test_penalty_stats_reduce_effective_cost(self, effective_costs: list):
-        """Test that items with penalty stats have lower effective_cost due to penalties."""
-        # Find MoM
-        mom = None
-        for item in effective_costs:
-            if item.get("id") == "item_mask_of_madness":
-                mom = item
-                break
-
-        assert mom is not None, "item_mask_of_madness not found"
-
-        # Get passive and active groups
-        passive_total = 0
-        active_total = 0
-        for group in mom.get("stat_groups", []):
-            if group.get("group_type") == "passive":
-                passive_total += group.get("total_value", 0)
-            elif group.get("group_type") == "active":
-                active_total += group.get("total_value", 0)
-
-        # Active group should be less than it would be without penalty
-        # (we can't know the exact value without penalty, but we can check it's accounted for)
-        # At minimum, check that active_total is less than passive_total (rough heuristic)
-        # Actually, better check: the armor penalty stat should make active_total lower
-        assert active_total != 0, "MoM should have non-zero active group value"
-        # If armor penalty is working, active_total should be somewhat reduced
-        # Just verify the mechanism worked by checking stat_groups structure is correct
-
-    def test_info_stats_in_ability_groups(self, effective_costs: list):
-        """Test that abilities with globally-ignored stats have info entries."""
-        # Find Ethereal Blade - Ether Blast has ALL stats globally ignored
-        eb = None
-        for item in effective_costs:
-            if item.get("id") == "item_ethereal_blade":
-                eb = item
-                break
-
-        assert eb is not None, "item_ethereal_blade not found"
-
-        # Find Ether Blast group
-        ether_blast = None
-        for group in eb.get("stat_groups", []):
-            if "Ether Blast" in group.get("group_name", ""):
-                ether_blast = group
-                break
-
-        assert ether_blast is not None, "Ether Blast group not found in Ethereal Blade"
-
-        # Should have info stats (not empty)
-        info_stats = [s for s in ether_blast.get("stats", []) if s.get("type") == "info"]
-        assert (
-            len(info_stats) > 0
-        ), "Ether Blast should have info entries for globally-ignored stats"
-
-        # All info stats should have total_value = 0
-        for s in info_stats:
-            assert (
-                s["total_value"] == 0
-            ), f"Info stat '{s['stat']}' should have total_value=0, got {s['total_value']}"
-
-        # total_value of the group should be 0 (all stats are info)
-        assert (
-            ether_blast["total_value"] == 0
-        ), f"Ether Blast group should have total_value=0 (all info), got {ether_blast['total_value']}"
-
-    def test_info_stats_dont_affect_cost(self, effective_costs: list):
-        """Test that info stats don't change effective cost calculations."""
-        for item in effective_costs:
-            # Sum only non-info stats
-            priced_total = 0
-            for group in item.get("stat_groups", []):
-                for stat in group.get("stats", []):
-                    if stat.get("type") != "info":
-                        priced_total += stat.get("total_value", 0)
-
-            effective = item.get("effective_cost", 0)
-            diff = abs(priced_total - effective)
-            assert (
-                diff < 1.0
-            ), f"Item {item.get('id')}: priced stats total {priced_total} != effective cost {effective}"
+GROUP_TYPES = {"passive", "active", "aura", "unpriced", "ignored", "risk"}
+
+
+@pytest.fixture(scope="module")
+def items(effective_costs: list) -> dict[str, dict]:
+    return {item["id"]: item for item in effective_costs}
+
+
+def rows(item: dict, *kinds: str) -> list[dict]:
+    groups = [g for g in item["stat_groups"] if not kinds or g["group_type"] in kinds]
+    return [row for group in groups for row in group["stats"]]
+
+
+def gold(item: dict, concept: str, *kinds: str) -> list[float]:
+    return [r["total_value"] for r in rows(item, *kinds) if r.get("concept") == concept]
+
+
+@pytest.mark.parametrize("name", ["axioms_table", "items_table", "interactive_chart"])
+def test_page_exists(project_root: Path, name: str):
+    assert (project_root / "output" / f"{name}.html").exists()
+
+
+def test_most_undervalued_item_is_first(effective_costs: list):
+    shifts = [item["difference_pct"] for item in effective_costs]
+    assert shifts == sorted(shifts, reverse=True)
+
+
+def test_groups_sum_to_the_cost(effective_costs: list):
+    for item in effective_costs:
+        assert {g["group_type"] for g in item["stat_groups"]} <= GROUP_TYPES
+        total = pytest.approx(item["effective_cost"], abs=0.1)
+        assert sum(g["total_value"] for g in item["stat_groups"]) == total, item["id"]
+        assert sum(r["total_value"] for r in item["stat_breakdown"]) == total, item["id"]
+
+
+def test_rows_without_a_price_cost_nothing(effective_costs: list):
+    for item in effective_costs:
+        without = [r for r in rows(item) if r.get("type") == "info"] + rows(item, "ignored")
+        assert all(row["total_value"] == 0 for row in without)
+        assert item["ability_not_evaluated"] == any(r.get("type") == "info" for r in rows(item))
+
+
+def test_no_stat_in_the_groups_of_abilities_twice(effective_costs: list):
+    for item in effective_costs:
+        names = [(r["stat"], r["display_name"]) for r in rows(item, "passive", "active", "aura")]
+        assert len(names) == len(set(names)), item["id"]
+
+
+def test_active_and_passive_groups(items: dict):
+    mask = items["item_mask_of_madness"]
+    assert gold(mask, "lifesteal", "passive") and gold(mask, "attack_damage", "passive")
+    assert gold(mask, "attack_speed", "active") and gold(mask, "move_speed", "active")
+    (berserk,) = [g for g in mask["stat_groups"] if g["group_type"] == "active"]
+    assert berserk["cooldown"] > 0 and berserk["duration"] > 0
+    assert items["item_vladmir"]["stat_groups"][1]["group_type"] == "aura"
+
+
+@pytest.mark.parametrize(
+    "item, concept",
+    [
+        ("item_mask_of_madness", "armor"),
+        ("item_mask_of_madness", "silence"),
+        ("item_armlet", "health_regen"),
+        ("item_ghost", "magic_resistance"),
+        ("item_soul_ring", "heal"),
+    ],
+)
+def test_penalty_is_negative(items: dict, item: str, concept: str):
+    assert min(gold(items[item], concept, "active")) < 0
+
+
+def test_item_that_drops_on_death(items: dict):
+    rapier = items["item_rapier"]
+    assert [r["total_value"] for r in rows(rapier, "risk")] == [-rapier["real_cost"]]
+
+
+def test_text_shows_the_value_of_a_key(effective_costs: list):
+    assert not [i["id"] for i in effective_costs if "{" in i["comment"]]
+
+
+def test_ability_without_a_price_is_listed(items: dict):
+    assert [r for r in rows(items["item_mjollnir"], "unpriced") if r.get("type")]
+
+
+def test_text_of_an_effect_reaches_the_page(items: dict):
+    texts = [r["text"] for r in rows(items["item_magic_stick"]) if r.get("text")]
+    assert any("charge" in text for text in texts)
+    assert not [i for i in items if any("{" in r.get("text", "") for r in rows(items[i]))]
+
+
+def test_stats_only(items: dict):
+    """By hand: Force Staff is 10 intellect and 175 health, its push is not a stat."""
+    staff = items["item_force_staff"]
+    whole, push = staff["effective_cost"], gold(staff, "displacement")
+    assert staff["stats"]["effective_cost"] == pytest.approx(whole - sum(push), abs=0.02)
+    left = staff["real_cost"] - staff["stats"]["effective_cost"]
+    assert staff["stats"]["price_minus_stats"] == pytest.approx(left)
+    # Both are stats of the tooltip that the rule keeps under an ability.
+    for name in ("item_power_treads", "item_octarine_core"):
+        assert items[name]["stats"]["candle"] == items[name]["candle"]
+    assert not items["item_blink"]["stats"]["has_stats"]
+    # The loss on death is not a stat.
+    rapier = items["item_rapier"]
+    assert rapier["stats"]["effective_cost"] == gold(rapier, "attack_damage", "passive")[0]
+
+
+def test_stat_without_a_price_makes_the_stats_incomplete(items: dict):
+    assert items["item_aether_lens"]["stats"]["without_price"] == ["cast_range_bonus"]
+    # Nullify is an ability, so its part without a price does not touch the stats.
+    nullifier = items["item_nullifier"]
+    assert nullifier["ability_not_evaluated"] and not nullifier["stats"]["without_price"]
+
+
+def test_not_checked_item_has_a_mark(items: dict):
+    item = items["item_blink"]
+    assert "not checked" not in badges(item)
+    assert "not checked" in badges({**item, "not_checked": True})
+
+
+@pytest.fixture(scope="module", params=["interactive_chart", "items_table"])
+def page(request: pytest.FixtureRequest, project_root: Path) -> str:
+    return (project_root / "output" / f"{request.param}.html").read_text("utf-8")
+
+
+def test_item_with_a_part_without_a_price_is_not_in_the_ranking(page: str, items: dict):
+    def groups(view: str) -> dict[str, str]:
+        return dict(re.findall(rf'data-id="(\w+)".*?data-{view}-group="(\w+)"', page))
+
+    part = {name for name, item in items.items() if item["ability_not_evaluated"]}
+    assert {n for n, g in groups("all").items() if g == "part"} == part
+    assert {n for n, g in groups("all").items() if g == "ranked"} == set(items) - part
+    stats = groups("stats")
+    assert (stats["item_aether_lens"], stats["item_nullifier"]) == ("part", "ranked")
+    assert (stats["item_blink"], stats["item_tranquil_boots"]) == ("none", "none")
+
+
+def test_page_holds_the_candle_of_both_views(page: str, items: dict):
+    assert "100% is neither the norm nor the goal" in page
+    row = re.search(r'data-id="item_basher"[^>]*>', page)
+    assert row
+    names = {
+        "low": "whisker_low",
+        "bottom": "body_low",
+        "middle": "middle",
+        "top": "body_high",
+        "high": "whisker_high",
+    }
+    basher = items["item_basher"]
+    for view, candle in (("all", basher["candle"]), ("stats", basher["stats"]["candle"])):
+        for name, key in names.items():
+            assert f'data-{view}-{name}="{candle[key]}"' in row[0]
+    for view, types in (("all", basher), ("stats", basher["stats"])):
+        for name in ("strength", "agility", "intellect", "universal"):
+            assert f'data-{view}-{name}="{types["by_hero_type"][name]}"' in row[0]
+
+
+def test_chart_starts_with_the_mean(project_root: Path):
+    chart = (project_root / "output" / "interactive_chart.html").read_text("utf-8")
+    assert re.search(r'id="mode"><option value="(\w+)"', chart)[1] == "middle"  # type: ignore[index]
+
+
+def test_small_candle_of_the_table(project_root: Path, items: dict):
+    table = (project_root / "output" / "items_table.html").read_text("utf-8")
+    row = re.search(r'<tr class="item"[^>]*data-id="item_basher".*?</tr>', table, re.DOTALL)
+    assert row
+    candle = items["item_basher"]["candle"]
+    # The axis ends at 300%.
+    left, right = candle["body_low"] / 3, 100 - candle["body_high"] / 3
+    assert f'class="body" style="left:{left:.2f}%;right:{right:.2f}%"' in row[0]
+    assert f'<td class="price">{items["item_basher"]["real_cost"]} g</td>' in row[0]
+
+
+def test_details_of_an_item(items: dict):
+    html = details(items["item_orchid"])
+    for name, value in items["item_orchid"]["by_hero_type"].items():
+        assert f"<td>{HERO_TYPES[name]}</td><td>{value:.0f}%</td>" in html
+    assert items["item_orchid"]["candle_causes"][0]["name"] in html
+    assert "at which the item is usually bought" in html
+    rare = next(i for i in items.values() if i["hero_level_is_usual"])
+    assert "few purchases" in details(rare)
+    assert "Pushes a hero." in details(items["item_force_staff"])
+    assert "what a buyer pays" in details(items["item_force_staff"])
+    # Six keys with one reason show it once.
+    hammer = details(items["item_mjollnir"])
+    assert hammer.count("Works when enemies hit the shielded hero") == 1
+    # Only stats: there is nothing else to pay for.
+    assert "Price minus stats" not in details(items["item_eagle"])
+
+
+def test_best_heroes_have_a_name(items: dict):
+    """The attack type counts too: Echo Strike and the block of Vanguard are for melee heroes."""
+    expected = {
+        "item_ogre_axe": "strength",
+        "item_echo_sabre": "strength, melee",
+        "item_hurricane_pike": "agility or universal, ranged",
+        "item_kaya": "intelligence, ranged",
+        "item_vanguard": "melee",
+        "item_greater_crit": "various",
+        "item_radiance": "all heroes",
+    }
+    assert {name: items[name]["best_heroes"] for name in expected} == expected
+    # Without Echo Strike the attack type does not matter.
+    assert items["item_echo_sabre"]["stats"]["best_heroes"] == "strength"
+
+
+def test_item_that_sets_a_price(items: dict):
+    assert items["item_broadsword"]["sets_price"] and not items["item_basher"]["sets_price"]
+
+
+def test_site_knows_which_pair_has_a_report(project_root: Path):
+    patches = json.loads((project_root / "docs" / "patches.json").read_text("utf-8"))
+    previous, current = read_patches()
+    assert patches["reports"][current] == previous
+    for patch in patches["reports"]:
+        assert (project_root / "docs" / f"patch_{patch}" / "changes.js").exists()
+
+
+def test_position_of_the_candle():
+    def at(low: float, high: float) -> str:
+        return position({"whisker_low": low, "whisker_high": high})
+
+    assert (at(101, 150), at(90, 110), at(50, 99)) == ("above", "crosses", "below")
+    assert at(100, 100) == "crosses"

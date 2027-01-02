@@ -1,0 +1,4 @@
+item_wind_lace:
+  checked_by: agent
+  stats:
+    - {benefit: move_speed, unit: flat, amount: movement_speed}

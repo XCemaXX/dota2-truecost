@@ -1,0 +1,42 @@
+.legend h2 { font-size: 1.05em; color: #f4d03f; margin-top: 16px; }
+#plot { display: block; width: 100%; height: min(72vh, 720px); background: rgba(0, 0, 0, 0.2); border-radius: 5px; touch-action: manipulation; }
+#plot .grid line { stroke: rgba(255, 255, 255, 0.07); }
+#plot text { font-size: 11px; fill: #aaa; }
+#plot .name { font-size: 10px; fill: #c4c4c4; pointer-events: none; }
+#plot .same { stroke: rgba(255, 255, 255, 0.55); stroke-dasharray: 5 4; }
+.mark .wick { stroke: #9fb3c8; stroke-width: 1.5; }
+.mark .beyond { fill: #9fb3c8; }
+.mark .box { fill: #3f7fae; }
+.mark circle.box { fill: #5b9fd0; }
+.mark.part circle.box { stroke-dasharray: none; stroke-width: 1.5; }
+.mark.picked circle.box { fill: #f4d03f; }
+.mark .mean { stroke: #fff; stroke-width: 2.5; }
+/* A part of the item has no price. */
+.mark.part .box { fill: #1a1a2e; stroke: #5dade2; stroke-dasharray: 2 2; }
+.mark.part .mean { stroke: #b9c4d0; stroke-dasharray: 3 2; }
+.mark.dim { opacity: 0.12; }
+.mark.picked .box { fill: #f4d03f; stroke: none; }
+.mark.picked .wick, .mark.picked .mean { stroke: #f4d03f; }
+.mark.picked .mean { stroke-width: 4; }
+.mark.picked .box + .mean { stroke: #fff; }
+
+#panel {
+    position: fixed; z-index: 10; width: max-content; max-width: 300px; padding: 10px 14px; pointer-events: none;
+    background: #14152a; border: 1px solid #555; border-radius: 8px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5); font-size: 0.9em;
+}
+#panel h3 { color: #f4d03f; font-size: 1.05em; margin-bottom: 4px; }
+#panel h3:first-of-type { display: flex; align-items: center; gap: 10px; }
+#panel p { color: #aaa; font-size: 0.9em; margin-top: 4px; }
+#panel table { width: auto; background: none; }
+#panel td { padding: 2px 14px 2px 0; border: none; }
+#panel .close { display: none; }
+#panel.pinned { width: 440px; max-width: none; max-height: calc(100vh - 20px); overflow-y: auto; overscroll-behavior: contain; pointer-events: auto; }
+#panel.pinned .close {
+    display: block; float: right; background: none; border: none; color: #aaa; font-size: 24px; line-height: 1; cursor: pointer; padding: 0 4px;
+}
+#panel .details { background: none; padding: 0; margin: 0; }
+#panel .details .columns { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 768px) {
+    #plot { height: 54vh; }
+    #panel, #panel.pinned { left: 0; right: 0; bottom: 0; width: auto; max-width: none; max-height: 45vh; border-radius: 8px 8px 0 0; }
+}

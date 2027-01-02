@@ -1,0 +1,5 @@
+item_quarterstaff:
+  checked_by: agent
+  stats:
+    - {benefit: attack_speed, unit: flat, amount: bonus_speed}
+    - {benefit: attack_damage, unit: flat, amount: bonus_damage}

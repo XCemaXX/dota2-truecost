@@ -1,0 +1,20 @@
+item_glimmer_cape:
+  checked_by: agent
+  text: "Invisibility costs as Shadow Amulet. The barrier and the speed last {duration} s after each cast."
+  stats:
+    - {benefit: magic_resistance, unit: pct, amount: bonus_magical_armor}
+  abilities:
+    Glimmer:
+      to: ally
+      effects:
+        - {benefit: invisibility, unit: flat, amount: 1, when: once, text: "Priced as the whole price of Shadow Amulet.", note: "The price of an item holds its cooldown and duration. Here they differ, the model ignores it."}
+        - {benefit: move_speed, unit: flat, amount: active_movement_speed, when: {cast: AbilityCooldown, lasts: duration}, times: [cast_on_target], text: "Faster movement for {duration} s."}
+        - benefit: magic_barrier
+          unit: flat
+          amount: barrier_block
+          when: {cast: AbilityCooldown, lasts: duration}
+          times: [cast_on_target]
+          text: "Absorbs magic damage for {duration} s."
+      skip:
+        - {keys: [initial_fade_delay, secondary_fade_delay], reason: timing}
+        - {keys: [AbilityManaCost], reason: resource}

@@ -1,0 +1,4 @@
+item_broadsword:
+  checked_by: agent
+  stats:
+    - {benefit: attack_damage, unit: flat, amount: bonus_damage}

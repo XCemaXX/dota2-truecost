@@ -1,0 +1,15 @@
+item_satanic:
+  checked_by: agent
+  text: "Unholy Rage is priced as lifesteal for its share of the time."
+  stats:
+    - {benefit: strength, unit: flat, amount: bonus_strength}
+    - {benefit: attack_damage, unit: flat, amount: bonus_damage}
+    - {benefit: lifesteal, unit: pct, amount: lifesteal_percent}
+  abilities:
+    Unholy Rage:
+      effects:
+        - {benefit: lifesteal, unit: pct, amount: unholy_lifesteal_percent, to: self, when: {cast: AbilityCooldown, lasts: unholy_duration}, times: [cast_on_target], text: "More lifesteal for {unholy_duration} s after each cast."}
+      unpriced:
+        - {why: "A basic dispel of the owner. No basic item sells it, so it has no price."}
+      skip:
+        - {keys: [unholy_lifesteal_total_tooltip], reason: visual}

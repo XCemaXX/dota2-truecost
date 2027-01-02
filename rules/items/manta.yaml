@@ -1,0 +1,29 @@
+item_manta:
+  checked_by: agent
+  text: "Illusions are priced as attack damage of the hero. They die sooner than their time ends, so a part of it is lost. The dodge and the dispel have no price."
+  stats:
+    - {benefit: strength, unit: flat, amount: bonus_strength}
+    - {benefit: agility, unit: flat, amount: bonus_agility}
+    - {benefit: intellect, unit: flat, amount: bonus_intellect}
+    - {benefit: attack_speed, unit: flat, amount: bonus_attack_speed}
+    - {benefit: move_speed, unit: pct, amount: bonus_movement_speed}
+  abilities:
+    Mirror Image:
+      effects:
+        - benefit: attack_damage
+          unit: pct
+          amount:
+            melee: (100 + images_do_damage_percent_melee) * images_count
+            ranged: (100 + images_do_damage_percent_ranged) * images_count
+          to: self
+          when: {cast: AbilityCooldown, lasts: illusion_duration}
+          times: [cast_in_fight, illusion_survival]
+          text: "{images_count} illusions attack for {illusion_duration} s. Priced as attack damage of the hero."
+      unpriced:
+        - {keys: [invuln_duration], why: "A basic dispel and a dodge at the cast. No basic item sells them, so they have no price."}
+      skip:
+        - {keys: [images_take_damage_percent], reason: other, covered_by: illusion_survival, note: "Illusions take more damage."}
+        - {keys: [illusion_effectiveness], reason: not_counted, note: "Effects of other items work weaker on the illusions. The model does not count these effects.", since: 7.42a}
+        - {keys: [tooltip_damage_outgoing_melee, tooltip_damage_outgoing_ranged, tooltip_damage_incoming_total_pct], reason: visual}
+        - {keys: [vision_radius], reason: area}
+        - {keys: [AbilityManaCost], reason: resource}

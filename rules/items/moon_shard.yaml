@@ -1,0 +1,11 @@
+item_moon_shard:
+  checked_by: agent
+  stats:
+    - {benefit: attack_speed, unit: flat, amount: bonus_attack_speed}
+  abilities:
+    Shade Sight:
+      unpriced:
+        - {keys: [bonus_night_vision], why: "No basic item sells night vision, so it has no price."}
+    Consume:
+      unpriced:
+        - {keys: [consumed_bonus, consumed_bonus_night_vision], why: "Later the owner can use up the item for a smaller bonus without a slot. A free slot has no price."}

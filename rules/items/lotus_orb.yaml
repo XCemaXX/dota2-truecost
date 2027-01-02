@@ -1,0 +1,14 @@
+item_lotus_orb:
+  checked_by: agent
+  stats:
+    - {benefit: armor, unit: flat, amount: bonus_armor}
+    - {benefit: health_regen, unit: flat, amount: bonus_health_regen}
+    - {benefit: mana_regen, unit: flat, amount: bonus_mana_regen}
+    - {benefit: mana, unit: flat, amount: bonus_mana}
+  abilities:
+    Echo Shell:
+      unpriced:
+        - {keys: [active_duration, AbilityCooldown], why: "Targeted spells on the ally also hit their caster. The model has no price for one reflected spell, as for the block of Linken's Sphere."}
+        - {why: "Also removes weak debuffs. The model has no price for a dispel."}
+      skip:
+        - {keys: [AbilityManaCost], reason: resource}

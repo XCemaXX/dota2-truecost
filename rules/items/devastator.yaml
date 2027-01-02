@@ -1,0 +1,19 @@
+item_devastator:
+  checked_by: agent
+  stats:
+    - {benefit: intellect, unit: flat, amount: bonus_intellect}
+    - {benefit: attack_speed, unit: flat, amount: bonus_attack_speed}
+    - {benefit: armor, unit: flat, amount: bonus_armor}
+    - {benefit: mana_regen, unit: flat, amount: bonus_mana_regen}
+  abilities:
+    Witch Blade:
+      use: witch_blade
+      skip:
+        - {keys: [passive_cooldown], reason: cooldown, note: "The wiki and the model use AbilityCooldown."}
+    Magic Corruption:
+      effects:
+        - {benefit: magic_resistance, unit: pct, amount: active_mres_reduction, to: enemy, when: always, times: [attack_uptime], text: "Attacked enemies lose magic resistance. Priced as the same resistance for us."}
+      skip:
+        - {keys: [reduction_duration], reason: timing, note: "Each attack renews it.", since: 7.42a}
+  skip:
+    - {keys: [building_effectiveness_pct], reason: buildings, since: 7.42a}

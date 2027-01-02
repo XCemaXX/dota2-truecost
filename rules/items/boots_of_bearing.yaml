@@ -1,0 +1,14 @@
+item_boots_of_bearing:
+  checked_by: agent
+  text: "The aura and the active part both count an average group of allies."
+  stats:
+    - {benefit: strength, unit: flat, amount: bonus_str}
+    - {benefit: move_speed, unit: flat, amount: bonus_movement_speed}
+    - {benefit: health_regen, unit: flat, amount: bonus_health_regen}
+  abilities:
+    Swiftness Aura:
+      use: swiftness_aura
+    Endurance:
+      use: endurance
+      unpriced:
+        - {keys: [bonus_ms_duration], why: "Slows do not work on allies for a short time after a cast. No basic item sells it."}

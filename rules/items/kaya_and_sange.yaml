@@ -1,0 +1,10 @@
+item_kaya_and_sange:
+  checked_by: agent
+  stats:
+    - {benefit: strength, unit: flat, amount: bonus_strength}
+    - {benefit: intellect, unit: flat, amount: bonus_intellect}
+    - {benefit: slow_resistance, unit: pct, amount: slow_resistance}
+    - {benefit: mana_regen_amp, unit: pct, amount: mana_regen_multiplier}
+    - {benefit: spell_amp, unit: pct, amount: spell_amp}
+    - {benefit: health_regen_amp, unit: pct, amount: hp_regen_amp}
+    - {benefit: manacost_reduction, unit: pct, amount: manacost_reduction}

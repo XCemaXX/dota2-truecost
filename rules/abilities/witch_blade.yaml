@@ -1,0 +1,18 @@
+to: enemy
+effects:
+  - benefit: spell_damage
+    unit: flat
+    amount: int_damage_multiplier * expected_intellect * slow_duration
+    when: {cast: AbilityCooldown}
+    text: "Poison for {slow_duration} s, one hit per second, from all intellect of the hero."
+    note: "Starts by itself, so it is always in time."
+  - benefit: move_speed
+    unit: pct
+    amount: slow
+    when: {cast: AbilityCooldown, lasts: slow_duration}
+    times: [attack_uptime]
+    text: "The poison slows the target. A slow is priced as the same speed for us."
+    note: "Starts by itself, so it is always in time."
+unpriced:
+  - {why: "The same attack cannot miss. The model does not know the evasion of enemies."}
+  - {keys: [projectile_speed], why: "Attacks of a ranged owner fly faster. No basic item sells it, so it has no price."}

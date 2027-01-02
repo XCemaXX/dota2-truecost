@@ -1,0 +1,35 @@
+item_crellas_crozier:
+  checked_by: agent
+  text: "The ghost form is priced as full evasion for its share of the time. The stronger aura and the stolen speed are priced separately."
+  stats:
+    - {benefit: all_stats, unit: flat, amount: bonus_all_stats}
+    - {benefit: health, unit: flat, amount: bonus_health}
+    - {benefit: mana, unit: flat, amount: bonus_mana}
+  abilities:
+    Rite of Rumusque:
+      use: ghost_form
+      effects:
+        - benefit: heal_reduction
+          unit: pct
+          amount: active_health_steal - health_steal
+          to: enemies
+          when: {cast: AbilityCooldown, lasts: duration}
+          times: [cast_on_target, aura_avg_targets]
+          text: "The aura is stronger in this form. Only the part above its passive level counts here."
+        - benefit: move_speed
+          unit: pct
+          amount: movespeed_steal_pct * stack_duration / interval
+          to: enemies
+          when: {cast: AbilityCooldown, lasts: duration}
+          times: [cast_on_target, aura_avg_targets]
+          text: "Takes move speed from enemies near. Every stack lives {stack_duration} s, so stacks overlap."
+          note: "Counts all stacks from the first second. One side only: the loss of the enemy or the gain of the owner."
+      unpriced:
+        - {why: "The owner gets the healing that enemy heroes lose. It depends on the healing of enemies."}
+      skip:
+        - {keys: [active_radius], reason: area, covered_by: aura_avg_targets}
+    Putrefaction Aura:
+      effects:
+        - {benefit: heal_reduction, unit: pct, amount: health_steal, to: enemies, when: always, times: [aura_avg_targets], text: "Enemies near restore less health."}
+      skip:
+        - {keys: [radius], reason: area, covered_by: aura_avg_targets}

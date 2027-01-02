@@ -1,0 +1,15 @@
+item_hand_of_midas:
+  checked_by: agent
+  text: "Transmute gives {bonus_gold} gold for a charge, one charge comes every {AbilityChargeRestoreTime} s."
+  assumptions:
+    transmute_time: {low: 700, mid: 1400, high: 2100, kind: measured, name: "Transmute time", why: "Charges that an owner uses x their restore time: 1392 seconds, 548 owners in matches of 7.42 and 7.41. The charge at the start is not in it.", range: "p10 and p90 of the owners."}
+    creep_bounty: {low: 28, mid: 50, high: 64, kind: judgement, name: "Creep bounty", why: "Usual gold of the creep, it is lost. Players take a big neutral creep for its experience.", range: "From the unit file of Valve, no ancient creeps. Low: the mean of all neutral creeps. High: the richest one."}
+  stats:
+    - {benefit: attack_speed, unit: flat, amount: bonus_attack_speed}
+  abilities:
+    Transmute:
+      effects:
+        - {benefit: gold, unit: flat, amount: bonus_gold - creep_bounty, to: self, when: {cast: AbilityChargeRestoreTime}, times: [transmute_time], text: "Gold of every charge during the game, minus the usual gold of the creep."}
+        - {benefit: gold, unit: flat, amount: (bonus_gold - creep_bounty) * ItemInitialCharges, to: self, when: once, text: "The same for the charge that the item has at the start.", note: "The first charge is ready at once, no time divides it."}
+      skip:
+        - {keys: [AbilityCharges], reason: not_counted, note: "How many charges the item stores. The model counts the charges that come."}

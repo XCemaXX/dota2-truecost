@@ -34,16 +34,19 @@ jobs:
       - name: mypy
         if: ${{ !cancelled() }}
         run: uv run mypy src/ --ignore-missing-imports
+      - name: Check rules against data
+        if: ${{ !cancelled() }}
+        run: uv run python analyse_patch.py --check
       - name: Run pipeline
         if: ${{ !cancelled() }}
         run: uv run python analyse_patch.py
-      - name: docs/ matches the config
+      - name: docs/ and snapshots/ match the config
         if: ${{ !cancelled() }}
         # -N makes a new, uncommitted patch folder show up in the diff.
         run: |
-          git add -N docs/
-          git diff --exit-code --stat docs/ || {
-            echo "::error::docs/ is stale: run analyse_patch.py and commit docs/"; exit 1; }
+          git add -N docs/ snapshots/
+          git diff --exit-code --stat docs/ snapshots/ || {
+            echo "::error::docs/ or snapshots/ are stale: run analyse_patch.py and commit both"; exit 1; }
       - name: pytest
         if: ${{ !cancelled() }}
         run: uv run python -m pytest tests/ -v

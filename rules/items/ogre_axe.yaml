@@ -1,0 +1,4 @@
+item_ogre_axe:
+  checked_by: agent
+  stats:
+    - {benefit: strength, unit: flat, amount: bonus_strength}

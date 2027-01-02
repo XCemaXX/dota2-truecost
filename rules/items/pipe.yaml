@@ -1,0 +1,25 @@
+item_pipe:
+  checked_by: agent
+  stats:
+    - {benefit: health_regen, unit: flat, amount: health_regen}
+    - {benefit: magic_resistance, unit: pct, amount: magic_resistance}
+  abilities:
+    Insight Aura:
+      effects:
+        - {benefit: magic_resistance, unit: pct, amount: magic_resistance_aura, to: allies, when: always, times: [aura_avg_targets], text: "Allies near take less magic damage."}
+      skip:
+        - {keys: [aura_radius], reason: area, covered_by: aura_avg_targets}
+        - {keys: [add_nostack_debuff], reason: visual}
+    Barrier:
+      effects:
+        - benefit: magic_barrier
+          unit: flat
+          amount: barrier_block
+          to: allies
+          when: {cast: AbilityCooldown, lasts: barrier_duration}
+          times: [cast_in_fight, aura_avg_targets]
+          text: "Absorbs magic damage for the owner and allies near, {barrier_duration} s after each cast."
+      skip:
+        - {keys: [barrier_block_creep], reason: creeps}
+        - {keys: [barrier_radius], reason: area, covered_by: aura_avg_targets}
+        - {keys: [AbilityManaCost], reason: resource}

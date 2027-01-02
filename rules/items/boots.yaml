@@ -1,0 +1,4 @@
+item_boots:
+  checked_by: agent
+  stats:
+    - {benefit: move_speed, unit: flat, amount: bonus_movement_speed}

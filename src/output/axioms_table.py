@@ -3,14 +3,12 @@
 from pathlib import Path
 from typing import Any
 
-from output.common import EFFICIENCY_THRESHOLD_PCT, SHARED_CSS, get_nav_html
+from output.common import SHARED_CSS, get_nav_html
 
 
-def generate_axioms_table(axioms_data: dict[str, Any], rules, output_file: Path):
+def generate_axioms_table(axioms_data: dict[str, Any], patch: str, output_file: Path):
     """Generate axioms_table.html - sortable table of all axioms."""
-    patch = axioms_data.get("patch", rules.patch)
     axioms = axioms_data.get("axioms", {})
-    threshold = EFFICIENCY_THRESHOLD_PCT
 
     # Count by category
     categories: dict[str, int] = {}
@@ -135,7 +133,6 @@ def generate_axioms_table(axioms_data: dict[str, Any], rules, output_file: Path)
         method = calc.get("method", "unknown")
         ref_item = calc.get("reference_item", "-")
         formula = calc.get("formula", "")
-        formula_symbolic = calc.get("formula_symbolic", "")
 
         # Format gold value
         if isinstance(gold, float):
@@ -151,9 +148,7 @@ def generate_axioms_table(axioms_data: dict[str, Any], rules, output_file: Path)
 
         # Details (comment + formula + depends)
         details = f"<div>{comment}</div>" if comment else ""
-        if formula_symbolic:
-            details += f'<div class="depends">{formula_symbolic}</div>'
-        elif formula:
+        if formula:
             details += f'<div class="depends">{formula}</div>'
 
         html += f"""                    <tr>

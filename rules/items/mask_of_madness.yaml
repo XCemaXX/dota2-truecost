@@ -1,0 +1,25 @@
+item_mask_of_madness:
+  checked_by: agent
+  text: "Berserk gives speed and takes armor and spells, all for its share of the time."
+  stats:
+    - {benefit: attack_damage, unit: flat, amount: bonus_damage}
+    - {benefit: attack_speed, unit: flat, amount: bonus_attack_speed, since: 7.42a}
+    - {benefit: lifesteal, unit: pct, amount: lifesteal_percent}
+  abilities:
+    Berserk:
+      to: self
+      when: {cast: AbilityCooldown, lasts: berserk_duration}
+      effects:
+        - {benefit: attack_speed, unit: flat, amount: berserk_bonus_attack_speed, times: [cast_in_fight], text: "Faster attacks for {berserk_duration} s."}
+        - {benefit: move_speed, unit: pct, amount: {melee: berserk_bonus_movement_speed_melee, ranged: berserk_bonus_movement_speed}, times: [cast_in_fight], text: "Faster movement for {berserk_duration} s."}
+        - {benefit: slow_resistance, unit: pct, amount: {melee: berserk_slow_resist_melee, ranged: berserk_slow_resist}, times: [cast_in_fight], text: "Slows of the owner are weaker for {berserk_duration} s."}
+        - {cost: armor, unit: flat, amount: berserk_armor_reduction, times: [cast_in_fight], text: "The owner loses armor for {berserk_duration} s."}
+        - cost: silence
+          unit: s
+          amount: berserk_duration
+          when: {cast: AbilityCooldown}
+          times: [cast_in_fight]
+          text: "The owner cannot cast spells for {berserk_duration} s."
+          note: "Full price, as the disarm of the owner of Ghost Scepter."
+      skip:
+        - {keys: [AbilityManaCost], reason: resource}

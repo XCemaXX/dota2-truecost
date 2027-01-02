@@ -1,0 +1,8 @@
+item_ghost:
+  checked_by: agent
+  text: "Ghost form: full evasion for its share of the time, minus the attacks that the owner loses."
+  stats:
+    - {benefit: all_stats, unit: flat, amount: bonus_all_stats}
+  abilities:
+    Ghost Form:
+      use: ghost_form

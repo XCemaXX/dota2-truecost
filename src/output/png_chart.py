@@ -4,11 +4,9 @@ import json
 from pathlib import Path
 from typing import Any
 
-from output.common import EFFICIENCY_THRESHOLD_PCT
-
 
 def generate_png_chart(
-    items_data: list[dict[str, Any]], rules, output_file: Path, output_path: Path
+    items_data: list[dict[str, Any]], patch: str, output_file: Path, output_path: Path
 ):
     """Generate static PNG scatter plot."""
     try:
@@ -18,9 +16,6 @@ def generate_png_chart(
     except ImportError:
         print("Matplotlib not available, skipping PNG chart")
         return
-
-    threshold = EFFICIENCY_THRESHOLD_PCT
-    patch = rules.patch
 
     # Filter items
     items = [r for r in items_data if r.get("effective_cost", 0) > 0 and r.get("real_cost", 0) > 0]
@@ -70,7 +65,7 @@ def generate_png_chart(
     ax.scatter(real_costs, effective_costs, c=colors, alpha=0.6, s=50)
 
     # y=x line
-    ax.plot([0, MAX_X], [0, MAX_X], "w--", alpha=0.5, label="y = x (fair price)")
+    ax.plot([0, MAX_X], [0, MAX_X], "w--", alpha=0.5, label="value = price")
 
     ax.set_xlim(0, MAX_X)
     ax.set_ylim(0, MAX_Y)

@@ -1,0 +1,169 @@
+# One rule serves every tier of an enchantment. A key can be zero in the lower tiers.
+# expected_* has the change of the item already, so a percent of it is divided by 1 + the percent.
+item_enhancement_quickened:
+  checked_by: agent
+  stats:
+    - {benefit: move_speed, unit: flat, amount: movement_speed}
+    - {benefit: mana, unit: flat, amount: max_mana}
+    - {benefit: evasion, unit: pct, amount: evasion}
+
+item_enhancement_vital:
+  checked_by: agent
+  stats:
+    - {benefit: health_regen, unit: flat, amount: health_regen}
+    - {benefit: mana_regen, unit: flat, amount: mana_regen}
+
+item_enhancement_brawny:
+  checked_by: agent
+  stats:
+    - {benefit: health, unit: flat, amount: health_bonus}
+    - {benefit: health_regen, unit: flat, amount: health_regen}
+    - {benefit: lifesteal, unit: pct, amount: lifesteal}
+
+item_enhancement_tough:
+  checked_by: agent
+  stats:
+    - {benefit: attack_damage, unit: flat, amount: bonus_damage}
+    - {benefit: armor, unit: flat, amount: armor}
+  abilities:
+    Knockback Resistance:
+      unpriced:
+        - {keys: [knockback_resist], why: "Forced movement is shorter. No basic item sells it, so it has no price."}
+
+item_enhancement_alert:
+  checked_by: agent
+  stats:
+    - {benefit: attack_speed, unit: flat, amount: bonus_attack_speed}
+  abilities:
+    Attack Range:
+      unpriced:
+        - {keys: [bonus_attack_range, bonus_attack_range_melee], why: "No basic item sells attack range, so it has no price."}
+    Night Vision:
+      unpriced:
+        - {keys: [bonus_night_vision], why: "No basic item sells night vision, so it has no price."}
+
+item_enhancement_mystical:
+  checked_by: agent
+  stats:
+    - {benefit: mana_regen, unit: flat, amount: mana_regen}
+    - {benefit: magic_resistance, unit: pct, amount: magic_res}
+    - {benefit: manacost_reduction, unit: pct, amount: manacost_reduction}
+
+item_enhancement_crude:
+  checked_by: agent
+  stats:
+    - {benefit: health_regen_amp, unit: pct, amount: health_restoration}
+    - {benefit: attack_speed, unit: pct, amount: bat_reduce / (1 - bat_reduce / 100), text: "A shorter base attack time. Priced as the attack speed that gives the same number of attacks."}
+    - {cost: intellect, unit: flat, amount: -intelligence_pct / 100 * expected_intellect / (1 + intelligence_pct / 100), text: "The owner loses a share of all intelligence."}
+
+item_enhancement_nimble:
+  checked_by: agent
+  stats:
+    - {benefit: move_speed, unit: pct, amount: movespeed_pct}
+    - {benefit: attack_damage, unit: flat, amount: bonus_damage}
+    - {cost: health_regen, unit: flat, amount: hp_regen_reduce}
+
+item_enhancement_keen_eyed:
+  checked_by: agent
+  stats:
+    - {benefit: mana_regen, unit: flat, amount: bonus_mana_regen}
+    - {cost: max_mana, unit: pct, amount: mana_reduction_pct}
+  abilities:
+    Cast Range:
+      unpriced:
+        - {keys: [cast_range_bonus], why: "No basic item sells cast range, so it has no price."}
+
+item_enhancement_titanic:
+  checked_by: agent
+  stats:
+    - {benefit: attack_damage, unit: flat, amount: base_attack_damage / 100 * expected_own_main_damage, text: "A percent of the base damage and of the damage from attributes, without the damage of items."}
+    - {benefit: status_resistance, unit: pct, amount: status_resistance}
+    - {cost: attack_speed, unit: pct, amount: -attack_speed}
+
+item_enhancement_greedy:
+  checked_by: agent
+  text: "The gold is counted for the time that the enchantment is worn."
+  assumptions:
+    worn_minutes: {low: 5, mid: 10, high: 20, kind: judgement, name: "Minutes worn", why: "From the craft to the next tier or to the end of the match.", range: "Low: the match ends soon. High: all the time between the two tiers."}
+  stats:
+    - {benefit: mana, unit: flat, amount: bonus_mana}
+    - {cost: attack_damage, unit: flat, amount: -bonus_damage}
+  abilities:
+    Gold per Minute:
+      effects:
+        - {benefit: gold, unit: flat, amount: bonus_gpm * worn_minutes, to: self, when: once, text: "Gold of all minutes together.", note: "The amount is the sum for the time worn, no cooldown divides it."}
+      skip:
+        - {keys: [ItemInitialCharges], reason: other, note: "Not in the tooltip. The author: count the gold per minute of the description."}
+
+item_enhancement_timeless:
+  checked_by: agent
+  stats:
+    - {benefit: spell_amp, unit: pct, amount: spell_amp}
+  abilities:
+    Longer Debuffs:
+      effects:
+        - {benefit: status_resistance, unit: pct, amount: debuff_amp, to: enemy, when: always, text: "Debuffs of the owner last longer. Priced as the same status resistance for us."}
+
+item_enhancement_evolved:
+  checked_by: agent
+  stats:
+    - {benefit: primary_attribute, unit: flat, amount: primary_stat * (1 - universal_hero), text: "The primary attribute of a strength, agility or intelligence hero."}
+    - {benefit: all_stats, unit: flat, amount: primary_stat_universal * universal_hero, text: "A universal hero gets every attribute instead."}
+  abilities:
+    Item Potency:
+      unpriced:
+        - {keys: [bonus_potency], why: "Makes the artifact stronger. The value depends on the artifact."}
+
+item_enhancement_fleetfooted:
+  checked_by: agent
+  text: "The speed does not add up with the speed of boots, so only the difference counts."
+  assumptions:
+    speed_of_boots: {low: 45, mid: 65, high: 110, kind: judgement, name: "Speed of Boots", why: "Flat speed of the boots that the owner wears late in the game, it is lost. Boots of Bearing and Tranquil Boots give the middle.", range: "Low: Boots of Speed and most of its upgrades. High: Boots of Travel of the second level."}
+  stats:
+    - {benefit: move_speed, unit: flat, amount: movespeed - speed_of_boots, text: "{movespeed} speed minus the speed of the boots."}
+
+item_enhancement_vampiric:
+  checked_by: agent
+  stats:
+    - {benefit: lifesteal, unit: pct, amount: attack_lifesteal}
+    - {benefit: spell_lifesteal, unit: pct, amount: spell_lifesteal}
+  abilities:
+    Night Vision:
+      unpriced:
+        - {keys: [bonus_night_vision], why: "No basic item sells night vision, so it has no price."}
+
+item_enhancement_hulking:
+  checked_by: agent
+  stats:
+    - {benefit: health, unit: flat, amount: max_health / 100 * expected_max_hp / (1 + max_health / 100), text: "A percent of the maximum health."}
+    - {benefit: max_health_regen, unit: pct, amount: max_health_regen}
+    - {cost: attack_speed, unit: pct, amount: -attack_speed}
+
+item_enhancement_audacious:
+  checked_by: agent
+  stats:
+    - {benefit: attack_speed, unit: flat, amount: attack_speed}
+    - {benefit: attack_damage, unit: flat, amount: magic_damage, text: "Magic damage of every attack. Priced as plain attack damage, as for Monkey King Bar."}
+  abilities:
+    More Damage Taken:
+      effects:
+        - {cost: health, unit: flat, amount: expected_max_hp * incoming_damage / (100 + incoming_damage), to: self, when: always, text: "The owner dies as with less health. Priced as this health."}
+
+item_enhancement_feverish:
+  checked_by: agent
+  stats:
+    - {benefit: cooldown_reduction, unit: pct, amount: cooldown_reduction}
+    - {cost: max_mana, unit: pct, amount: max_mana}
+
+item_enhancement_manic:
+  checked_by: agent
+  text: "The lost vision has no price either, so the value is not complete on both sides."
+  stats:
+    - {benefit: attack_speed, unit: pct, amount: bat_reduce / (1 - bat_reduce / 100), text: "A shorter base attack time. Priced as the attack speed that gives the same number of attacks."}
+  abilities:
+    Cast Speed:
+      unpriced:
+        - {keys: [cast_speed], why: "Spells start faster. No basic item sells cast speed, so it has no price."}
+    Less Vision:
+      unpriced:
+        - {keys: [vision_reduce], why: "A loss for the owner. No basic item sells vision, so it has no price."}

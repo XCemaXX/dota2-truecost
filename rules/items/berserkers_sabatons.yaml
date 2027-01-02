@@ -1,0 +1,24 @@
+item_berserkers_sabatons:
+  checked_by: agent
+  text: "The bonuses and the lost health of the toggle count for a share of the time, as for Armlet of Mordiggian."
+  stats:
+    - {benefit: move_speed, unit: flat, amount: {melee: bonus_movement_speed_melee, ranged: bonus_movement_speed_ranged}}
+    - {benefit: attack_damage, unit: flat, amount: bonus_damage}
+    - {benefit: attack_speed, unit: flat, amount: bonus_attack_speed}
+    - {benefit: armor, unit: flat, amount: bonus_armor}
+    - {benefit: health_regen, unit: flat, amount: bonus_health_regen}
+  abilities:
+    Mordiggian's Oath:
+      to: self
+      when: {toggle: toggle_uptime}
+      effects:
+        - {benefit: strength, unit: flat, amount: unholy_bonus_strength, text: "More strength while the toggle is on."}
+        - {benefit: attack_damage, unit: flat, amount: unholy_bonus_damage, text: "More attack damage while the toggle is on."}
+        - {benefit: armor, unit: flat, amount: unholy_bonus_armor, text: "More armor while the toggle is on."}
+        - {benefit: move_speed, unit: pct, amount: {melee: phase_movement_speed, ranged: phase_movement_speed_range}, text: "Faster movement while the toggle is on."}
+        - {cost: health_regen, unit: flat, amount: unholy_health_drain_per_second, text: "The toggle drains health of the owner."}
+        - {benefit: slow_resistance, unit: pct, amount: unholy_bonus_slow_resistance * (1 - missing_hp_share), text: "Slows of the owner are weaker, in full only at full health.", note: "Wiki: the bonus falls with the current health, to nothing at no health."}
+      unpriced:
+        - {why: "The owner walks through units, a melee owner also turns faster. No basic item sells it, so it has no price."}
+      skip:
+        - {keys: [toggle_cooldown], reason: timing, note: "Switching is almost instant."}

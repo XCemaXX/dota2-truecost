@@ -1,0 +1,9 @@
+item_urn_of_shadows:
+  checked_by: agent
+  stats:
+    - {benefit: mana_regen, unit: flat, amount: mana_regen}
+    - {benefit: all_stats, unit: flat, amount: bonus_all_stats}
+    - {benefit: armor, unit: flat, amount: bonus_armor}
+  abilities:
+    Soul Release:
+      use: soul_release

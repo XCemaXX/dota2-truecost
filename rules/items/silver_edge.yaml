@@ -1,0 +1,22 @@
+item_silver_edge:
+  checked_by: agent
+  text: "Invisibility costs as Shadow Amulet. Turning off passive abilities has no price."
+  stats:
+    - {benefit: attack_damage, unit: flat, amount: bonus_damage}
+    - {benefit: attack_speed, unit: flat, amount: bonus_attack_speed}
+  abilities:
+    Shadow Walk:
+      use: shadow_walk
+      effects:
+        - benefit: move_speed
+          unit: flat
+          amount: expected_move_speed - max_movement_speed
+          to: enemy
+          when: {cast: AbilityCooldown, lasts: backstab_duration}
+          times: [cast_often]
+          text: "The attack caps the speed of the target at {max_movement_speed} for {backstab_duration} s. Priced as a slow of a usual speed."
+      unpriced:
+        - {why: "Turns off the passive abilities of the target. The value depends on the enemy hero."}
+        - {why: "The same attack cannot miss. The model does not know the evasion of enemies."}
+      skip:
+        - {keys: [visibility_radius], reason: area}

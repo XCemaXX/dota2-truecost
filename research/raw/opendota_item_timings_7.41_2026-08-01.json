@@ -1,0 +1,1360 @@
+{
+ "patch": "7.41",
+ "fetched": "2026-08-01",
+ "population": "professional matches only (/explorer has zero pubs)",
+ "match_id_range": [
+  8744109859,
+  8923383691
+ ],
+ "match_duration": {
+  "n": 6907,
+  "avg_min": "36.0598209545871338",
+  "median_min": 33.6333333333333
+ },
+ "items": [
+  {
+   "item": "faerie_fire",
+   "n": 32090,
+   "avg_minute": -0.93,
+   "avg_level": 1,
+   "avg_xp": 145
+  },
+  {
+   "item": "famango",
+   "n": 1,
+   "avg_minute": 0.0,
+   "avg_level": 1,
+   "avg_xp": 0
+  },
+  {
+   "item": "branches",
+   "n": 126845,
+   "avg_minute": 0.2,
+   "avg_level": 2,
+   "avg_xp": 411
+  },
+  {
+   "item": "tango",
+   "n": 86833,
+   "avg_minute": 0.27,
+   "avg_level": 1,
+   "avg_xp": 189
+  },
+  {
+   "item": "quelling_blade",
+   "n": 12330,
+   "avg_minute": 0.37,
+   "avg_level": 2,
+   "avg_xp": 477
+  },
+  {
+   "item": "slippers",
+   "n": 4701,
+   "avg_minute": 0.46,
+   "avg_level": 2,
+   "avg_xp": 336
+  },
+  {
+   "item": "circlet",
+   "n": 36603,
+   "avg_minute": 1.12,
+   "avg_level": 2,
+   "avg_xp": 492
+  },
+  {
+   "item": "bottle",
+   "n": 9106,
+   "avg_minute": 2.03,
+   "avg_level": 3,
+   "avg_xp": 648
+  },
+  {
+   "item": "gauntlets",
+   "n": 34347,
+   "avg_minute": 2.14,
+   "avg_level": 3,
+   "avg_xp": 885
+  },
+  {
+   "item": "magic_stick",
+   "n": 52870,
+   "avg_minute": 2.63,
+   "avg_level": 3,
+   "avg_xp": 833
+  },
+  {
+   "item": "wraith_band",
+   "n": 4834,
+   "avg_minute": 2.9,
+   "avg_level": 3,
+   "avg_xp": 721
+  },
+  {
+   "item": "bracer",
+   "n": 14570,
+   "avg_minute": 3.37,
+   "avg_level": 3,
+   "avg_xp": 695
+  },
+  {
+   "item": "mantle",
+   "n": 8412,
+   "avg_minute": 3.57,
+   "avg_level": 4,
+   "avg_xp": 1435
+  },
+  {
+   "item": "null_talisman",
+   "n": 8560,
+   "avg_minute": 4.1,
+   "avg_level": 3,
+   "avg_xp": 1085
+  },
+  {
+   "item": "blood_grenade",
+   "n": 53569,
+   "avg_minute": 4.46,
+   "avg_level": 4,
+   "avg_xp": 1172
+  },
+  {
+   "item": "boots",
+   "n": 68594,
+   "avg_minute": 5.5,
+   "avg_level": 5,
+   "avg_xp": 1783
+  },
+  {
+   "item": "flask",
+   "n": 20104,
+   "avg_minute": 5.72,
+   "avg_level": 5,
+   "avg_xp": 2392
+  },
+  {
+   "item": "falcon_blade",
+   "n": 3422,
+   "avg_minute": 6.31,
+   "avg_level": 4,
+   "avg_xp": 1755
+  },
+  {
+   "item": "magic_wand",
+   "n": 52197,
+   "avg_minute": 6.4,
+   "avg_level": 5,
+   "avg_xp": 1876
+  },
+  {
+   "item": "gloves",
+   "n": 29997,
+   "avg_minute": 7.28,
+   "avg_level": 6,
+   "avg_xp": 2477
+  },
+  {
+   "item": "infused_raindrop",
+   "n": 15183,
+   "avg_minute": 7.29,
+   "avg_level": 5,
+   "avg_xp": 1991
+  },
+  {
+   "item": "orb_of_corrosion",
+   "n": 271,
+   "avg_minute": 7.33,
+   "avg_level": 6,
+   "avg_xp": 2614
+  },
+  {
+   "item": "power_treads",
+   "n": 23245,
+   "avg_minute": 7.87,
+   "avg_level": 6,
+   "avg_xp": 2665
+  },
+  {
+   "item": "soul_ring",
+   "n": 9805,
+   "avg_minute": 7.95,
+   "avg_level": 6,
+   "avg_xp": 2588
+  },
+  {
+   "item": "phase_boots",
+   "n": 12460,
+   "avg_minute": 8.26,
+   "avg_level": 6,
+   "avg_xp": 2520
+  },
+  {
+   "item": "enchanted_mango",
+   "n": 17973,
+   "avg_minute": 8.83,
+   "avg_level": 9,
+   "avg_xp": 5154
+  },
+  {
+   "item": "blight_stone",
+   "n": 5177,
+   "avg_minute": 8.87,
+   "avg_level": 8,
+   "avg_xp": 4086
+  },
+  {
+   "item": "urn_of_shadows",
+   "n": 6184,
+   "avg_minute": 9.02,
+   "avg_level": 5,
+   "avg_xp": 2424
+  },
+  {
+   "item": "tranquil_boots",
+   "n": 8444,
+   "avg_minute": 9.41,
+   "avg_level": 5,
+   "avg_xp": 2294
+  },
+  {
+   "item": "sobi_mask",
+   "n": 33162,
+   "avg_minute": 9.47,
+   "avg_level": 7,
+   "avg_xp": 3590
+  },
+  {
+   "item": "ring_of_basilius",
+   "n": 17390,
+   "avg_minute": 9.94,
+   "avg_level": 6,
+   "avg_xp": 2674
+  },
+  {
+   "item": "helm_of_the_dominator",
+   "n": 994,
+   "avg_minute": 10.12,
+   "avg_level": 7,
+   "avg_xp": 3720
+  },
+  {
+   "item": "ring_of_regen",
+   "n": 14181,
+   "avg_minute": 11.36,
+   "avg_level": 7,
+   "avg_xp": 3552
+  },
+  {
+   "item": "mask_of_madness",
+   "n": 3149,
+   "avg_minute": 11.49,
+   "avg_level": 8,
+   "avg_xp": 4802
+  },
+  {
+   "item": "ring_of_protection",
+   "n": 24608,
+   "avg_minute": 11.68,
+   "avg_level": 9,
+   "avg_xp": 5056
+  },
+  {
+   "item": "boots_of_elves",
+   "n": 21861,
+   "avg_minute": 11.7,
+   "avg_level": 9,
+   "avg_xp": 5765
+  },
+  {
+   "item": "wind_lace",
+   "n": 29602,
+   "avg_minute": 11.83,
+   "avg_level": 8,
+   "avg_xp": 4211
+  },
+  {
+   "item": "arcane_boots",
+   "n": 15078,
+   "avg_minute": 11.91,
+   "avg_level": 6,
+   "avg_xp": 2961
+  },
+  {
+   "item": "wizard_hat",
+   "n": 21182,
+   "avg_minute": 12.13,
+   "avg_level": 7,
+   "avg_xp": 3331
+  },
+  {
+   "item": "chainmail",
+   "n": 22232,
+   "avg_minute": 12.49,
+   "avg_level": 8,
+   "avg_xp": 4480
+  },
+  {
+   "item": "blades_of_attack",
+   "n": 28450,
+   "avg_minute": 12.64,
+   "avg_level": 10,
+   "avg_xp": 6428
+  },
+  {
+   "item": "helm_of_iron_will",
+   "n": 3374,
+   "avg_minute": 13.49,
+   "avg_level": 10,
+   "avg_xp": 6307
+  },
+  {
+   "item": "broadsword",
+   "n": 13766,
+   "avg_minute": 13.71,
+   "avg_level": 10,
+   "avg_xp": 6133
+  },
+  {
+   "item": "hand_of_midas",
+   "n": 1553,
+   "avg_minute": 13.76,
+   "avg_level": 9,
+   "avg_xp": 4950
+  },
+  {
+   "item": "clarity",
+   "n": 90278,
+   "avg_minute": 13.79,
+   "avg_level": 10,
+   "avg_xp": 6271
+  },
+  {
+   "item": "armlet",
+   "n": 1398,
+   "avg_minute": 13.82,
+   "avg_level": 10,
+   "avg_xp": 5913
+  },
+  {
+   "item": "vanguard",
+   "n": 1543,
+   "avg_minute": 14.07,
+   "avg_level": 10,
+   "avg_xp": 6410
+  },
+  {
+   "item": "bfury",
+   "n": 1640,
+   "avg_minute": 14.24,
+   "avg_level": 9,
+   "avg_xp": 5426
+  },
+  {
+   "item": "mage_slayer",
+   "n": 3304,
+   "avg_minute": 14.62,
+   "avg_level": 10,
+   "avg_xp": 6529
+  },
+  {
+   "item": "crown",
+   "n": 5928,
+   "avg_minute": 14.71,
+   "avg_level": 10,
+   "avg_xp": 6875
+  },
+  {
+   "item": "maelstrom",
+   "n": 3213,
+   "avg_minute": 14.85,
+   "avg_level": 10,
+   "avg_xp": 6840
+  },
+  {
+   "item": "spirit_vessel",
+   "n": 3136,
+   "avg_minute": 14.89,
+   "avg_level": 9,
+   "avg_xp": 5509
+  },
+  {
+   "item": "meteor_hammer",
+   "n": 959,
+   "avg_minute": 15.7,
+   "avg_level": 11,
+   "avg_xp": 7722
+  },
+  {
+   "item": "cloak",
+   "n": 4968,
+   "avg_minute": 15.77,
+   "avg_level": 10,
+   "avg_xp": 6966
+  },
+  {
+   "item": "helm_of_the_overlord",
+   "n": 509,
+   "avg_minute": 15.99,
+   "avg_level": 11,
+   "avg_xp": 7607
+  },
+  {
+   "item": "essence_distiller",
+   "n": 2073,
+   "avg_minute": 16.11,
+   "avg_level": 8,
+   "avg_xp": 4624
+  },
+  {
+   "item": "radiance",
+   "n": 2856,
+   "avg_minute": 16.14,
+   "avg_level": 11,
+   "avg_xp": 7374
+  },
+  {
+   "item": "echo_sabre",
+   "n": 3754,
+   "avg_minute": 16.15,
+   "avg_level": 11,
+   "avg_xp": 7625
+  },
+  {
+   "item": "blade_mail",
+   "n": 2239,
+   "avg_minute": 16.42,
+   "avg_level": 11,
+   "avg_xp": 7613
+  },
+  {
+   "item": "headdress",
+   "n": 5652,
+   "avg_minute": 16.48,
+   "avg_level": 10,
+   "avg_xp": 6019
+  },
+  {
+   "item": "robe",
+   "n": 21481,
+   "avg_minute": 16.6,
+   "avg_level": 12,
+   "avg_xp": 9250
+  },
+  {
+   "item": "phylactery",
+   "n": 483,
+   "avg_minute": 16.61,
+   "avg_level": 12,
+   "avg_xp": 8361
+  },
+  {
+   "item": "ancient_janggo",
+   "n": 3142,
+   "avg_minute": 17.03,
+   "avg_level": 10,
+   "avg_xp": 6074
+  },
+  {
+   "item": "orb_of_venom",
+   "n": 6435,
+   "avg_minute": 17.52,
+   "avg_level": 13,
+   "avg_xp": 9782
+  },
+  {
+   "item": "kaya",
+   "n": 8392,
+   "avg_minute": 17.64,
+   "avg_level": 12,
+   "avg_xp": 9091
+  },
+  {
+   "item": "belt_of_strength",
+   "n": 29294,
+   "avg_minute": 17.72,
+   "avg_level": 13,
+   "avg_xp": 10095
+  },
+  {
+   "item": "diadem",
+   "n": 12420,
+   "avg_minute": 18.21,
+   "avg_level": 13,
+   "avg_xp": 9627
+  },
+  {
+   "item": "ring_of_health",
+   "n": 12296,
+   "avg_minute": 18.22,
+   "avg_level": 13,
+   "avg_xp": 9947
+  },
+  {
+   "item": "diffusal_blade",
+   "n": 2361,
+   "avg_minute": 18.23,
+   "avg_level": 13,
+   "avg_xp": 10684
+  },
+  {
+   "item": "ward_observer",
+   "n": 222050,
+   "avg_minute": 18.44,
+   "avg_level": 10,
+   "avg_xp": 6845
+  },
+  {
+   "item": "consecrated_wraps",
+   "n": 2305,
+   "avg_minute": 18.93,
+   "avg_level": 13,
+   "avg_xp": 9687
+  },
+  {
+   "item": "lifesteal",
+   "n": 7041,
+   "avg_minute": 18.97,
+   "avg_level": 14,
+   "avg_xp": 11442
+  },
+  {
+   "item": "smoke_of_deceit",
+   "n": 71467,
+   "avg_minute": 19.05,
+   "avg_level": 11,
+   "avg_xp": 7189
+  },
+  {
+   "item": "desolator",
+   "n": 2816,
+   "avg_minute": 19.09,
+   "avg_level": 13,
+   "avg_xp": 10300
+  },
+  {
+   "item": "fluffy_hat",
+   "n": 19866,
+   "avg_minute": 19.18,
+   "avg_level": 12,
+   "avg_xp": 8677
+  },
+  {
+   "item": "dragon_lance",
+   "n": 6779,
+   "avg_minute": 19.61,
+   "avg_level": 14,
+   "avg_xp": 10959
+  },
+  {
+   "item": "yasha",
+   "n": 10756,
+   "avg_minute": 19.81,
+   "avg_level": 14,
+   "avg_xp": 11186
+  },
+  {
+   "item": "witch_blade",
+   "n": 1919,
+   "avg_minute": 19.89,
+   "avg_level": 14,
+   "avg_xp": 11566
+  },
+  {
+   "item": "rod_of_atos",
+   "n": 2155,
+   "avg_minute": 19.93,
+   "avg_level": 12,
+   "avg_xp": 8347
+  },
+  {
+   "item": "ward_sentry",
+   "n": 375581,
+   "avg_minute": 19.95,
+   "avg_level": 11,
+   "avg_xp": 7356
+  },
+  {
+   "item": "shawl",
+   "n": 11398,
+   "avg_minute": 19.96,
+   "avg_level": 11,
+   "avg_xp": 7593
+  },
+  {
+   "item": "holy_locket",
+   "n": 915,
+   "avg_minute": 20.09,
+   "avg_level": 11,
+   "avg_xp": 7369
+  },
+  {
+   "item": "pers",
+   "n": 10552,
+   "avg_minute": 20.24,
+   "avg_level": 14,
+   "avg_xp": 11142
+  },
+  {
+   "item": "ward_dispenser",
+   "n": 320007,
+   "avg_minute": 20.55,
+   "avg_level": 11,
+   "avg_xp": 7686
+  },
+  {
+   "item": "void_stone",
+   "n": 23831,
+   "avg_minute": 20.78,
+   "avg_level": 13,
+   "avg_xp": 10165
+  },
+  {
+   "item": "javelin",
+   "n": 5652,
+   "avg_minute": 20.94,
+   "avg_level": 15,
+   "avg_xp": 13889
+  },
+  {
+   "item": "pavise",
+   "n": 3038,
+   "avg_minute": 21.02,
+   "avg_level": 10,
+   "avg_xp": 6909
+  },
+  {
+   "item": "manta",
+   "n": 5876,
+   "avg_minute": 21.13,
+   "avg_level": 14,
+   "avg_xp": 12356
+  },
+  {
+   "item": "vladmir",
+   "n": 1813,
+   "avg_minute": 21.25,
+   "avg_level": 12,
+   "avg_xp": 9284
+  },
+  {
+   "item": "mjollnir",
+   "n": 2453,
+   "avg_minute": 21.33,
+   "avg_level": 15,
+   "avg_xp": 12786
+  },
+  {
+   "item": "tpscroll",
+   "n": 162082,
+   "avg_minute": 21.66,
+   "avg_level": 14,
+   "avg_xp": 12122
+  },
+  {
+   "item": "mekansm",
+   "n": 2221,
+   "avg_minute": 21.87,
+   "avg_level": 12,
+   "avg_xp": 8652
+  },
+  {
+   "item": "blink",
+   "n": 28402,
+   "avg_minute": 22.16,
+   "avg_level": 13,
+   "avg_xp": 10739
+  },
+  {
+   "item": "blade_of_alacrity",
+   "n": 41778,
+   "avg_minute": 22.44,
+   "avg_level": 15,
+   "avg_xp": 12949
+  },
+  {
+   "item": "oblivion_staff",
+   "n": 4584,
+   "avg_minute": 22.46,
+   "avg_level": 16,
+   "avg_xp": 14191
+  },
+  {
+   "item": "talisman_of_evasion",
+   "n": 6120,
+   "avg_minute": 22.69,
+   "avg_level": 16,
+   "avg_xp": 14654
+  },
+  {
+   "item": "boots_of_bearing",
+   "n": 801,
+   "avg_minute": 22.82,
+   "avg_level": 14,
+   "avg_xp": 11206
+  },
+  {
+   "item": "dagon",
+   "n": 470,
+   "avg_minute": 22.9,
+   "avg_level": 16,
+   "avg_xp": 14842
+  },
+  {
+   "item": "orb_of_frost",
+   "n": 2264,
+   "avg_minute": 22.98,
+   "avg_level": 17,
+   "avg_xp": 16516
+  },
+  {
+   "item": "shadow_amulet",
+   "n": 11568,
+   "avg_minute": 23.23,
+   "avg_level": 13,
+   "avg_xp": 10468
+  },
+  {
+   "item": "great_famango",
+   "n": 10790,
+   "avg_minute": 23.26,
+   "avg_level": 14,
+   "avg_xp": 11277
+  },
+  {
+   "item": "specialists_array",
+   "n": 1262,
+   "avg_minute": 23.33,
+   "avg_level": 17,
+   "avg_xp": 15703
+  },
+  {
+   "item": "staff_of_wizardry",
+   "n": 47741,
+   "avg_minute": 23.51,
+   "avg_level": 14,
+   "avg_xp": 12394
+  },
+  {
+   "item": "mithril_hammer",
+   "n": 30345,
+   "avg_minute": 23.75,
+   "avg_level": 16,
+   "avg_xp": 14241
+  },
+  {
+   "item": "kaya_and_sange",
+   "n": 3431,
+   "avg_minute": 23.8,
+   "avg_level": 16,
+   "avg_xp": 14716
+  },
+  {
+   "item": "blitz_knuckles",
+   "n": 10990,
+   "avg_minute": 23.86,
+   "avg_level": 16,
+   "avg_xp": 15321
+  },
+  {
+   "item": "pipe",
+   "n": 1384,
+   "avg_minute": 24.33,
+   "avg_level": 14,
+   "avg_xp": 12093
+  },
+  {
+   "item": "solar_crest",
+   "n": 2801,
+   "avg_minute": 24.36,
+   "avg_level": 12,
+   "avg_xp": 8635
+  },
+  {
+   "item": "yasha_and_kaya",
+   "n": 2179,
+   "avg_minute": 24.42,
+   "avg_level": 17,
+   "avg_xp": 15754
+  },
+  {
+   "item": "ogre_axe",
+   "n": 51248,
+   "avg_minute": 24.48,
+   "avg_level": 16,
+   "avg_xp": 14546
+  },
+  {
+   "item": "orchid",
+   "n": 1767,
+   "avg_minute": 24.51,
+   "avg_level": 16,
+   "avg_xp": 15232
+  },
+  {
+   "item": "voodoo_mask",
+   "n": 2207,
+   "avg_minute": 24.57,
+   "avg_level": 17,
+   "avg_xp": 16007
+  },
+  {
+   "item": "glimmer_cape",
+   "n": 6633,
+   "avg_minute": 24.58,
+   "avg_level": 12,
+   "avg_xp": 8939
+  },
+  {
+   "item": "relic",
+   "n": 4654,
+   "avg_minute": 24.78,
+   "avg_level": 17,
+   "avg_xp": 16604
+  },
+  {
+   "item": "sange_and_yasha",
+   "n": 2200,
+   "avg_minute": 24.9,
+   "avg_level": 17,
+   "avg_xp": 16161
+  },
+  {
+   "item": "veil_of_discord",
+   "n": 1945,
+   "avg_minute": 25.07,
+   "avg_level": 17,
+   "avg_xp": 16287
+  },
+  {
+   "item": "aghanims_shard",
+   "n": 28379,
+   "avg_minute": 25.08,
+   "avg_level": 15,
+   "avg_xp": 13885
+  },
+  {
+   "item": "invis_sword",
+   "n": 4363,
+   "avg_minute": 25.08,
+   "avg_level": 16,
+   "avg_xp": 15332
+  },
+  {
+   "item": "guardian_greaves",
+   "n": 1690,
+   "avg_minute": 25.26,
+   "avg_level": 13,
+   "avg_xp": 10830
+  },
+  {
+   "item": "dust",
+   "n": 50550,
+   "avg_minute": 25.44,
+   "avg_level": 14,
+   "avg_xp": 11003
+  },
+  {
+   "item": "harpoon",
+   "n": 2442,
+   "avg_minute": 25.55,
+   "avg_level": 17,
+   "avg_xp": 16612
+  },
+  {
+   "item": "sange",
+   "n": 6994,
+   "avg_minute": 25.77,
+   "avg_level": 17,
+   "avg_xp": 17210
+  },
+  {
+   "item": "buckler",
+   "n": 4491,
+   "avg_minute": 26.26,
+   "avg_level": 17,
+   "avg_xp": 16252
+  },
+  {
+   "item": "hurricane_pike",
+   "n": 3702,
+   "avg_minute": 26.41,
+   "avg_level": 17,
+   "avg_xp": 17285
+  },
+  {
+   "item": "force_staff",
+   "n": 9686,
+   "avg_minute": 26.42,
+   "avg_level": 15,
+   "avg_xp": 12784
+  },
+  {
+   "item": "crimson_guard",
+   "n": 859,
+   "avg_minute": 26.5,
+   "avg_level": 16,
+   "avg_xp": 15050
+  },
+  {
+   "item": "cyclone",
+   "n": 4890,
+   "avg_minute": 26.54,
+   "avg_level": 15,
+   "avg_xp": 12839
+  },
+  {
+   "item": "aether_lens",
+   "n": 4170,
+   "avg_minute": 26.56,
+   "avg_level": 14,
+   "avg_xp": 11225
+  },
+  {
+   "item": "vitality_booster",
+   "n": 12741,
+   "avg_minute": 26.61,
+   "avg_level": 17,
+   "avg_xp": 16220
+  },
+  {
+   "item": "point_booster",
+   "n": 27438,
+   "avg_minute": 26.9,
+   "avg_level": 17,
+   "avg_xp": 16432
+  },
+  {
+   "item": "splintmail",
+   "n": 8958,
+   "avg_minute": 27.32,
+   "avg_level": 18,
+   "avg_xp": 17645
+  },
+  {
+   "item": "claymore",
+   "n": 17722,
+   "avg_minute": 27.51,
+   "avg_level": 18,
+   "avg_xp": 19310
+  },
+  {
+   "item": "lesser_crit",
+   "n": 5602,
+   "avg_minute": 27.88,
+   "avg_level": 19,
+   "avg_xp": 20062
+  },
+  {
+   "item": "ultimate_scepter",
+   "n": 19040,
+   "avg_minute": 27.99,
+   "avg_level": 17,
+   "avg_xp": 17024
+  },
+  {
+   "item": "travel_boots",
+   "n": 4100,
+   "avg_minute": 28.1,
+   "avg_level": 18,
+   "avg_xp": 19120
+  },
+  {
+   "item": "black_king_bar",
+   "n": 17346,
+   "avg_minute": 28.25,
+   "avg_level": 18,
+   "avg_xp": 17946
+  },
+  {
+   "item": "lotus_orb",
+   "n": 2775,
+   "avg_minute": 28.41,
+   "avg_level": 16,
+   "avg_xp": 15203
+  },
+  {
+   "item": "heavens_halberd",
+   "n": 171,
+   "avg_minute": 28.64,
+   "avg_level": 17,
+   "avg_xp": 16969
+  },
+  {
+   "item": "dagon_2",
+   "n": 271,
+   "avg_minute": 28.65,
+   "avg_level": 19,
+   "avg_xp": 20304
+  },
+  {
+   "item": "hydras_breath",
+   "n": 993,
+   "avg_minute": 28.68,
+   "avg_level": 20,
+   "avg_xp": 21423
+  },
+  {
+   "item": "silver_edge",
+   "n": 2840,
+   "avg_minute": 28.88,
+   "avg_level": 19,
+   "avg_xp": 20735
+  },
+  {
+   "item": "platemail",
+   "n": 10492,
+   "avg_minute": 29.0,
+   "avg_level": 18,
+   "avg_xp": 18312
+  },
+  {
+   "item": "chasm_stone",
+   "n": 6511,
+   "avg_minute": 29.02,
+   "avg_level": 18,
+   "avg_xp": 17995
+  },
+  {
+   "item": "revenants_brooch",
+   "n": 167,
+   "avg_minute": 29.86,
+   "avg_level": 20,
+   "avg_xp": 21761
+  },
+  {
+   "item": "ghost",
+   "n": 4850,
+   "avg_minute": 29.87,
+   "avg_level": 16,
+   "avg_xp": 14491
+  },
+  {
+   "item": "hyperstone",
+   "n": 6142,
+   "avg_minute": 30.01,
+   "avg_level": 20,
+   "avg_xp": 21922
+  },
+  {
+   "item": "angels_demise",
+   "n": 128,
+   "avg_minute": 30.07,
+   "avg_level": 20,
+   "avg_xp": 22095
+  },
+  {
+   "item": "energy_booster",
+   "n": 14074,
+   "avg_minute": 30.36,
+   "avg_level": 18,
+   "avg_xp": 17690
+  },
+  {
+   "item": "dagon_3",
+   "n": 229,
+   "avg_minute": 30.39,
+   "avg_level": 20,
+   "avg_xp": 22354
+  },
+  {
+   "item": "butterfly",
+   "n": 2936,
+   "avg_minute": 30.42,
+   "avg_level": 20,
+   "avg_xp": 23294
+  },
+  {
+   "item": "devastator",
+   "n": 1187,
+   "avg_minute": 30.85,
+   "avg_level": 20,
+   "avg_xp": 22189
+  },
+  {
+   "item": "ultimate_orb",
+   "n": 6038,
+   "avg_minute": 31.06,
+   "avg_level": 20,
+   "avg_xp": 22626
+  },
+  {
+   "item": "ring_of_tarrasque",
+   "n": 5669,
+   "avg_minute": 31.33,
+   "avg_level": 19,
+   "avg_xp": 20531
+  },
+  {
+   "item": "bloodstone",
+   "n": 1377,
+   "avg_minute": 31.52,
+   "avg_level": 20,
+   "avg_xp": 22948
+  },
+  {
+   "item": "heart",
+   "n": 1180,
+   "avg_minute": 31.66,
+   "avg_level": 21,
+   "avg_xp": 24101
+  },
+  {
+   "item": "ethereal_blade",
+   "n": 373,
+   "avg_minute": 31.67,
+   "avg_level": 21,
+   "avg_xp": 23878
+  },
+  {
+   "item": "dagon_4",
+   "n": 185,
+   "avg_minute": 31.92,
+   "avg_level": 21,
+   "avg_xp": 24251
+  },
+  {
+   "item": "gungir",
+   "n": 702,
+   "avg_minute": 32.05,
+   "avg_level": 19,
+   "avg_xp": 19419
+  },
+  {
+   "item": "basher",
+   "n": 2657,
+   "avg_minute": 32.08,
+   "avg_level": 21,
+   "avg_xp": 23649
+  },
+  {
+   "item": "shivas_guard",
+   "n": 4273,
+   "avg_minute": 32.13,
+   "avg_level": 20,
+   "avg_xp": 21941
+  },
+  {
+   "item": "greater_crit",
+   "n": 3810,
+   "avg_minute": 32.21,
+   "avg_level": 21,
+   "avg_xp": 25565
+  },
+  {
+   "item": "demon_edge",
+   "n": 8902,
+   "avg_minute": 32.25,
+   "avg_level": 21,
+   "avg_xp": 25052
+  },
+  {
+   "item": "gem",
+   "n": 4997,
+   "avg_minute": 32.65,
+   "avg_level": 16,
+   "avg_xp": 14615
+  },
+  {
+   "item": "eagle",
+   "n": 5150,
+   "avg_minute": 32.79,
+   "avg_level": 22,
+   "avg_xp": 26040
+  },
+  {
+   "item": "dagon_5",
+   "n": 157,
+   "avg_minute": 32.89,
+   "avg_level": 21,
+   "avg_xp": 25541
+  },
+  {
+   "item": "skadi",
+   "n": 1388,
+   "avg_minute": 32.91,
+   "avg_level": 21,
+   "avg_xp": 25350
+  },
+  {
+   "item": "soul_booster",
+   "n": 5016,
+   "avg_minute": 33.21,
+   "avg_level": 21,
+   "avg_xp": 23900
+  },
+  {
+   "item": "assault",
+   "n": 2201,
+   "avg_minute": 33.24,
+   "avg_level": 21,
+   "avg_xp": 24571
+  },
+  {
+   "item": "bloodthorn",
+   "n": 702,
+   "avg_minute": 33.85,
+   "avg_level": 22,
+   "avg_xp": 26227
+  },
+  {
+   "item": "octarine_core",
+   "n": 2877,
+   "avg_minute": 35.25,
+   "avg_level": 21,
+   "avg_xp": 25835
+  },
+  {
+   "item": "monkey_king_bar",
+   "n": 1383,
+   "avg_minute": 35.55,
+   "avg_level": 23,
+   "avg_xp": 28897
+  },
+  {
+   "item": "sphere",
+   "n": 1952,
+   "avg_minute": 35.94,
+   "avg_level": 22,
+   "avg_xp": 26778
+  },
+  {
+   "item": "reaver",
+   "n": 4260,
+   "avg_minute": 36.07,
+   "avg_level": 23,
+   "avg_xp": 29678
+  },
+  {
+   "item": "crellas_crozier",
+   "n": 350,
+   "avg_minute": 36.34,
+   "avg_level": 22,
+   "avg_xp": 26003
+  },
+  {
+   "item": "satanic",
+   "n": 2019,
+   "avg_minute": 36.98,
+   "avg_level": 23,
+   "avg_xp": 31276
+  },
+  {
+   "item": "disperser",
+   "n": 687,
+   "avg_minute": 37.13,
+   "avg_level": 23,
+   "avg_xp": 29945
+  },
+  {
+   "item": "tiara_of_selemene",
+   "n": 7581,
+   "avg_minute": 37.66,
+   "avg_level": 22,
+   "avg_xp": 26112
+  },
+  {
+   "item": "nullifier",
+   "n": 1367,
+   "avg_minute": 38.79,
+   "avg_level": 23,
+   "avg_xp": 29429
+  },
+  {
+   "item": "mystic_staff",
+   "n": 4430,
+   "avg_minute": 38.8,
+   "avg_level": 22,
+   "avg_xp": 26532
+  },
+  {
+   "item": "abyssal_blade",
+   "n": 1035,
+   "avg_minute": 39.81,
+   "avg_level": 24,
+   "avg_xp": 34021
+  },
+  {
+   "item": "sheepstick",
+   "n": 2214,
+   "avg_minute": 40.95,
+   "avg_level": 22,
+   "avg_xp": 27224
+  },
+  {
+   "item": "greater_famango",
+   "n": 6066,
+   "avg_minute": 41.23,
+   "avg_level": 21,
+   "avg_xp": 25162
+  },
+  {
+   "item": "refresher",
+   "n": 1894,
+   "avg_minute": 43.03,
+   "avg_level": 24,
+   "avg_xp": 31510
+  },
+  {
+   "item": "aeon_disk",
+   "n": 1592,
+   "avg_minute": 43.06,
+   "avg_level": 21,
+   "avg_xp": 25796
+  },
+  {
+   "item": "swift_blink",
+   "n": 1092,
+   "avg_minute": 44.77,
+   "avg_level": 26,
+   "avg_xp": 40460
+  },
+  {
+   "item": "overwhelming_blink",
+   "n": 709,
+   "avg_minute": 47.8,
+   "avg_level": 26,
+   "avg_xp": 43046
+  },
+  {
+   "item": "wind_waker",
+   "n": 670,
+   "avg_minute": 49.01,
+   "avg_level": 25,
+   "avg_xp": 35219
+  },
+  {
+   "item": "moon_shard",
+   "n": 509,
+   "avg_minute": 50.55,
+   "avg_level": 27,
+   "avg_xp": 45763
+  },
+  {
+   "item": "arcane_blink",
+   "n": 80,
+   "avg_minute": 51.01,
+   "avg_level": 27,
+   "avg_xp": 44487
+  },
+  {
+   "item": "travel_boots_2",
+   "n": 849,
+   "avg_minute": 51.24,
+   "avg_level": 27,
+   "avg_xp": 43967
+  },
+  {
+   "item": "ultimate_scepter_2",
+   "n": 1908,
+   "avg_minute": 51.6,
+   "avg_level": 27,
+   "avg_xp": 46177
+  },
+  {
+   "item": "rapier",
+   "n": 489,
+   "avg_minute": 54.45,
+   "avg_level": 28,
+   "avg_xp": 49934
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+item_oblivion_staff:
+  checked_by: agent
+  stats:
+    - {benefit: intellect, unit: flat, amount: bonus_intellect}
+    - {benefit: attack_speed, unit: flat, amount: bonus_attack_speed}
+    - {benefit: mana_regen, unit: flat, amount: bonus_mana_regen}

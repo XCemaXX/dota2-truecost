@@ -1,0 +1,5 @@
+item_soul_booster:
+  checked_by: agent
+  stats:
+    - {benefit: health, unit: flat, amount: bonus_health}
+    - {benefit: mana, unit: flat, amount: bonus_mana}

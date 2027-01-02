@@ -1,0 +1,4 @@
+item_fluffy_hat:
+  checked_by: agent
+  stats:
+    - {benefit: health, unit: flat, amount: bonus_health}

@@ -1,0 +1,9 @@
+item_null_talisman:
+  checked_by: agent
+  stats:
+    - {benefit: intellect, unit: flat, amount: bonus_intellect}
+    - {benefit: strength, unit: flat, amount: bonus_strength}
+    - {benefit: agility, unit: flat, amount: bonus_agility}
+    - {benefit: mana, unit: flat, amount: bonus_mana, since: 7.42a}
+    - {benefit: mana_regen, unit: flat, amount: bonus_mana_regen}
+    - {benefit: max_mana, unit: pct, amount: bonus_max_mana_percentage, until: 7.41e}

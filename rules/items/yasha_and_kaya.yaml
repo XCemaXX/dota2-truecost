@@ -1,0 +1,13 @@
+item_yasha_and_kaya:
+  checked_by: agent
+  stats:
+    - {benefit: agility, unit: flat, amount: bonus_agility}
+    - {benefit: intellect, unit: flat, amount: bonus_intellect}
+    - {benefit: attack_speed, unit: flat, amount: bonus_attack_speed}
+    - {benefit: mana_regen_amp, unit: pct, amount: mana_regen_multiplier}
+    - {benefit: move_speed, unit: pct, amount: {melee: movement_speed_percent_bonus_melee, ranged: movement_speed_percent_bonus}}
+    - {benefit: spell_amp, unit: pct, amount: spell_amp}
+  abilities:
+    Cast Speed:
+      unpriced:
+        - {keys: [cast_speed_pct], why: "Spells start faster. No basic item sells cast speed, so it has no price."}

@@ -1,0 +1,16 @@
+item_power_treads:
+  checked_by: agent
+  text: "Movement speed differs for melee and ranged heroes, the model takes the mean."
+  stats:
+    - {benefit: move_speed, unit: flat, amount: {melee: bonus_movement_speed_melee, ranged: bonus_movement_speed_ranged}}
+    - {benefit: attack_speed, unit: flat, amount: bonus_attack_speed}
+  abilities:
+    Switch Attribute:
+      effects:
+        - benefit: primary_attribute
+          unit: flat
+          amount: bonus_stat
+          to: self
+          when: always
+          text: "One attribute of the choice of the owner. Priced as the primary attribute of each hero."
+          note: "The free switch has no price."

@@ -1,0 +1,15 @@
+item_helm_of_the_dominator:
+  checked_by: agent
+  stats:
+    - {benefit: all_stats, unit: flat, amount: bonus_stats}
+    - {benefit: armor, unit: flat, amount: bonus_armor}
+    - {benefit: health_regen, unit: flat, amount: bonus_regen}
+  abilities:
+    Dominate:
+      unpriced:
+        - {keys: [count_limit, bounty_pct], why: "Takes control of a creep and gives a share of its gold and experience at once. The value depends on the creep and on the hero."}
+      skip:
+        - {keys: [health_min, speed_base, creep_bonus_damage, creep_bonus_hp_regen, creep_bonus_mp_regen, creep_bonus_armor, bounty_gold], reason: creeps}
+        - {keys: [creep_damage_taken_cooldown], reason: cooldown, note: "The item cannot be used for this time after a hero hits the creep. The ability has no price."}
+        - {keys: [AbilityCooldown], reason: cooldown, note: "The ability has no price."}
+        - {keys: [AbilityManaCost], reason: resource}

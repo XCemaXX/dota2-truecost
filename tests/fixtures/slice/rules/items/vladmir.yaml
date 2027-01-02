@@ -1,0 +1,18 @@
+item_vladmir:
+  checked_by: author
+  stats:
+    - {benefit: armor, unit: flat, amount: armor}
+    - {benefit: mana_regen, unit: flat, amount: mana_regen}
+  abilities:
+    Vladmir's Aura:
+      to: allies
+      when: always
+      times: [aura_avg_targets]
+      effects:
+        - {benefit: armor, unit: flat, amount: armor_aura, text: "Armor for allies nearby."}
+        - {benefit: mana_regen, unit: flat, amount: mana_regen_aura, text: "Mana regeneration for allies nearby."}
+        - {benefit: lifesteal, unit: pct, amount: lifesteal_aura, text: "Lifesteal for allies nearby."}
+        - {benefit: attack_damage, unit: pct, amount: damage_aura, text: "Percent of attack damage for allies nearby."}
+      skip:
+        - {keys: [aura_radius], reason: area}
+        - {keys: [lifesteal_creeps_tooltip], reason: creeps}

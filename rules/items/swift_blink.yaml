@@ -1,0 +1,27 @@
+item_swift_blink:
+  checked_by: agent
+  stats:
+    - {benefit: agility, unit: flat, amount: bonus_agility}
+  abilities:
+    Swift Blink:
+      effects:
+        - {benefit: displacement, unit: flat, amount: blink_range, to: self, when: once, text: "Teleports the hero.", note: "The price of displacement holds the cooldown of Blink Dagger."}
+        - benefit: move_speed
+          unit: pct
+          amount: bonus_movement
+          to: self
+          when: {cast: AbilityCooldown, lasts: duration}
+          times: [cast_often]
+          text: "Faster movement for {duration} s after the jump."
+        - benefit: agility
+          unit: flat
+          amount: bonus_agi_active
+          to: self
+          when: {cast: AbilityCooldown, lasts: duration}
+          times: [cast_often]
+          text: "More agility for {duration} s after the jump."
+      unpriced:
+        - {why: "The owner walks through units. No basic item sells it, so it has no price."}
+      skip:
+        - {keys: [blink_damage_cooldown], reason: not_counted, note: "Damage from a hero blocks the blink for this time."}
+        - {keys: [blink_range_clamp], reason: area}

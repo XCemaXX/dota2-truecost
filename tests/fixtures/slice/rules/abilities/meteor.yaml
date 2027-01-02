@@ -1,0 +1,19 @@
+to: enemies
+when: {cast: AbilityCooldown}
+times: [channel_discount, aura_avg_targets]
+effects:
+  - {benefit: stun, unit: s, amount: stun_duration, text: "Stuns every enemy in the area."}
+  - {benefit: spell_damage, unit: flat, amount: impact_damage_units, text: "Damage of the impact, once per cast."}
+  - {benefit: spell_damage, unit: flat, amount: burn_dps_units * burn_duration, text: "Burn damage over {burn_duration} s."}
+  - benefit: move_speed
+    unit: pct
+    amount: burn_slow
+    when: {cast: AbilityCooldown, lasts: burn_duration}
+    text: "The burn slows enemies. A slow is priced as the same speed for us."
+skip:
+  - {keys: [burn_dps_buildings, impact_damage_buildings], reason: buildings, until: 7.41e}
+  - {keys: [building_damage_pct], reason: buildings, since: 7.42a}
+  - {keys: [burn_interval, land_time], reason: timing}
+  - {keys: [max_duration, AbilityChannelTime], reason: timing, covered_by: channel_discount}
+  - {keys: [impact_radius], reason: area}
+  - {keys: [AbilityManaCost], reason: resource}

@@ -10,7 +10,7 @@ Needs [uv](https://docs.astral.sh/uv/).
 
 ```bash
 uv sync
-uv run python analyse_patch.py --version 7.42a
+uv run python analyse_patch.py
 ```
 
 Results are in `docs/`. View locally:
@@ -21,24 +21,26 @@ cd docs && python -m http.server 8080
 
 ## How It Works
 
-Each stat has a gold-per-point rate (**axiom**) derived from a basic item (e.g. Ogre Axe: 1000g / 10 STR = 100 g/point). The pipeline sums all stat values on an item to get its effective cost, then compares it to the real price.
+Each stat has a price per unit derived from a basic item (e.g. Broadsword: 1000g / 15 damage = 66.7 g/point). A rule says what the item gives: a list of effects, each with a stat, an amount, a receiver and a time. The build sums the effects to get the effective cost and compares it to the real price.
 
-Items with active abilities, cooldown-based buffs, crit, CC, and other compound mechanics are handled via per-item overrides in config.
+A rule holds no numbers. They come from the Valve file, from named assumptions and from shop prices.
 
 ## Configuration
 
-All rules are in `src/axioms/axiom_rules.yaml`:
-- **Axioms** — how each stat is valued (reference item, formula, manual, or amplification)
-- **Item overrides** — ability values, custom stats, uptime buffs, ignored stats
-- **Excluded items** — recipes, consumables, neutral items, etc.
-
-Technical config (stat normalization, global ignored stats) is in `src/axioms/axiom_technical.yaml`.
+- `rules/items/` — what each item does. How to write a rule: `rules/README.md`
+- `assumptions/prices.yaml` — price of one unit of each stat
+- `assumptions/assumptions.yaml` — guesses of the model (targets of an aura, use of a cooldown, ...), each with a reason
+- `rules/excluded.yaml` — consumables and other items without a price
 
 ## Adding a New Patch
 
 ```bash
 cp /path/to/new/items.txt data/items_7.50.txt
-uv run python analyse_patch.py --version 7.50
+(cd src && uv run python -m tools.fetch_units --version 7.50)   # units and the stat block
+(cd src && uv run python -m tools.fetch_heroes --version 7.50)  # hero stats
+uv run python analyse_patch.py --version 7.50 --check   # what the new file breaks in the rules
+uv run python analyse_patch.py                          # build
+uv run python analyse_patch.py --report patch           # what moved, and why
 ```
 
 ## Data Sources

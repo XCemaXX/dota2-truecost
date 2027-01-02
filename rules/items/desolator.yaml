@@ -1,0 +1,18 @@
+item_desolator:
+  checked_by: agent
+  text: "Soul Stealer: a share of the maximum bonus damage, as in matches."
+  assumptions:
+    soul_stealer_stacks: {low: 0.2, mid: 0.3, high: 0.5, kind: measured, name: "Soul Stealer stacks", why: "Average share of the maximum bonus damage while the item is worn: 0.28 and 0.31 from the kills of 915 owners in matches of 7.42 and 7.41, an upper estimate.", range: "Low: kills alone, without assists. High: many kills soon after the purchase."}
+  stats:
+    - {benefit: attack_damage, unit: flat, amount: bonus_damage}
+  abilities:
+    Corruption:
+      effects:
+        - {benefit: armor_reduction, unit: flat, amount: -corruption_armor, to: enemy, when: always, text: "Attacked enemies lose armor."}
+      skip:
+        - {keys: [corruption_duration], reason: timing, note: "Each attack renews it."}
+    Soul Stealer:
+      effects:
+        - {benefit: attack_damage, unit: flat, amount: max_damage, to: self, when: always, times: [soul_stealer_stacks], text: "Kills and assists add attack damage, up to {max_damage}."}
+      skip:
+        - {keys: [bonus_damage_per_kill, bonus_damage_per_assist], reason: timing, covered_by: soul_stealer_stacks}

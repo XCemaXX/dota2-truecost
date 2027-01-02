@@ -1,0 +1,16 @@
+item_specialists_array:
+  checked_by: agent
+  stats:
+    - {benefit: agility, unit: flat, amount: agility}
+    - {benefit: attack_damage, unit: flat, amount: damage}
+  abilities:
+    Splitshot:
+      to: self
+      when: {attack: proc_chance}
+      effects:
+        - {benefit: attack_damage, unit: flat, amount: {melee: null, ranged: base_proc_dmg * aura_avg_targets}, text: "A split attack of a ranged hero deals more damage to every target.", note: "Wiki: the bonus damage goes to the main target too."}
+        - {benefit: attack_damage, unit: pct, amount: {melee: null, ranged: proc_dmg_pct * (aura_avg_targets - 1)}, text: "It also hits other enemies near. Priced as attack damage of the hero.", note: "aura_avg_targets counts the main target too, so one less."}
+      skip:
+        - {keys: [count], reason: not_counted, note: "The most extra targets. The model counts an average group."}
+        - {keys: [secondary_target_range_bonus, secondary_target_angle], reason: area}
+        - {keys: [proc_dmg_pct_primary_tooltip], reason: visual}

@@ -1,0 +1,17 @@
+item_maelstrom:
+  checked_by: agent
+  stats:
+    - {benefit: attack_damage, unit: flat, amount: bonus_damage}
+    - {benefit: attack_speed, unit: flat, amount: bonus_attack_speed}
+  abilities:
+    Chain Lightning:
+      effects:
+        - {benefit: attack_damage, unit: flat, amount: chain_damage, to: enemies, when: {attack: chain_chance}, times: [aura_avg_targets], text: "An attack can release a lightning that jumps between enemies. Priced as attack damage.", note: "Wiki: the damage is magical. The model prices plain attack damage, as for Monkey King Bar."}
+      unpriced:
+        - {why: "The same attack cannot miss. The model does not know the evasion of enemies."}
+      skip:
+        - {keys: [chain_strikes], reason: not_counted, covered_by: aura_avg_targets, note: "The most targets of one lightning. The model counts an average group."}
+        - {keys: [chain_radius], reason: area, covered_by: aura_avg_targets}
+        - {keys: [chain_delay], reason: timing}
+        - {keys: [chain_cooldown], reason: cooldown, note: "Shorter than the time between attacks."}
+        - {keys: [illusion_multiplier_pct], reason: other, note: "Share of the damage on illusions. 100 means no change."}

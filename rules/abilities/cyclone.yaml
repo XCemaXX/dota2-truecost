@@ -1,0 +1,10 @@
+to: enemy
+when: {cast: AbilityCooldown}
+times: [cast_on_target]
+effects:
+  - {benefit: cyclone, unit: s, amount: cyclone_duration, text: "Lifts one enemy into the air. The enemy cannot act and cannot be hurt."}
+  - {benefit: spell_damage, unit: flat, amount: tooltip_drop_damage, text: "Damage when the enemy falls."}
+unpriced:
+  - {why: "A cast on the owner removes debuffs and stops all damage. The model counts only a cast on an enemy."}
+skip:
+  - {keys: [AbilityManaCost], reason: resource}

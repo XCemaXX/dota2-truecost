@@ -1,0 +1,6 @@
+item_falcon_blade:
+  checked_by: agent
+  stats:
+    - {benefit: health, unit: flat, amount: bonus_health}
+    - {benefit: mana_regen, unit: flat, amount: bonus_mana_regen}
+    - {benefit: attack_damage, unit: flat, amount: bonus_damage}

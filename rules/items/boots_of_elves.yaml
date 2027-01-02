@@ -1,0 +1,4 @@
+item_boots_of_elves:
+  checked_by: agent
+  stats:
+    - {benefit: agility, unit: flat, amount: bonus_agility}

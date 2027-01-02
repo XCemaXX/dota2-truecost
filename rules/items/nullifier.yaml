@@ -1,0 +1,16 @@
+item_nullifier:
+  checked_by: agent
+  text: "The slow of Nullify is priced, its continuous dispel is not."
+  stats:
+    - {benefit: attack_damage, unit: flat, amount: bonus_damage}
+    - {benefit: armor, unit: flat, amount: bonus_armor}
+  abilities:
+    Nullify:
+      effects:
+        - {benefit: move_speed, unit: pct, amount: slow_pct, to: enemy, when: {cast: AbilityCooldown, lasts: mute_duration}, times: [cast_on_target], text: "Slows one enemy for {mute_duration} s. A slow is priced as the same speed for us."}
+      unpriced:
+        - {why: "Removes the buffs of an enemy again and again. No basic item sells a dispel, so it has no price."}
+        - {keys: [knockback_reduction], why: "Allies move the target less. Forced movement of others has no price.", since: 7.42a}
+      skip:
+        - {keys: [projectile_speed], reason: timing}
+        - {keys: [slow_interval_duration], reason: timing, until: 7.41e}

@@ -1,0 +1,4 @@
+item_blade_of_alacrity:
+  checked_by: agent
+  stats:
+    - {benefit: agility, unit: flat, amount: bonus_agility}

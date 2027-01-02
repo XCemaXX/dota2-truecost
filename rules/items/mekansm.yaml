@@ -1,0 +1,24 @@
+item_mekansm:
+  checked_by: agent
+  text: "Restore is priced as health regeneration of allies, for the share of the casts that players make."
+  stats:
+    - {benefit: armor, unit: flat, amount: bonus_armor}
+  abilities:
+    Mekansm Aura:
+      effects:
+        - {benefit: health_regen, unit: flat, amount: aura_health_regen, to: allies, when: always, times: [aura_avg_targets], text: "Allies near restore health all the time."}
+      skip:
+        - {keys: [aura_radius], reason: area, covered_by: aura_avg_targets}
+        - {keys: [add_nostack_debuff], reason: visual, since: 7.42a}
+    Restore:
+      effects:
+        - benefit: heal
+          unit: flat
+          amount: heal_amount
+          to: allies
+          when: {cast: AbilityCooldown}
+          times: [cast_in_fight, aura_avg_targets]
+          text: "Health for allies, spread over the cooldown and priced as regeneration."
+      skip:
+        - {keys: [heal_radius], reason: area, covered_by: aura_avg_targets}
+        - {keys: [AbilityManaCost], reason: resource}

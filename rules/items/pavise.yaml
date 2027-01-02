@@ -1,0 +1,12 @@
+item_pavise:
+  checked_by: agent
+  stats:
+    - {benefit: armor, unit: flat, amount: bonus_armor}
+    - {benefit: mana, unit: flat, amount: bonus_mana}
+    - {benefit: health, unit: flat, amount: bonus_health}
+  abilities:
+    Protect:
+      effects:
+        - {benefit: physical_barrier, unit: flat, amount: absorb_amount, to: ally, when: {cast: AbilityCooldown, lasts: duration}, times: [cast_on_target], text: "Absorbs physical damage for {duration} s."}
+      skip:
+        - {keys: [AbilityManaCost], reason: resource}

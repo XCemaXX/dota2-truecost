@@ -1,0 +1,31 @@
+details.legend { margin-bottom: 10px; }
+details.legend summary { cursor: pointer; color: #5dade2; font-size: 0.9em; }
+section > h2 { margin: 26px 0 0; }
+section > h3 { margin: 20px 0 6px; }
+section > h3 small { color: #aaa; font-weight: normal; }
+table.neutral { table-layout: fixed; }
+table.neutral > thead > tr > th { position: static; cursor: default; }
+table.neutral th.name { width: 32%; }
+table.neutral th.value { width: 90px; }
+table.neutral th.heroes { width: 20%; }
+table.neutral .value { text-align: right; white-space: nowrap; }
+tr.item { cursor: pointer; }
+tr.item td.name > div { display: flex; align-items: center; gap: 10px; }
+tr.item td.name small { display: block; color: #aaa; font-size: 0.78em; }
+tr.item td.heroes { font-size: 0.85em; color: #aaa; }
+tr.item.open { background: rgba(93, 173, 226, 0.1); }
+tr.more:hover { background: none; }
+tr.title td { color: #f4d03f; padding-top: 14px; font-size: 0.9em; }
+@media (max-width: 768px) {
+    table.neutral, table.neutral > thead, table.neutral > tbody, tr.more, tr.title, tr.more > td, tr.title > td { display: block; }
+    /* The candle takes its own line. */
+    table.neutral > thead > tr, tr.item { display: grid; grid-template-columns: minmax(0, 1fr) 76px; align-items: center; }
+    table.neutral > thead > tr > th, tr.item td { padding: 5px 4px; border: none; }
+    table.neutral th.name, table.neutral th.value { width: auto; }
+    table.neutral .heroes { display: none; }
+    table.neutral th.candle, tr.item td.candle { grid-column: 1 / -1; order: 1; width: auto; padding: 2px 18px 6px; }
+    tr.item { border-bottom: 1px solid #333; }
+    tr.more > td { padding: 0; }
+}
+/* Above, so that `display` of a small screen does not show them. */
+table.neutral [hidden], table.neutral[hidden] { display: none; }

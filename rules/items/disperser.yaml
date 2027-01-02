@@ -1,0 +1,39 @@
+item_disperser:
+  checked_by: agent
+  text: "The slow of an enemy and the speed of the owner are priced, the dispel is not."
+  stats:
+    - {benefit: agility, unit: flat, amount: bonus_agility}
+    - {benefit: intellect, unit: flat, amount: bonus_intellect}
+  abilities:
+    Manabreak:
+      use: manabreak
+    Suppress:
+      effects:
+        - benefit: move_speed
+          unit: pct
+          amount: (phase_movement_speed + phase_movement_speed / purge_rate) / 2
+          to: enemy
+          when: {cast: AbilityCooldown, lasts: enemy_effect_duration}
+          times: [cast_on_target]
+          text: "Slows one enemy, the slow fades in {purge_rate} equal steps. A slow is priced as the same speed for us."
+          note: "Valve: the slow starts at phase_movement_speed percent and fades."
+        - benefit: move_speed
+          unit: pct
+          amount: (phase_movement_speed + phase_movement_speed / movement_speed_buff_rate) / 2
+          to: self
+          when: {cast: AbilityCooldown, lasts: ally_effect_duration}
+          times: [cast_on_target]
+          text: "The owner runs faster for {ally_effect_duration} s, the speed fades too."
+          note: "Wiki: the owner gets it on every cast. The mean of equal steps, as for the slow."
+        - benefit: slow_resistance
+          unit: pct
+          amount: slow_resist
+          to: self
+          when: {cast: AbilityCooldown, lasts: ally_effect_duration}
+          times: [cast_on_target]
+          text: "Slows on the owner are weaker for {ally_effect_duration} s."
+      unpriced:
+        - {why: "Removes buffs of an enemy, or debuffs of an ally and of the owner. The model has no price for a dispel."}
+      skip:
+        - {keys: [purge_root_duration], reason: other, note: "The game has no root here. The key is a leftover."}
+        - {keys: [AbilityManaCost], reason: resource}

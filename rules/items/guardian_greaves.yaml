@@ -1,0 +1,28 @@
+item_guardian_greaves:
+  checked_by: agent
+  stats:
+    - {benefit: move_speed, unit: flat, amount: bonus_movement}
+    - {benefit: armor, unit: flat, amount: bonus_armor}
+    - {benefit: mana, unit: flat, amount: bonus_mana}
+    - {benefit: mana_regen, unit: flat, amount: mana_regen}
+  abilities:
+    Guardian Aura:
+      effects:
+        - {benefit: health_regen, unit: flat, amount: aura_health_regen, to: allies, when: always, times: [aura_avg_targets], text: "Allies near restore health all the time."}
+        - {benefit: mana_regen, unit: flat, amount: aura_mana_regen, to: allies, when: always, times: [aura_avg_targets], text: "Allies near restore mana all the time."}
+      unpriced:
+        - {keys: [aura_health_regen_bonus, aura_bonus_threshold], why: "More regeneration for allies with low health. The model does not know how often that happens.", until: 7.41e}
+      skip:
+        - {keys: [aura_radius], reason: area, covered_by: aura_avg_targets}
+        - {keys: [add_nostack_debuff], reason: visual, since: 7.42a}
+    Mend:
+      to: allies
+      when: {cast: AbilityCooldown}
+      times: [cast_in_fight, aura_avg_targets]
+      effects:
+        - {benefit: heal, unit: flat, amount: replenish_health, text: "Health for allies, spread over the cooldown and priced as regeneration."}
+        - {benefit: mana_regen, unit: flat, amount: replenish_mana, text: "Mana for allies, spread over the cooldown and priced as regeneration."}
+      unpriced:
+        - {why: "A basic dispel of the owner. No basic item sells it, so it has no price."}
+      skip:
+        - {keys: [replenish_radius], reason: area, covered_by: aura_avg_targets}

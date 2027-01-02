@@ -1,0 +1,20 @@
+item_abyssal_blade:
+  checked_by: agent
+  stats:
+    - {benefit: attack_damage, unit: flat, amount: bonus_damage}
+    - {benefit: strength, unit: flat, amount: bonus_strength}
+    - {benefit: agility, unit: flat, amount: bonus_agility, since: 7.42a}
+    - {benefit: slow_resistance, unit: pct, amount: slow_resistance, until: 7.41e}
+    - {benefit: health_regen_amp, unit: pct, amount: hp_regen_amp, until: 7.41e}
+  abilities:
+    Overwhelm:
+      effects:
+        - {benefit: stun, unit: s, amount: stun_duration, to: enemy, when: {cast: AbilityCooldown}, times: [cast_on_target], text: "Stuns one enemy at once."}
+      skip:
+        - {keys: [AbilityManaCost], reason: resource}
+    Bash:
+      use: bash
+    Reach:
+      since: 7.42a
+      unpriced:
+        - {keys: [base_attack_range_melee], why: "No basic item sells attack range, so it has no price."}

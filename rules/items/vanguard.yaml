@@ -1,0 +1,10 @@
+item_vanguard:
+  checked_by: agent
+  text: "Block damage differs by hero attack type. The model takes the mean of all heroes."
+  stats:
+    - {benefit: health, unit: flat, amount: bonus_health}
+    - {benefit: health_regen, unit: flat, amount: bonus_health_regen}
+  abilities:
+    Damage Block:
+      effects:
+        - {benefit: damage_block, unit: flat, amount: {melee: block_damage_melee, ranged: block_damage_ranged}, to: self, when: {attack: block_chance}, text: "Blocks a part of some physical hits.", note: "A chance for each hit that the owner takes, not for its own attacks."}

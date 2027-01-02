@@ -1,0 +1,41 @@
+item_bloodthorn:
+  checked_by: agent
+  text: "Soul Rend also repeats {silence_damage_percent}% of the damage under the silence, this has no price. The bonus damage of attacks has one."
+  stats:
+    - {benefit: intellect, unit: flat, amount: bonus_intellect}
+    - {benefit: attack_speed, unit: flat, amount: bonus_attack_speed}
+    - {benefit: mana_regen, unit: flat, amount: bonus_mana_regen}
+    - {benefit: attack_damage, unit: flat, amount: bonus_damage}
+  abilities:
+    Soul Rend:
+      effects:
+        - {benefit: silence, unit: s, amount: silence_duration, to: enemy, when: {cast: AbilityCooldown}, times: [cast_on_target], text: "Silences one enemy."}
+        - benefit: attack_damage
+          unit: flat
+          amount: proc_damage_heroes
+          to: self
+          when: {cast: AbilityCooldown, lasts: silence_duration}
+          times: [cast_on_target]
+          text: "Attacks on the silenced target deal more damage."
+          note: "Wiki: allies trigger it too and the damage is magical. The model counts the hits of the owner."
+      unpriced:
+        - keys: [silence_damage_percent]
+          why: "Repeats a part of the damage of the whole team, the model does not know that damage."
+        - {why: "Attacks on the silenced target cannot miss. The model does not know the evasion of enemies."}
+      skip:
+        - {keys: [proc_damage_creeps], reason: creeps}
+        - {keys: [AbilityManaCost], reason: resource}
+    Mage Slayer:
+      effects:
+        - {benefit: spell_amp, unit: pct, amount: spell_amp_debuff, to: enemy, when: always, times: [attack_uptime], text: "Attacked enemy deals less spell damage. Priced as spell damage of our own."}
+      skip:
+        - {keys: [duration], reason: timing, note: "Each attack renews it."}
+    Pierce:
+      until: 7.41e
+      effects:
+        - benefit: attack_damage
+          unit: flat
+          amount: passive_proc_damage
+          to: self
+          when: {attack: proc_chance}
+          text: "An attack can deal extra damage."

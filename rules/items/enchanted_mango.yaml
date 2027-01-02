@@ -1,0 +1,8 @@
+item_enchanted_mango:
+  checked_by: agent
+  stats:
+    - {benefit: health_regen, unit: flat, amount: hp_regen}
+  abilities:
+    Eat Mango:
+      unpriced:
+        - {keys: [replenish_amount, ItemInitialCharges], why: "Mana for one use, then the item is gone."}

@@ -1,0 +1,5 @@
+item_helm_of_iron_will:
+  checked_by: agent
+  stats:
+    - {benefit: armor, unit: flat, amount: bonus_armor}
+    - {benefit: health_regen, unit: flat, amount: bonus_regen}

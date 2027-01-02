@@ -33,9 +33,6 @@ a:hover { text-decoration: underline; }
     padding: 12px 20px; border-radius: 8px;
     border-left: 4px solid #5dade2;
 }
-.stat-card.overvalued { border-left-color: #27a95d; }
-.stat-card.undervalued { border-left-color: #e74c3c; }
-.stat-card.fair { border-left-color: #86cef3; }
 .stat-value { font-size: 22px; font-weight: bold; }
 .stat-label { font-size: 11px; color: #aaa; text-transform: uppercase; }
 
@@ -67,3 +64,6 @@ tr:hover { background: rgba(93, 173, 226, 0.1); }
     .stats-row { flex-direction: column; }
     th, td { padding: 8px; font-size: 0.9em; }
 }
+
+/* The place of a picture keeps its size when there is no file. */
+.picture { display: inline-block; flex: none; width: 44px; height: 32px; }

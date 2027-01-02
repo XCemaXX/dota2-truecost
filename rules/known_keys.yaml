@@ -1,0 +1,46 @@
+# Valve key -> concept, for drafts of new items only. The unit comes from data/units_<patch>.json.
+# A key is here when it is a permanent stat of the owner on every item. Known exceptions, a reviewer must see them:
+#   bonus_attack_speed of Hurricane Pike works after a cast; bonus_movement_speed and bonus_health_regen of
+#   Tranquil Boots work while the boots are not broken; bonus_damage of Divine Rapier depends on its mode;
+#   spell_amp of Veil of Discord is a debuff on enemies; movement_speed_percent_bonus is for ranged heroes only
+#   when the item has movement_speed_percent_bonus_melee.
+agility: agility
+aoe_bonus: aoe_radius
+armor: armor
+bonus_agility: agility
+bonus_all_stats: all_stats
+bonus_aoe: aoe_radius
+bonus_armor: armor
+bonus_attack_speed: attack_speed
+bonus_damage: attack_damage
+bonus_evasion: evasion
+bonus_health: health
+bonus_health_regen: health_regen
+bonus_hp: health
+bonus_intellect: intellect
+bonus_magical_armor: magic_resistance
+bonus_mana: mana
+bonus_mana_regen: mana_regen
+bonus_movement_speed: move_speed
+bonus_regen: health_regen
+bonus_spell_resist: magic_resistance
+bonus_stats: all_stats
+bonus_str: strength
+bonus_strength: strength
+evasion: evasion
+health_regen: health_regen
+hp_regen: health_regen
+hp_regen_amp: health_regen_amp
+lifesteal_percent: lifesteal
+magic_resistance: magic_resistance
+mana_regen: mana_regen
+mana_regen_multiplier: mana_regen_amp
+manacost_reduction: manacost_reduction
+movement_speed: move_speed
+movement_speed_percent_bonus: move_speed
+self_movement_speed: move_speed
+slow_resistance: slow_resistance
+spell_amp: spell_amp
+spell_lifesteal: spell_lifesteal
+status_resistance: status_resistance
+strength: strength

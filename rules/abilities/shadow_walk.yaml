@@ -1,0 +1,23 @@
+effects:
+  - {benefit: invisibility, unit: flat, amount: 1, to: self, when: once, text: "Priced as the whole price of Shadow Amulet.", note: "The price of an item holds its cooldown and duration. Here they differ, the model ignores it."}
+  - benefit: move_speed
+    unit: pct
+    amount: windwalk_movement_speed
+    to: self
+    when: {cast: AbilityCooldown, lasts: windwalk_duration}
+    times: [cast_often]
+    text: "Faster movement while invisible, at most {windwalk_duration} s."
+    note: "An attack or a spell ends it sooner, the model counts the full duration."
+  - benefit: spell_damage
+    unit: flat
+    amount: windwalk_bonus_damage
+    to: enemy
+    when: {cast: AbilityCooldown}
+    times: [cast_often]
+    text: "Extra damage of the attack that ends the invisibility, spread over the cooldown."
+    note: "It is physical damage of an attack, the model prices it as spell damage."
+unpriced:
+  - {why: "The owner walks through units. No basic item sells it, so it has no price."}
+skip:
+  - {keys: [windwalk_fade_time], reason: timing}
+  - {keys: [AbilityManaCost], reason: resource}

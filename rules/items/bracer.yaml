@@ -1,0 +1,8 @@
+item_bracer:
+  checked_by: agent
+  stats:
+    - {benefit: strength, unit: flat, amount: bonus_strength}
+    - {benefit: agility, unit: flat, amount: bonus_agility}
+    - {benefit: intellect, unit: flat, amount: bonus_intellect}
+    - {benefit: health_regen, unit: flat, amount: bonus_health_regen}
+    - {benefit: health, unit: flat, amount: bonus_health}

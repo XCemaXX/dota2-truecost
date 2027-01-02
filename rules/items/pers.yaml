@@ -1,0 +1,5 @@
+item_pers:
+  checked_by: agent
+  stats:
+    - {benefit: health_regen, unit: flat, amount: bonus_health_regen}
+    - {benefit: mana_regen, unit: flat, amount: bonus_mana_regen}

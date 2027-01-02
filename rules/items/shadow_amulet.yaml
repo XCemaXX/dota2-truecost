@@ -1,0 +1,11 @@
+item_shadow_amulet:
+  checked_by: agent
+  text: "Sells only invisibility, so it sets the price of invisibility."
+  abilities:
+    Fade:
+      effects:
+        - {benefit: invisibility, unit: flat, amount: 1, to: ally, when: once, text: "Makes a hero invisible. This item sets the price of invisibility.", note: "The price of invisibility is the whole price of this item, with its cooldown."}
+      skip:
+        - {keys: [AbilityCooldown, fade_duration], reason: cooldown, note: "They are inside the price of invisibility."}
+        - {keys: [fade_time], reason: timing}
+        - {keys: [movement_speed_reduction], reason: not_counted, note: "Slower movement of the hidden hero. It is inside the price of invisibility, other items do not have it."}
